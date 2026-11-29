@@ -1,0 +1,257 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+export const prerender = true;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Speed Post Delayed or Lost? Complete Compensation Claims & Refund Guide (2026)',
+  description: 'Step-by-step guide on claiming India Post compensation for delayed, damaged, or lost Speed Post parcels in 2026. Covers Citizen Charter refund norms, CPGRAMS complaint filing, compensation limits, and required claim documents.',
+  author: {
+    '@type': 'Organization',
+    name: 'MyPincodes.in Postal Rights & Consumer Research Team'
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'MyPincodes.in',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://www.mypincodes.in/logo.png'
+    }
+  },
+  datePublished: '2026-11-29',
+  dateModified: '2026-11-29'
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'What compensation does India Post pay for delayed Speed Post delivery?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Under the India Post Citizens Charter, if a Speed Post consignment is delivered beyond the published delivery norms, the sender is entitled to a 100% full refund of the Speed Post postage fee paid.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'What is the compensation payout if a domestic Speed Post parcel is completely lost or damaged?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'In the event of total loss, theft, or severe physical damage of an uninsured domestic Speed Post parcel, India Post pays compensation equal to double the Speed Post charges paid, or ₹1,000 (whichever is less).'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'What is the maximum time limit to file a complaint for a lost Speed Post article?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Complaints for domestic Speed Post consignments must be lodged within 30 days from the date of booking. For International EMS parcels, claims must be registered within 6 months from the day following the booking date.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'What is CPGRAMS and how does it help resolve stuck post office claims?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'CPGRAMS (Centralized Public Grievance Redress and Monitoring System at pgportal.gov.in) is the Government of Indias apex grievance redressal portal. Complaints escalated through CPGRAMS are tracked by the Department of Administrative Reforms and Public Grievances (DARPG) and require mandatory resolution and written report from the concerned Senior Superintendent of Post Offices (SSPO) within 30 days.'
+      }
+    }
+  ]
+};
+---
+
+<Layout
+  title="Speed Post Delayed or Lost? Complete Compensation Claims Guide (2026)"
+  description="Learn how to claim compensation and postage refunds for delayed, damaged, or lost Speed Post packages. Covers India Post Citizens Charter norms, CPGRAMS grievance escalation, and refund procedures."
+  canonical="https://www.mypincodes.in/guides/speed-post-lost-parcel-compensation-claims-process"
+  activePage="guides"
+  schemaJson={[articleSchema, faqSchema]}
+>
+  <!-- Hero Section -->
+  <div class="bg-gradient-to-b from-pinDark-950 via-pinDark-900 to-slate-900 text-white py-14 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+    <div class="max-w-4xl mx-auto space-y-4">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-accent-400 uppercase tracking-wider">
+        <a href="/guides" class="hover:underline">Postal Knowledge Hub</a>
+        <span>•</span>
+        <span>Consumer Rights & Postal Policies</span>
+        <span>•</span>
+        <span>Updated November 2026</span>
+        <span>•</span>
+        <span>8 Min Read</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+        Speed Post Delayed, Damaged or Lost? Compensation & Refund Guide (2026)
+      </h1>
+      <p class="text-slate-300 text-base sm:text-lg max-w-3xl leading-relaxed">
+        Understand your legal rights under the Department of Posts Citizen's Charter: delivery SLA norms, compensation slabs, CPGRAMS escalation, and how to recover your money.
+      </p>
+      <div class="flex items-center gap-3 pt-2 text-xs text-slate-400">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 font-semibold">
+          ✓ Verified against Department of Posts (DoP) Citizen's Charter 2026
+        </span>
+        <span>By MyPincodes Consumer Postal Rights Desk</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Article Body -->
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-slate-800 leading-relaxed space-y-10">
+
+    <!-- Overview Card -->
+    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">Your Rights Under the India Post Citizen's Charter</h2>
+      <p class="text-slate-600 text-base leading-relaxed">
+        Speed Post is a premium, time-bound courier service operated by the Department of Posts. Unlike ordinary post, every Speed Post consignment is bound by official <strong>Delivery Standards</strong> and backed by mandatory statutory compensation policies in cases of undue delay, physical damage, or total loss during transit.
+      </p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-slate-100">
+        <div class="p-3 bg-brand-50/60 rounded-xl border border-brand-100 text-center">
+          <div class="text-xs text-brand-700 font-bold uppercase tracking-wider">Delay Compensation</div>
+          <div class="text-xl font-black text-brand-800 mt-1">100% Refund</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Full Speed Post Fee</div>
+        </div>
+        <div class="p-3 bg-rose-50/60 rounded-xl border border-rose-100 text-center">
+          <div class="text-xs text-rose-700 font-bold uppercase tracking-wider">Loss / Damage</div>
+          <div class="text-xl font-black text-rose-800 mt-1">2x Fee or ₹1K</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Whichever is less</div>
+        </div>
+        <div class="p-3 bg-emerald-50/60 rounded-xl border border-emerald-100 text-center">
+          <div class="text-xs text-emerald-700 font-bold uppercase tracking-wider">Insured Articles</div>
+          <div class="text-xl font-black text-emerald-800 mt-1">Up to ₹1 Lakh</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Declared Value Paid</div>
+        </div>
+        <div class="p-3 bg-amber-50/60 rounded-xl border border-amber-100 text-center">
+          <div class="text-xs text-amber-700 font-bold uppercase tracking-wider">Claim Window</div>
+          <div class="text-xl font-black text-amber-800 mt-1">30 Days</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">From Booking Date</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Official Delivery Timelines (SLAs) -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">Official India Post Speed Post Delivery Norms</h2>
+      <p class="text-slate-600">
+        To establish whether a parcel was officially delayed, compare your actual delivery date with India Post's published Service Level Agreements (SLAs):
+      </p>
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-100 text-slate-700 font-semibold border-b border-slate-200">
+            <tr>
+              <th class="p-3.5">Destination Category</th>
+              <th class="p-3.5">Standard Delivery Timeline</th>
+              <th class="p-3.5">Eligibility for Delay Refund</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-600">
+            <tr>
+              <td class="p-3.5 font-bold text-slate-900">Local (Within Same City / Metro Area)</td>
+              <td class="p-3.5 font-semibold text-brand-700">1 to 2 Working Days</td>
+              <td class="p-3.5">Refund payable if delivered on Day 3 or later</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-bold text-slate-900">Metro-to-Metro (Delhi, Mumbai, Bengaluru, etc.)</td>
+              <td class="p-3.5 font-semibold text-brand-700">1 to 3 Working Days</td>
+              <td class="p-3.5">Refund payable if delivered on Day 4 or later</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-bold text-slate-900">State Capital to State Capital</td>
+              <td class="p-3.5 font-semibold text-brand-700">2 to 4 Working Days</td>
+              <td class="p-3.5">Refund payable if delivered on Day 5 or later</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-bold text-slate-900">Same State (District to District)</td>
+              <td class="p-3.5 font-semibold text-brand-700">2 to 4 Working Days</td>
+              <td class="p-3.5">Refund payable if delivered on Day 5 or later</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-bold text-slate-900">Rest of the Country (Inter-State)</td>
+              <td class="p-3.5 font-semibold text-brand-700">4 to 5 Working Days</td>
+              <td class="p-3.5">Refund payable if delivered on Day 6 or later</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-slate-500">
+        *Timelines exclude the day of booking, Sundays, and national gazetted holidays. Delays resulting from natural calamities, rail/air strikes, or incorrect/incomplete recipient addresses are exempt from compensation.
+      </p>
+    </section>
+
+    <!-- Compensation Slabs Explained -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">Compensation Slabs for Domestic & International Parcels</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
+          <div class="inline-block px-3 py-1 rounded bg-brand-100 text-brand-800 text-xs font-bold">Domestic Speed Post</div>
+          <h3 class="text-lg font-bold text-slate-900">Domestic Compensation Limits</h3>
+          <ul class="text-xs text-slate-600 space-y-2 pl-4 list-disc">
+            <li><strong>Delay in Delivery:</strong> Refund of the total Speed Post postage charges paid.</li>
+            <li><strong>Loss, Total Damage, or Pilferage:</strong> Double the Speed Post charges paid, or ₹1,000 (whichever amount is lower).</li>
+            <li><strong>Insured Domestic Parcels:</strong> Actual declared market value of loss, up to maximum insured limit of ₹1,00,000.</li>
+          </ul>
+        </div>
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
+          <div class="inline-block px-3 py-1 rounded bg-sky-100 text-sky-800 text-xs font-bold">International EMS</div>
+          <h3 class="text-lg font-bold text-slate-900">International Compensation Limits</h3>
+          <ul class="text-xs text-slate-600 space-y-2 pl-4 list-disc">
+            <li><strong>Delay in Delivery:</strong> Refund of the tariff difference between International EMS Speed Post and regular Airmail.</li>
+            <li><strong>Loss or Damage of Merchandise:</strong> 30 SDR (approx. ₹3,500) plus postage fee paid.</li>
+            <li><strong>Document Loss:</strong> Refund of full International EMS postage charges paid.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step-by-Step Claim Filing Process -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">How to File a Compensation Claim: Step-by-Step</h2>
+      <ol class="space-y-4 pl-0 list-none">
+        <li class="flex items-start gap-4 p-4 rounded-xl bg-white border border-slate-200">
+          <span class="w-8 h-8 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold text-sm shrink-0">1</span>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm">Gather Booking Receipt & Tracking Screenshot</h3>
+            <p class="text-xs text-slate-600 mt-1">Keep your original physical booking receipt with the 13-character tracking number (e.g., <code>ED123456789IN</code>) and take a timestamped printout of the tracking timeline showing transit stalling or delivery delay.</p>
+          </div>
+        </li>
+        <li class="flex items-start gap-4 p-4 rounded-xl bg-white border border-slate-200">
+          <span class="w-8 h-8 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold text-sm shrink-0">2</span>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm">Submit Online Complaint on India Post Portal</h3>
+            <p class="text-xs text-slate-600 mt-1">Visit <em>indiapost.gov.in</em> → <em>Customer Support</em> → <em>Register Complaint</em>. Select Category as <em>"Speed Post"</em> and Sub-category as <em>"Delay in Delivery"</em> or <em>"Loss / Extraction of Contents"</em>. You will receive an immediate Complaint ID.</p>
+          </div>
+        </li>
+        <li class="flex items-start gap-4 p-4 rounded-xl bg-white border border-slate-200">
+          <span class="w-8 h-8 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold text-sm shrink-0">3</span>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm">Escalate to CPGRAMS if Unresolved in 7 Days</h3>
+            <p class="text-xs text-slate-600 mt-1">If the postal division does not resolve your claim within 7 working days, register a grievance on <strong>pgportal.gov.in (CPGRAMS)</strong> under the <em>Department of Posts</em>. Mention your booking receipt number and previous India Post Complaint ID.</p>
+          </div>
+        </li>
+        <li class="flex items-start gap-4 p-4 rounded-xl bg-white border border-slate-200">
+          <span class="w-8 h-8 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold text-sm shrink-0">4</span>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm">Receive Compensation Voucher / Bank Transfer</h3>
+            <p class="text-xs text-slate-600 mt-1">Once sanctioned by the Senior Superintendent of Post Offices (SSPO), a formal compensation sanction order is issued. The amount is paid via cheque, direct electronic NEFT bank transfer, or cash voucher encashable at your local post office counter.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Frequently Asked Questions -->
+    <section class="space-y-6 pt-6 border-t border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900">Frequently Asked Questions (FAQs)</h2>
+      <div class="space-y-4">
+        {faqSchema.mainEntity.map((faq) => (
+          <div class="bg-white rounded-xl p-5 border border-slate-200/80 shadow-xs space-y-2">
+            <h3 class="text-base font-bold text-slate-900">{faq.name}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">{faq.acceptedAnswer.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+  </article>
+</Layout>

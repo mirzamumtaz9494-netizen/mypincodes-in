@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mypincodes.in/sitemap.xml
+Sitemap: https://www.mypincodes.in/sitemap.xml
+

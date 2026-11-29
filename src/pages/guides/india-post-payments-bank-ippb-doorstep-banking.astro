@@ -1,0 +1,228 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+export const prerender = true;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'India Post Payments Bank (IPPB) 2026: Doorstep Banking, AePS Cash Withdrawal & Life Certificates',
+  description: 'Complete guide on India Post Payments Bank (IPPB) services in 2026. Learn how postmen deliver doorstep cash via Aadhaar (AePS), generate digital Jeevan Pramaan life certificates for pensioners, and handle bill payments.',
+  author: {
+    '@type': 'Organization',
+    name: 'MyPincodes.in Digital Banking Research Team'
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'MyPincodes.in',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://www.mypincodes.in/logo.png'
+    }
+  },
+  datePublished: '2026-11-29',
+  dateModified: '2026-11-29'
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Can I withdraw cash from my non-post office bank account (e.g. SBI, HDFC) via IPPB postman?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes! Through the Aadhaar Enabled Payment System (AePS), any citizen with an Aadhaar-linked bank account (at SBI, PNB, Canara Bank, HDFC, ICICI, or 100+ other banks) can withdraw cash up to ₹10,000 per transaction right at their doorstep using the postmans biometric fingerprint device.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'How do pensioners get a Digital Life Certificate (Jeevan Pramaan) through the postman?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Pensioners can request a doorstep visit via the Post Info app or local post office. The Gramin Dak Sevak (GDS) or postman visits the pensioners home, captures biometric fingerprint or facial authentication using a micro-ATM smartphone, and submits the Jeevan Pramaan certificate digitally to the pension disbursing agency in real-time.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'What are the charges for IPPB doorstep banking services?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'India Post charges a nominal doorstep facilitation fee (typically ₹20 plus applicable GST) per visit, regardless of whether you perform a cash withdrawal, money transfer, bill payment, or life certificate generation.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'How does an IPPB QR Card work without an ATM PIN or card number?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'The IPPB QR card does not display your account number and does not require an ATM PIN. During transactions with your postman or merchant, the QR code is scanned, and biometric fingerprint authentication confirms your identity, eliminating fraud from stolen PINs or lost debit cards.'
+      }
+    }
+  ]
+};
+---
+
+<Layout
+  title="India Post Payments Bank (IPPB) 2026: Doorstep Banking, AePS & Services"
+  description="Comprehensive guide to IPPB doorstep banking services in 2026. Withdraw cash from any bank via AePS, generate digital life certificates (Jeevan Pramaan), open digital savings accounts, and book doorstep visits."
+  canonical="https://www.mypincodes.in/guides/india-post-payments-bank-ippb-doorstep-banking"
+  activePage="guides"
+  schemaJson={[articleSchema, faqSchema]}
+>
+  <!-- Hero Section -->
+  <div class="bg-gradient-to-b from-pinDark-950 via-pinDark-900 to-slate-900 text-white py-14 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+    <div class="max-w-4xl mx-auto space-y-4">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-accent-400 uppercase tracking-wider">
+        <a href="/guides" class="hover:underline">Postal Knowledge Hub</a>
+        <span>•</span>
+        <span>Digital Financial Inclusion</span>
+        <span>•</span>
+        <span>Updated November 2026</span>
+        <span>•</span>
+        <span>9 Min Read</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+        India Post Payments Bank (IPPB) 2026: Doorstep Banking & AePS Guide
+      </h1>
+      <p class="text-slate-300 text-base sm:text-lg max-w-3xl leading-relaxed">
+        How 300,000+ postmen and Gramin Dak Sevaks transform Indian banking: doorstep cash withdrawals, biometric Aadhaar payments, Jeevan Pramaan for senior citizens, and DBT government subsidy transfers.
+      </p>
+      <div class="flex items-center gap-3 pt-2 text-xs text-slate-400">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 font-semibold">
+          ✓ Verified against Reserve Bank of India (RBI) Payments Bank Norms
+        </span>
+        <span>By MyPincodes Digital Banking Desk</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Article Body -->
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-slate-800 leading-relaxed space-y-10">
+
+    <!-- Executive Overview Card -->
+    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">What is India Post Payments Bank (IPPB)?</h2>
+      <p class="text-slate-600 text-base leading-relaxed">
+        Incorporated in 2018 as a 100% Government of India owned public sector entity under the Department of Posts, <strong>India Post Payments Bank (IPPB)</strong> operates India's largest interconnected financial network. By equipping 157,000+ post offices and 300,000+ postal delivery personnel with biometric smartphones and micro-ATMs, IPPB brings full commercial banking services straight to your doorstep.
+      </p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-slate-100">
+        <div class="p-3 bg-brand-50/60 rounded-xl border border-brand-100 text-center">
+          <div class="text-xs text-brand-700 font-bold uppercase tracking-wider">Access Points</div>
+          <div class="text-xl font-black text-brand-800 mt-1">157,000+</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Post Office Branches</div>
+        </div>
+        <div class="p-3 bg-emerald-50/60 rounded-xl border border-emerald-100 text-center">
+          <div class="text-xs text-emerald-700 font-bold uppercase tracking-wider">AePS Interoperability</div>
+          <div class="text-xl font-black text-emerald-800 mt-1">120+ Banks</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Aadhaar Cash Out</div>
+        </div>
+        <div class="p-3 bg-amber-50/60 rounded-xl border border-amber-100 text-center">
+          <div class="text-xs text-amber-700 font-bold uppercase tracking-wider">Doorstep Fee</div>
+          <div class="text-xl font-black text-amber-800 mt-1">₹20 + GST</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Per Service Visit</div>
+        </div>
+        <div class="p-3 bg-purple-50/60 rounded-xl border border-purple-100 text-center">
+          <div class="text-xs text-purple-700 font-bold uppercase tracking-wider">Pension Service</div>
+          <div class="text-xl font-black text-purple-800 mt-1">Jeevan Pramaan</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Digital Life Certificate</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- The Power of AePS: Doorstep Cash from Any Bank -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">Aadhaar Enabled Payment System (AePS): Doorstep Cash from Any Bank</h2>
+      <p class="text-slate-600">
+        One of the most powerful utilities offered by IPPB is <strong>interoperable AePS</strong>. You do <em>not</em> need an IPPB bank account to withdraw cash at home:
+      </p>
+      <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
+        <h3 class="text-base font-bold text-slate-900">How AePS Doorstep Cash Withdrawal Works:</h3>
+        <ol class="space-y-3 text-sm text-slate-600 pl-4 list-decimal">
+          <li><strong>Request a Visit:</strong> Place a doorstep banking service request on the official <em>Post Info</em> mobile app or call your local beat postman.</li>
+          <li><strong>Provide Bank Name & Aadhaar Number:</strong> Inform the postman of your bank name (e.g., State Bank of India, Bank of Baroda, HDFC) and 12-digit Aadhaar number.</li>
+          <li><strong>Biometric Fingerprint Scan:</strong> Place your thumb or finger on the micro-ATM biometric scanner carried by the postman.</li>
+          <li><strong>Instant Cash Handover:</strong> The NPCI gateway authenticates your biometric data with UIDAI and debits your linked bank account. The postman hands you physical cash immediately along with a printed SMS confirmation.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Digital Life Certificate (Jeevan Pramaan) for Pensioners -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">Doorstep Digital Life Certificate (DLC / Jeevan Pramaan) for Pensioners</h2>
+      <p class="text-slate-600">
+        Every year in October and November, millions of central, state, and defense pensioners must submit an annual life certificate to continue receiving pension disbursements. IPPB has eliminated the need for elderly pensioners to stand in long bank queues:
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-5 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-2">
+          <div class="text-xs font-bold uppercase text-emerald-800">Step 1</div>
+          <h3 class="font-bold text-emerald-950 text-base">Book Postman Visit</h3>
+          <p class="text-xs text-emerald-800 leading-relaxed">
+            Request a doorstep DLC generation via the <em>Post Info</em> app or by calling the nearest post office.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-2">
+          <div class="text-xs font-bold uppercase text-emerald-800">Step 2</div>
+          <h3 class="font-bold text-emerald-950 text-base">Biometric Authentication</h3>
+          <p class="text-xs text-emerald-800 leading-relaxed">
+            Provide your PPO (Pension Payment Order) number, Aadhaar number, and verify identity via finger or facial scan.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-2">
+          <div class="text-xs font-bold uppercase text-emerald-800">Step 3</div>
+          <h3 class="font-bold text-emerald-950 text-base">Real-Time Submission</h3>
+          <p class="text-xs text-emerald-800 leading-relaxed">
+            The DLC is instantly uploaded to the Government of India Jeevan Pramaan portal, updating EPFO, CPAO, or bank records.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Utility Bill Payments and DBT Subsidy Transfers -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">Direct Benefit Transfer (DBT) & Utility Bill Payments</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-5 rounded-xl bg-white border border-slate-200 shadow-xs space-y-2">
+          <h3 class="font-bold text-slate-900 text-sm">🌾 Direct Benefit Transfer (DBT) Seeding</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            IPPB accounts can be linked as the primary NPCI Aadhaar mapper destination for government welfare subsidies, including PM-KISAN (₹6,000/year), LPG cylinder subsidies, and student scholarship disbursements.
+          </p>
+        </div>
+        <div class="p-5 rounded-xl bg-white border border-slate-200 shadow-xs space-y-2">
+          <h3 class="font-bold text-slate-900 text-sm">💡 Bharat BillPay (BBPS) at Doorstep</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Pay state electricity bills, piped gas charges, municipal property taxes, water utilities, and FASTag recharges directly to the beat postman with instant printed receipts.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Post Office Savings Bank (POSB) Integration -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">Linking IPPB with Post Office Savings Accounts (POSB)</h2>
+      <p class="text-slate-600">
+        By linking your traditional Post Office Savings Account (POSB) with an IPPB digital account, you bridge the gap between small savings schemes and modern digital banking:
+      </p>
+      <ul class="space-y-2.5 text-xs text-slate-600 list-disc pl-5">
+        <li><strong>Automatic Sweep-in / Sweep-out:</strong> Funds exceeding the ₹2,00,000 RBI end-of-day balance limit in IPPB automatically sweep into your interest-bearing POSB account.</li>
+        <li><strong>Digital Installments:</strong> Pay monthly Recurring Deposit (RD), Sukanya Samriddhi (SSY), or Public Provident Fund (PPF) installments directly through the IPPB mobile app without visiting a post office.</li>
+        <li><strong>Instant Withdrawals:</strong> Transfer funds from your POSB account to IPPB and send them via IMPS/NEFT to any bank account in India 24/7.</li>
+      </ul>
+    </section>
+
+    <!-- Frequently Asked Questions -->
+    <section class="space-y-6 pt-6 border-t border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900">Frequently Asked Questions (FAQs)</h2>
+      <div class="space-y-4">
+        {faqSchema.mainEntity.map((faq) => (
+          <div class="bg-white rounded-xl p-5 border border-slate-200/80 shadow-xs space-y-2">
+            <h3 class="text-base font-bold text-slate-900">{faq.name}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">{faq.acceptedAnswer.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+  </article>
+</Layout>

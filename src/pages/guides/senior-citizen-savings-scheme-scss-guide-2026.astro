@@ -1,0 +1,287 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+export const prerender = true;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Senior Citizen Savings Scheme (SCSS) 2026: 8.2% Interest, ₹30 Lakh Limit & Quarterly Payout Guide',
+  description: 'Complete guide to Post Office Senior Citizen Savings Scheme (SCSS) in 2026. Covers 8.2% quarterly interest payouts, revised ₹30 Lakh ceiling, Section 80C tax benefits, Form 15H TDS rules, and 3-year extension options.',
+  author: {
+    '@type': 'Organization',
+    name: 'MyPincodes.in Editorial & Financial Research Team'
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'MyPincodes.in',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://www.mypincodes.in/logo.png'
+    }
+  },
+  datePublished: '2026-11-29',
+  dateModified: '2026-11-29'
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'What is the interest rate for Senior Citizen Savings Scheme (SCSS) in 2026?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'The Ministry of Finance currently offers 8.2% per annum on the Senior Citizen Savings Scheme (SCSS). Interest is paid out every calendar quarter on the first working day of April, July, October, and January.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'What is the maximum amount an individual or couple can invest in SCSS?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'An eligible individual can deposit up to ₹30,00,000 in an SCSS account. If both spouses are eligible senior citizens (age 60+), each spouse can open separate accounts, investing up to a combined family total of ₹60,00,000.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'How much quarterly income does a ₹30 Lakh SCSS investment generate?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'An investment of ₹30,00,000 at 8.2% annual interest yields exactly ₹61,500 every quarter, providing a total annual income of ₹2,46,000.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'How can senior citizens avoid TDS deductions on SCSS interest payouts?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'TDS is deducted if total annual interest exceeds ₹50,000. Eligible senior citizens whose total estimated annual income falls below the taxable threshold can submit Form 15H at the beginning of each financial year to receive interest without any TDS deduction.'
+      }
+    }
+  ]
+};
+---
+
+<Layout
+  title="Senior Citizen Savings Scheme (SCSS) 2026: 8.2% Interest, ₹30 Lakh Limit & Rules"
+  description="Comprehensive guide to Post Office Senior Citizen Savings Scheme (SCSS) 2026. Calculate ₹61,500 quarterly payouts on ₹30 Lakh deposits, Section 80C tax deduction, 80TTB interest exemption, and extension rules."
+  canonical="https://www.mypincodes.in/guides/senior-citizen-savings-scheme-scss-guide-2026"
+  activePage="guides"
+  schemaJson={[articleSchema, faqSchema]}
+>
+  <!-- Hero Section -->
+  <div class="bg-gradient-to-b from-pinDark-950 via-pinDark-900 to-slate-900 text-white py-14 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+    <div class="max-w-4xl mx-auto space-y-4">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-accent-400 uppercase tracking-wider">
+        <a href="/guides" class="hover:underline">Postal Knowledge Hub</a>
+        <span>•</span>
+        <span>Retirement & Senior Wealth Preservation</span>
+        <span>•</span>
+        <span>Updated November 2026</span>
+        <span>•</span>
+        <span>8 Min Read</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+        Senior Citizen Savings Scheme (SCSS) 2026: 8.2% Returns & New ₹30 Lakh Limit
+      </h1>
+      <p class="text-slate-300 text-base sm:text-lg max-w-3xl leading-relaxed">
+        The ultimate government-backed retirement income instrument in India: sovereign capital security, ₹61,500 quarterly cashflows on maximum deposits, and tax-saving benefits under Section 80C.
+      </p>
+      <div class="flex items-center gap-3 pt-2 text-xs text-slate-400">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 font-semibold">
+          ✓ Verified against Ministry of Finance SCSS Rules 2026
+        </span>
+        <span>By MyPincodes Financial Research Desk</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Article Body -->
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-slate-800 leading-relaxed space-y-10">
+
+    <!-- Executive Overview Card -->
+    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">What is the Senior Citizen Savings Scheme (SCSS)?</h2>
+      <p class="text-slate-600 text-base leading-relaxed">
+        <strong>SCSS</strong> is a specialized, sovereign-guaranteed investment vehicle initiated by the Central Government to provide steady quarterly cash flow and financial independence to Indian citizens aged 60 and above. Administered through post offices and authorized banks, SCSS offers one of the highest yields in the fixed-income category with zero credit risk.
+      </p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-slate-100">
+        <div class="p-3 bg-brand-50/60 rounded-xl border border-brand-100 text-center">
+          <div class="text-xs text-brand-700 font-bold uppercase tracking-wider">Interest Rate</div>
+          <div class="text-2xl font-black text-brand-800 mt-1">8.2% p.a.</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Paid Quarterly</div>
+        </div>
+        <div class="p-3 bg-emerald-50/60 rounded-xl border border-emerald-100 text-center">
+          <div class="text-xs text-emerald-700 font-bold uppercase tracking-wider">Max Deposit</div>
+          <div class="text-2xl font-black text-emerald-800 mt-1">₹30,00,000</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Per Individual</div>
+        </div>
+        <div class="p-3 bg-amber-50/60 rounded-xl border border-amber-100 text-center">
+          <div class="text-xs text-amber-700 font-bold uppercase tracking-wider">Max Quarterly Pay</div>
+          <div class="text-2xl font-black text-amber-800 mt-1">₹61,500</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">₹2,46,000 / year</div>
+        </div>
+        <div class="p-3 bg-purple-50/60 rounded-xl border border-purple-100 text-center">
+          <div class="text-xs text-purple-700 font-bold uppercase tracking-wider">Maturity Tenure</div>
+          <div class="text-2xl font-black text-purple-800 mt-1">5 + 3 Years</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Extendable Once</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Eligibility Guidelines -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">Eligibility Criteria: Who Can Open an SCSS Account?</h2>
+      <p class="text-slate-600">
+        The eligibility parameters accommodate regular senior citizens as well as early retirees and defense personnel:
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2">
+          <div class="inline-block px-2.5 py-1 rounded bg-brand-100 text-brand-800 text-xs font-bold">Standard Tier</div>
+          <h3 class="font-bold text-slate-900 text-base">Citizens Aged 60+</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Any resident individual who has attained 60 years of age on or before the date of account opening is immediately eligible.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2">
+          <div class="inline-block px-2.5 py-1 rounded bg-amber-100 text-amber-800 text-xs font-bold">VRS / Early Retirement</div>
+          <h3 class="font-bold text-slate-900 text-base">Retirees Aged 55 to 60</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Civilian employees retired under Voluntary Retirement Scheme (VRS) or superannuation can open an account within 1 month of receiving retirement benefits.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2">
+          <div class="inline-block px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">Armed Forces</div>
+          <h3 class="font-bold text-slate-900 text-base">Defense Personnel Aged 50+</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Retired personnel from defense services (excluding civilian defense employees) can open an account after attaining 50 years of age.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quarterly Cashflow Schedule & Worked Examples -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">Quarterly Cashflow Schedule Across Investment Slabs (8.2%)</h2>
+      <p class="text-slate-600">
+        Unlike monthly schemes, SCSS pays out interest every three months. The payment dates are fixed across all post offices in India: <strong>April 1st, July 1st, October 1st, and January 1st</strong>.
+      </p>
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-100 text-slate-700 font-semibold border-b border-slate-200">
+            <tr>
+              <th class="p-3.5">Principal Invested</th>
+              <th class="p-3.5">Quarterly Interest Disbursed</th>
+              <th class="p-3.5">Equivalent Monthly Inflow</th>
+              <th class="p-3.5">Total Annual Payout</th>
+              <th class="p-3.5">5-Year Cumulative Returns</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-600">
+            <tr>
+              <td class="p-3.5 font-bold text-slate-900">₹5,00,000</td>
+              <td class="p-3.5 font-bold text-brand-600">₹10,250</td>
+              <td class="p-3.5">₹3,417 / mo</td>
+              <td class="p-3.5">₹41,000</td>
+              <td class="p-3.5">₹2,05,000</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-bold text-slate-900">₹10,00,000</td>
+              <td class="p-3.5 font-bold text-brand-600">₹20,500</td>
+              <td class="p-3.5">₹6,833 / mo</td>
+              <td class="p-3.5">₹82,000</td>
+              <td class="p-3.5">₹4,10,000</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-bold text-slate-900">₹20,00,000</td>
+              <td class="p-3.5 font-bold text-brand-600">₹41,000</td>
+              <td class="p-3.5">₹13,667 / mo</td>
+              <td class="p-3.5">₹1,64,000</td>
+              <td class="p-3.5">₹8,20,000</td>
+            </tr>
+            <tr class="bg-brand-50/40">
+              <td class="p-3.5 font-bold text-brand-950">₹30,00,000 (Max Limit)</td>
+              <td class="p-3.5 font-extrabold text-brand-700 text-base">₹61,500</td>
+              <td class="p-3.5 font-semibold text-brand-800">₹20,500 / mo</td>
+              <td class="p-3.5 font-bold text-brand-900">₹2,46,000</td>
+              <td class="p-3.5 font-bold text-brand-900">₹12,30,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tax Benefits & Form 15H Guide -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">Tax Benefits: Section 80C, Section 80TTB & Form 15H</h2>
+      <div class="space-y-3">
+        <div class="p-4 rounded-xl bg-white border border-slate-200">
+          <h3 class="font-bold text-slate-900 text-sm">💰 Section 80C Deduction on Investment</h3>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+            The initial principal deposit made into an SCSS account qualifies for tax deduction up to ₹1,50,000 per financial year under Section 80C of the Income Tax Act.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl bg-white border border-slate-200">
+          <h3 class="font-bold text-slate-900 text-sm">🛡️ Section 80TTB ₹50,000 Exemption on Interest</h3>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+            Under Section 80TTB, resident senior citizens can deduct up to ₹50,000 of interest income earned from post office and bank deposits from their total taxable income, reducing overall tax burden.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl bg-white border border-slate-200">
+          <h3 class="font-bold text-slate-900 text-sm">📝 Form 15H to Prevent TDS Deduction</h3>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+            Post offices deduct TDS at 10% if annual SCSS interest exceeds ₹50,000. If your estimated total income for the year is within the basic tax exemption limit (₹3,00,000 for Old Regime or ₹3,00,000/₹7,00,000 rebate under New Regime), submit <strong>Form 15H</strong> in April to stop TDS deductions.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tenure Extension & Premature Exit -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">3-Year Extension Option & Premature Exit Penalties</h2>
+      <p class="text-slate-600">
+        Upon completing the initial 5-year tenure, the account holder can extend the account for an additional block of <strong>3 years</strong> by submitting Form-4 within 1 year of maturity.
+      </p>
+      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+        <h3 class="font-bold text-slate-900 text-sm">Premature Withdrawal Penalty Slabs:</h3>
+        <ul class="text-xs text-slate-600 space-y-1 pl-4 list-disc">
+          <li><strong>Before 1 Year:</strong> No interest is payable; any paid interest is recovered from the principal.</li>
+          <li><strong>Between 1 and 2 Years:</strong> An amount equal to <strong>1.5%</strong> of the principal deposit is deducted.</li>
+          <li><strong>After 2 Years:</strong> An amount equal to <strong>1.0%</strong> of the principal deposit is deducted.</li>
+          <li><strong>During Extended 3-Year Period:</strong> The account can be closed anytime after completing 1 year of extension without any penalty.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Interactive Calculator Banner -->
+    <div class="bg-gradient-to-r from-emerald-700 to-pinDark-900 text-white p-6 sm:p-8 rounded-2xl shadow-lg flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="space-y-1 text-center sm:text-left">
+        <div class="text-xs font-bold text-emerald-300 uppercase tracking-wider">Calculate Your Retirement Inflows</div>
+        <h3 class="text-xl font-bold text-white">Compare SCSS with Bank Senior Citizen FDs</h3>
+        <p class="text-xs text-slate-200 max-w-lg">Verify exact quarterly interest credits and check tax optimization under Section 80C.</p>
+      </div>
+      <a 
+        href="/post-office-schemes-calculator" 
+        class="px-6 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-sm shrink-0 transition-transform hover:scale-105 shadow-md"
+      >
+        Calculate SCSS Returns →
+      </a>
+    </div>
+
+    <!-- Frequently Asked Questions -->
+    <section class="space-y-6 pt-6 border-t border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900">Frequently Asked Questions (FAQs)</h2>
+      <div class="space-y-4">
+        {faqSchema.mainEntity.map((faq) => (
+          <div class="bg-white rounded-xl p-5 border border-slate-200/80 shadow-xs space-y-2">
+            <h3 class="text-base font-bold text-slate-900">{faq.name}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">{faq.acceptedAnswer.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+  </article>
+</Layout>

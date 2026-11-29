@@ -1,0 +1,321 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+export const prerender = true;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'India Post International Shipping & Customs Guide 2026: EMS, Air Parcel, CN22/CN23 & Tracking',
+  description: 'Complete expert handbook on sending overseas parcels via India Post in 2026. Covers International EMS Speed Post, Air Parcel, CN22 vs CN23 customs declarations, HS codes, forbidden items list, and global tracking.',
+  author: {
+    '@type': 'Organization',
+    name: 'MyPincodes.in Logistics & Customs Research Team'
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'MyPincodes.in',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://www.mypincodes.in/logo.png'
+    }
+  },
+  datePublished: '2026-11-29',
+  dateModified: '2026-11-29'
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'What is the difference between Customs Form CN22 and CN23 for India Post?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Customs Declaration CN22 is a green adhesive sticker used for small packets and gifts valued under 300 SDR (Special Drawing Rights, approx. ₹35,000) and weighing up to 2 kg. Customs Declaration CN23 is a comprehensive multi-part document required for all air parcels, commercial consignments, or goods valued above 300 SDR, requiring detailed HS codes, invoice copies, and certificate of origin.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'What are the main delivery services for sending parcels abroad via India Post?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'India Post offers four primary international mail services: 1) International EMS Speed Post (fastest, 3-9 working days with end-to-end tracking), 2) International Air Parcel (economical for packages up to 20 kg), 3) International Tracked Packet Service / ITPS (tailored for cross-border e-commerce up to 2 kg), and 4) Registered Post (for letters, documents, and lightweight merchandise).'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'Can I send medicines or food items abroad through India Post?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Prescription medicines can be shipped abroad via International EMS only if accompanied by an original doctor prescription, chemist commercial invoice, and relevant drug license / NOC. Commercial food items must be non-perishable, factory-sealed with FSSAI registration, and clearly labeled with ingredients. Homemade perishable food is strictly prohibited by most destination customs authorities.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'Why are 6-digit HS Codes mandatory for overseas postal parcels?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Under Universal Postal Union (UPU) and destination country customs mandates (including the EU Import Control System 2 and US STOP Act), electronic advance data (EAD) containing 6-digit Harmonized System (HS) codes must be transmitted before aircraft departure to prevent customs delays, heavy import penalties, or parcel returns.'
+      }
+    }
+  ]
+};
+---
+
+<Layout
+  title="India Post International Shipping Guide 2026: EMS, CN22/CN23 Customs & Rates"
+  description="Comprehensive handbook for sending international parcels with India Post. Master customs clearance with CN22 vs CN23 forms, 6-digit HS codes, prohibited items, packaging standards, and global tracking."
+  canonical="https://www.mypincodes.in/guides/india-post-international-shipping-customs-guide"
+  activePage="guides"
+  schemaJson={[articleSchema, faqSchema]}
+>
+  <!-- Hero Section -->
+  <div class="bg-gradient-to-b from-pinDark-950 via-pinDark-900 to-slate-900 text-white py-14 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+    <div class="max-w-4xl mx-auto space-y-4">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-accent-400 uppercase tracking-wider">
+        <a href="/guides" class="hover:underline">Postal Knowledge Hub</a>
+        <span>•</span>
+        <span>Cross-Border Logistics & Customs</span>
+        <span>•</span>
+        <span>Updated November 2026</span>
+        <span>•</span>
+        <span>10 Min Read</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+        India Post International Shipping Guide 2026: EMS, Customs & Packaging
+      </h1>
+      <p class="text-slate-300 text-base sm:text-lg max-w-3xl leading-relaxed">
+        Everything you need to know about booking overseas parcels with India Post: service tiers, CN22 vs CN23 declarations, HS codes, dangerous goods prohibitions, and customs clearance procedures.
+      </p>
+      <div class="flex items-center gap-3 pt-2 text-xs text-slate-400">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 font-semibold">
+          ✓ Aligned with Universal Postal Union (UPU) Guidelines 2026
+        </span>
+        <span>By MyPincodes Global Logistics Desk</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Article Body -->
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-slate-800 leading-relaxed space-y-10">
+
+    <!-- Executive Overview Card -->
+    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">Why Choose India Post for Global Shipping?</h2>
+      <p class="text-slate-600 text-base leading-relaxed">
+        <strong>India Post</strong> is a sovereign member of the <strong>Universal Postal Union (UPU)</strong>, a specialized agency of the United Nations comprising 192 member nations. When you send a parcel via India Post, it enjoys sovereign postal privileges: priority customs clearance channels, exemption from arbitrary private carrier brokerage fees, and seamless last-mile delivery by national postal carriers (like USPS in the United States, Royal Mail in the UK, Canada Post, and Deutsche Post in Germany).
+      </p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-slate-100">
+        <div class="p-3 bg-brand-50/60 rounded-xl border border-brand-100 text-center">
+          <div class="text-xs text-brand-700 font-bold uppercase tracking-wider">Fastest Service</div>
+          <div class="text-xl font-black text-brand-800 mt-1">EMS Speed Post</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">3–9 Days Transit</div>
+        </div>
+        <div class="p-3 bg-emerald-50/60 rounded-xl border border-emerald-100 text-center">
+          <div class="text-xs text-emerald-700 font-bold uppercase tracking-wider">Max Weight</div>
+          <div class="text-xl font-black text-emerald-800 mt-1">20 to 35 Kg</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Country Dependent</div>
+        </div>
+        <div class="p-3 bg-amber-50/60 rounded-xl border border-amber-100 text-center">
+          <div class="text-xs text-amber-700 font-bold uppercase tracking-wider">Customs Forms</div>
+          <div class="text-xl font-black text-amber-800 mt-1">CN22 / CN23</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Mandatory HS Codes</div>
+        </div>
+        <div class="p-3 bg-purple-50/60 rounded-xl border border-purple-100 text-center">
+          <div class="text-xs text-purple-700 font-bold uppercase tracking-wider">Global Reach</div>
+          <div class="text-xl font-black text-purple-800 mt-1">219 Countries</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">End-to-End Tracking</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service Comparison: EMS vs Air Parcel vs ITPS -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">Comparing India Post International Service Tiers</h2>
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-100 text-slate-700 font-semibold border-b border-slate-200">
+            <tr>
+              <th class="p-3.5">Service Name</th>
+              <th class="p-3.5">Ideal For</th>
+              <th class="p-3.5">Weight Ceiling</th>
+              <th class="p-3.5">Typical Transit Time</th>
+              <th class="p-3.5">Tracking Feature</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-600">
+            <tr class="bg-brand-50/30">
+              <td class="p-3.5 font-bold text-brand-900">International EMS Speed Post</td>
+              <td class="p-3.5 font-semibold text-slate-800">Urgent documents & priority merchandise</td>
+              <td class="p-3.5 font-bold text-slate-900">Up to 35 kg</td>
+              <td class="p-3.5 font-semibold text-brand-700">3 to 9 Business Days</td>
+              <td class="p-3.5 text-emerald-700 font-semibold">Real-time live milestone tracking</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-bold text-slate-900">International Air Parcel</td>
+              <td class="p-3.5">Heavy personal belongings, books & bulk shipments</td>
+              <td class="p-3.5 font-bold text-slate-900">Up to 20 kg</td>
+              <td class="p-3.5">7 to 15 Business Days</td>
+              <td class="p-3.5">Full barcode tracking via UPU</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-bold text-slate-900">International Tracked Packet (ITPS)</td>
+              <td class="p-3.5">Small e-commerce exports (Etsy, eBay, Shopify)</td>
+              <td class="p-3.5 font-bold text-slate-900">Up to 2 kg</td>
+              <td class="p-3.5">5 to 10 Business Days</td>
+              <td class="p-3.5">Affordable trackable service to 38+ countries</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-bold text-slate-900">International Registered Letter</td>
+              <td class="p-3.5">Legal contracts, academic transcripts & small gifts</td>
+              <td class="p-3.5 font-bold text-slate-900">Up to 2 kg</td>
+              <td class="p-3.5">10 to 20 Business Days</td>
+              <td class="p-3.5">Signature on delivery acknowledgment</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Customs Declarations: CN22 vs CN23 -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">Customs Clearance: Understanding Form CN22 vs Form CN23</h2>
+      <p class="text-slate-600">
+        Every package containing goods or merchandise sent outside India must be accompanied by an official UPU Customs Declaration form. Failing to attach the correct form leads to immediate customs detention:
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- CN22 Card -->
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="inline-block px-3 py-1 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">Form CN22</span>
+            <span class="text-xs text-slate-500">Green Adhesive Sticker</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Small Packets & Value &lt; 300 SDR</h3>
+          <ul class="text-xs text-slate-600 space-y-2 pl-4 list-disc">
+            <li>Used when total contents value is <strong>under 300 SDR (approx. ₹35,000)</strong>.</li>
+            <li>Weight must be <strong>2 kg or less</strong>.</li>
+            <li>Affixed directly to the outer surface of the envelope or packet.</li>
+            <li>Requires brief description of contents, net weight, monetary value, and signature.</li>
+          </ul>
+        </div>
+
+        <!-- CN23 Card -->
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="inline-block px-3 py-1 rounded bg-brand-100 text-brand-800 text-xs font-bold">Form CN23</span>
+            <span class="text-xs text-slate-500">Multi-Part Detailed Voucher</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Air Parcels & Value &gt; 300 SDR</h3>
+          <ul class="text-xs text-slate-600 space-y-2 pl-4 list-disc">
+            <li>Mandatory for all <strong>Air Parcels and EMS packages over 2 kg</strong> or valued <strong>above ₹35,000</strong>.</li>
+            <li>Requires an attached transparent plastic pouch containing 3 to 4 copies of CN23.</li>
+            <li>Must specify 6-digit Harmonized System (HS) tariff codes for each individual item.</li>
+            <li>Must enclose original commercial invoices, sender and recipient telephone/email.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Prohibited & Restricted Articles -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">Prohibited Articles Checklist (Never Pack These)</h2>
+      <p class="text-slate-600">
+        International aviation security guidelines (ICAO and IATA) strictly prohibit the following items on international postal flights from India:
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+        <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 space-y-1">
+          <strong class="text-sm font-bold block text-rose-950">🔋 Lithium Batteries & Power Banks</strong>
+          Loose lithium-ion/metal cells or standalone power banks are prohibited by air safety rules.
+        </div>
+        <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 space-y-1">
+          <strong class="text-sm font-bold block text-rose-950">🧴 Perfumes & Aerosols</strong>
+          Alcohol-based fragrances, deos, flammable sprays, nail polish, and sanitizers are hazardous cargo.
+        </div>
+        <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 space-y-1">
+          <strong class="text-sm font-bold block text-rose-950">🍲 Perishable Homemade Food</strong>
+          Home-cooked sweets, pickles, and unsealed dairy violate US FDA and EU phytosanitary border laws.
+        </div>
+        <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 space-y-1">
+          <strong class="text-sm font-bold block text-rose-950">💰 Currency & Bullion</strong>
+          Indian Rupee bank notes, foreign currencies, traveler cheques, gold, and silver bullions are illegal.
+        </div>
+        <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 space-y-1">
+          <strong class="text-sm font-bold block text-rose-950">💊 Unverified Medicines</strong>
+          Medicines without a valid doctor prescription, batch invoice, and narcotic/psychotropic clearance.
+        </div>
+        <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 space-y-1">
+          <strong class="text-sm font-bold block text-rose-950">🌿 Seeds & Agricultural Produce</strong>
+          Raw seeds, plant clippings, raw wood, and soils require strict quarantine inspection certificates.
+        </div>
+      </div>
+    </section>
+
+    <!-- Step-by-Step International Booking Procedure -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">How to Book an International Parcel: Step-by-Step</h2>
+      <ol class="space-y-4 pl-0 list-none">
+        <li class="flex items-start gap-4 p-4 rounded-xl bg-white border border-slate-200">
+          <span class="w-8 h-8 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold text-sm shrink-0">1</span>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm">Packaging in a Sturdy Corrugated Box</h3>
+            <p class="text-xs text-slate-600 mt-1">Use a clean, rigid, 3-ply or 5-ply cardboard carton. Wrap internal items in bubble wrap. Seal all seams with 2-inch wide waterproof packing tape.</p>
+          </div>
+        </li>
+        <li class="flex items-start gap-4 p-4 rounded-xl bg-white border border-slate-200">
+          <span class="w-8 h-8 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold text-sm shrink-0">2</span>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm">Write Full Destination Address in English</h3>
+            <p class="text-xs text-slate-600 mt-1">Clearly print the recipient's full name, street address, city, state/province, postal/ZIP code, country, and working local mobile number with international dialing code.</p>
+          </div>
+        </li>
+        <li class="flex items-start gap-4 p-4 rounded-xl bg-white border border-slate-200">
+          <span class="w-8 h-8 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold text-sm shrink-0">3</span>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm">Fill Customs Form (CN22 or CN23) with HS Codes</h3>
+            <p class="text-xs text-slate-600 mt-1">Itemize each article with quantity, weight, value in INR, and 6-digit HS code. Avoid generic words like "gift" or "goods" — write specific terms like "cotton shirt" or "brass decorative statue".</p>
+          </div>
+        </li>
+        <li class="flex items-start gap-4 p-4 rounded-xl bg-white border border-slate-200">
+          <span class="w-8 h-8 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold text-sm shrink-0">4</span>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm">Submit at Post Office Counter & Collect Barcode</h3>
+            <p class="text-xs text-slate-600 mt-1">Present the parcel at your Head Post Office or computerized Sub Post Office. Pay postage charges and collect your receipt with the 13-character tracking number (e.g. <code>EM123456789IN</code> or <code>CP123456789IN</code>).</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Interactive Calculator Banner -->
+    <div class="bg-gradient-to-r from-sky-600 to-pinDark-900 text-white p-6 sm:p-8 rounded-2xl shadow-lg flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="space-y-1 text-center sm:text-left">
+        <div class="text-xs font-bold text-sky-300 uppercase tracking-wider">Calculate Country-Wise Tariffs</div>
+        <h3 class="text-xl font-bold text-white">Interactive International Postage Calculator 2026</h3>
+        <p class="text-xs text-slate-200 max-w-lg">Calculate exact postage rates for USA, UK, Canada, Australia, UAE, Europe, and 200+ countries with weight sliders.</p>
+      </div>
+      <a 
+        href="/international-postage-calculator" 
+        class="px-6 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-sm shrink-0 transition-transform hover:scale-105 shadow-md"
+      >
+        Calculate Overseas Rates →
+      </a>
+    </div>
+
+    <!-- Frequently Asked Questions -->
+    <section class="space-y-6 pt-6 border-t border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900">Frequently Asked Questions (FAQs)</h2>
+      <div class="space-y-4">
+        {faqSchema.mainEntity.map((faq) => (
+          <div class="bg-white rounded-xl p-5 border border-slate-200/80 shadow-xs space-y-2">
+            <h3 class="text-base font-bold text-slate-900">{faq.name}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">{faq.acceptedAnswer.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+  </article>
+</Layout>

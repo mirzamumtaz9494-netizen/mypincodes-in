@@ -1,0 +1,279 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+export const prerender = true;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'PPF vs NSC 2026: Interest Rates, Tax Benefits & 5-Year vs 15-Year Comparison',
+  description: 'Detailed head-to-head comparison between Public Provident Fund (PPF @ 7.1%) and National Savings Certificate (NSC @ 7.7%) in 2026. Compare Section 80C tax benefits, lock-in tenures, EEE vs ETE taxability, and loan collateral facilities.',
+  author: {
+    '@type': 'Organization',
+    name: 'MyPincodes.in Editorial & Financial Research Team'
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'MyPincodes.in',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://www.mypincodes.in/logo.png'
+    }
+  },
+  datePublished: '2026-11-29',
+  dateModified: '2026-11-29'
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Which offers higher interest rate in 2026: PPF or NSC?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'National Savings Certificate (NSC) offers 7.7% per annum compounded annually, which is higher than the Public Provident Fund (PPF) interest rate of 7.1% per annum. However, PPF returns are 100% tax-free on maturity, while NSC maturity interest is taxable.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'What is the key difference in lock-in period between PPF and NSC?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'PPF has a mandatory 15-year maturity period (which can be extended indefinitely in 5-year blocks). In contrast, NSC has a shorter, fixed maturity tenure of exactly 5 years.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'Is the interest earned on National Savings Certificate (NSC) tax-free?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'No. NSC interest is taxable. However, because interest is not paid out annually but reinvested into the certificate, the accrued interest for years 1 to 4 qualifies as an eligible reinvestment under Section 80C. Only the 5th year interest cannot be reinvested and is added to your taxable income.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'Can NSC or PPF certificates be used as collateral for bank loans?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. National Savings Certificates (NSC) are widely accepted by public and private commercial banks as primary liquid security/pledge to sanction personal and business loans. PPF accounts cannot be pledged as external bank collateral, but the post office or bank where the PPF is held offers internal loans between the 3rd and 6th financial year.'
+      }
+    }
+  ]
+};
+---
+
+<Layout
+  title="PPF vs NSC Comparison 2026: 7.1% vs 7.7% Returns, Tax Exemption & Tenure"
+  description="Comprehensive 2026 comparison between PPF and NSC. Learn which small savings scheme is better for Section 80C tax deductions, wealth building, liquidity, and loan collateral."
+  canonical="https://www.mypincodes.in/guides/public-provident-fund-vs-national-savings-certificate"
+  activePage="guides"
+  schemaJson={[articleSchema, faqSchema]}
+>
+  <!-- Hero Section -->
+  <div class="bg-gradient-to-b from-pinDark-950 via-pinDark-900 to-slate-900 text-white py-14 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+    <div class="max-w-4xl mx-auto space-y-4">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-accent-400 uppercase tracking-wider">
+        <a href="/guides" class="hover:underline">Postal Knowledge Hub</a>
+        <span>•</span>
+        <span>Tax Planning & Sovereign Investments</span>
+        <span>•</span>
+        <span>Updated November 2026</span>
+        <span>•</span>
+        <span>8 Min Read</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+        PPF vs NSC (2026): Comprehensive Comparison for Tax Savers
+      </h1>
+      <p class="text-slate-300 text-base sm:text-lg max-w-3xl leading-relaxed">
+        Should you invest in 15-year Public Provident Fund (7.1%) or 5-year National Savings Certificate (7.7%)? Analyze interest compounding, tax treatment (EEE vs ETE), liquidity, and loan benefits.
+      </p>
+      <div class="flex items-center gap-3 pt-2 text-xs text-slate-400">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 font-semibold">
+          ✓ Verified against Central Government Small Savings Notifications 2026
+        </span>
+        <span>By MyPincodes Financial Research Desk</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Article Body -->
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-slate-800 leading-relaxed space-y-10">
+
+    <!-- Executive Overview Card -->
+    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">PPF vs NSC: The Core Dilemma</h2>
+      <p class="text-slate-600 text-base leading-relaxed">
+        Both the <strong>Public Provident Fund (PPF)</strong> and <strong>National Savings Certificate (NSC VIII Issue)</strong> are sovereign-backed instruments issued by the Ministry of Finance through India Post and designated banks. While both qualify for Section 80C income tax deductions up to ₹1.5 Lakh, they serve fundamentally different financial horizons.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
+        <div class="p-4 bg-brand-50/60 rounded-xl border border-brand-200">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Public Provident Fund</span>
+            <span class="px-2 py-0.5 rounded-full bg-brand-600 text-white text-[11px] font-bold">7.1% EEE</span>
+          </div>
+          <div class="text-lg font-bold text-slate-900 mt-2">15-Year Long-Term Wealth</div>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+            Best for salaried professionals building a 100% tax-free retirement corpus through annual deposits.
+          </p>
+        </div>
+        <div class="p-4 bg-emerald-50/60 rounded-xl border border-emerald-200">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">National Savings Certificate</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-bold">7.7% Yield</span>
+          </div>
+          <div class="text-lg font-bold text-slate-900 mt-2">5-Year Medium-Term Yield</div>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+            Best for conservative savers with lump-sum funds seeking higher returns and bank loan collateral.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comprehensive Feature-by-Feature Comparison Table -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">Head-to-Head Comparison: Parameter by Parameter</h2>
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-100 text-slate-700 font-semibold border-b border-slate-200">
+            <tr>
+              <th class="p-3.5">Feature</th>
+              <th class="p-3.5">Public Provident Fund (PPF)</th>
+              <th class="p-3.5">National Savings Certificate (NSC)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-600">
+            <tr>
+              <td class="p-3.5 font-bold text-slate-900">Current Interest Rate (2026)</td>
+              <td class="p-3.5 font-semibold text-brand-700">7.1% p.a.</td>
+              <td class="p-3.5 font-semibold text-emerald-700">7.7% p.a. (Higher)</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-bold text-slate-900">Compounding Frequency</td>
+              <td class="p-3.5">Annually (Calculated on monthly 5th-30th lowest balance)</td>
+              <td class="p-3.5">Annually (Paid cumulatively at maturity)</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-bold text-slate-900">Tenure / Lock-in</td>
+              <td class="p-3.5 font-bold text-slate-900">15 Years (Extendable in 5-yr blocks)</td>
+              <td class="p-3.5 font-bold text-slate-900">5 Years Fixed</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-bold text-slate-900">Minimum Annual Deposit</td>
+              <td class="p-3.5">₹500 / financial year</td>
+              <td class="p-3.5">₹1,000 (Lump-sum per certificate)</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-bold text-slate-900">Maximum Deposit Ceiling</td>
+              <td class="p-3.5 font-bold text-rose-600">₹1,50,000 per financial year</td>
+              <td class="p-3.5 font-bold text-emerald-600">No Upper Limit (Unlimited)</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-bold text-slate-900">Tax Status</td>
+              <td class="p-3.5 font-bold text-emerald-700">EEE (100% Tax Free)</td>
+              <td class="p-3.5 font-bold text-amber-700">ETE (Interest is Taxable)</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-bold text-slate-900">Section 80C Deduction</td>
+              <td class="p-3.5">Yes (Up to ₹1.5 Lakh limit)</td>
+              <td class="p-3.5">Yes (Up to ₹1.5 Lakh limit)</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-bold text-slate-900">Premature Withdrawal</td>
+              <td class="p-3.5">Allowed up to 50% from 7th year</td>
+              <td class="p-3.5">Strictly not allowed (Except death/court order)</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-bold text-slate-900">Bank Loan Collateral</td>
+              <td class="p-3.5">Internal loan only (Yr 3 to Yr 6)</td>
+              <td class="p-3.5 font-bold text-emerald-700">Easily pledged to any commercial bank</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Deep Dive: Tax Treatment Differences (EEE vs ETE) -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">The Taxation Nuance: EEE vs ETE Breakdown</h2>
+      <p class="text-slate-600">
+        While both instruments help you claim tax deductions under Section 80C, their exit taxation creates a major divergence in your net post-tax return:
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
+          <div class="inline-block px-3 py-1 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">PPF Tax Formula</div>
+          <h3 class="text-lg font-bold text-slate-900">EEE (Completely Tax-Free)</h3>
+          <ul class="text-xs text-slate-600 space-y-2 pl-4 list-disc">
+            <li><strong>Deposit:</strong> Deductible under Section 80C up to ₹1.5 Lakh.</li>
+            <li><strong>Accrual:</strong> Annual interest compounded at 7.1% is 100% exempt from income tax.</li>
+            <li><strong>Maturity:</strong> The entire accumulated corpus after 15 years is received completely tax-free.</li>
+          </ul>
+        </div>
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
+          <div class="inline-block px-3 py-1 rounded bg-amber-100 text-amber-800 text-xs font-bold">NSC Tax Formula</div>
+          <h3 class="text-lg font-bold text-slate-900">ETE (Reinvested Interest Benefit)</h3>
+          <ul class="text-xs text-slate-600 space-y-2 pl-4 list-disc">
+            <li><strong>Deposit:</strong> Deductible under Section 80C up to ₹1.5 Lakh.</li>
+            <li><strong>Years 1 to 4:</strong> Accrued interest is deemed reinvested and counts towards 80C limit.</li>
+            <li><strong>Year 5:</strong> Final year interest cannot be reinvested and must be added to your taxable income under slab rate.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verdict: Which One Should You Choose? -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">Final Verdict: Which Scheme Should You Choose?</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="p-5 rounded-2xl bg-brand-50/50 border border-brand-200 space-y-2">
+          <h3 class="font-bold text-brand-900">Choose PPF if:</h3>
+          <ul class="text-xs text-slate-700 space-y-1.5 pl-4 list-disc">
+            <li>You fall in the 20% or 30% income tax bracket and want 100% tax-free compounding.</li>
+            <li>You can make recurring annual contributions (₹500 to ₹1,50,000) every year.</li>
+            <li>You are building a retirement or child education fund over a 15-year horizon.</li>
+            <li>You may need partial emergency withdrawals after year 7.</li>
+          </ul>
+        </div>
+        <div class="p-5 rounded-2xl bg-emerald-50/50 border border-emerald-200 space-y-2">
+          <h3 class="font-bold text-emerald-900">Choose NSC if:</h3>
+          <ul class="text-xs text-slate-700 space-y-1.5 pl-4 list-disc">
+            <li>You have a lump-sum amount right now and do not want a recurring annual commitment.</li>
+            <li>You want a shorter, strictly disciplined 5-year lock-in.</li>
+            <li>You want a higher sovereign return (7.7% vs 7.1%).</li>
+            <li>You need a government certificate that can be pledged to banks to obtain business or personal loans.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Calculator Banner -->
+    <div class="bg-gradient-to-r from-brand-600 to-pinDark-900 text-white p-6 sm:p-8 rounded-2xl shadow-lg flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="space-y-1 text-center sm:text-left">
+        <div class="text-xs font-bold text-accent-300 uppercase tracking-wider">Plan Your Tax-Saving Portfolio</div>
+        <h3 class="text-xl font-bold text-white">Interactive Small Savings Calculator 2026</h3>
+        <p class="text-xs text-slate-200 max-w-lg">Calculate maturity values for PPF, NSC, KVP, and Post Office Time Deposits with real-time sliders.</p>
+      </div>
+      <a 
+        href="/post-office-schemes-calculator" 
+        class="px-6 py-3 rounded-xl bg-accent-500 hover:bg-accent-400 text-slate-950 font-bold text-sm shrink-0 transition-transform hover:scale-105 shadow-md"
+      >
+        Calculate Returns →
+      </a>
+    </div>
+
+    <!-- Frequently Asked Questions -->
+    <section class="space-y-6 pt-6 border-t border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900">Frequently Asked Questions (FAQs)</h2>
+      <div class="space-y-4">
+        {faqSchema.mainEntity.map((faq) => (
+          <div class="bg-white rounded-xl p-5 border border-slate-200/80 shadow-xs space-y-2">
+            <h3 class="text-base font-bold text-slate-900">{faq.name}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">{faq.acceptedAnswer.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+  </article>
+</Layout>

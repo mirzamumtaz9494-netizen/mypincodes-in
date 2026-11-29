@@ -14,12 +14,14 @@ interface Props {
 const {
   title = 'MyPincodes.in - All India PIN Code & Post Office Directory',
   description = 'Find all India PIN codes, post offices, Speed Post rate calculator, and courier tools. Instant lookup for 157,126+ post offices across 19,300+ postal codes.',
-  canonical = Astro.url.href,
+  canonical: propCanonical,
   activePage = 'home',
   schemaJson
 } = Astro.props;
 
-const siteUrl = 'https://mypincodes.in';
+const siteUrl = 'https://www.mypincodes.in';
+const rawCanonical = propCanonical || Astro.url.href;
+const canonical = rawCanonical.replace('https://mypincodes.in', 'https://www.mypincodes.in');
 
 // Default schema for WebSite with search action
 const defaultSchema = {

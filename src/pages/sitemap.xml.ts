@@ -4,7 +4,7 @@ import { getAllStates, getAllDistricts } from '../utils/postalData';
 export const prerender = true;
 
 export const GET: APIRoute = async () => {
-  const baseUrl = 'https://mypincodes.in';
+  const baseUrl = 'https://www.mypincodes.in';
   const states = getAllStates();
   const districts = getAllDistricts();
 
@@ -17,6 +17,13 @@ export const GET: APIRoute = async () => {
     { url: '/address-formatter', priority: '0.9', changefreq: 'monthly' },
     { url: '/distance-calculator', priority: '0.9', changefreq: 'monthly' },
     { url: '/guides', priority: '0.9', changefreq: 'weekly' },
+    { url: '/guides/sukanya-samriddhi-yojana-ssy-guide-2026', priority: '0.8', changefreq: 'monthly' },
+    { url: '/guides/post-office-monthly-income-scheme-pomis-guide', priority: '0.8', changefreq: 'monthly' },
+    { url: '/guides/senior-citizen-savings-scheme-scss-guide-2026', priority: '0.8', changefreq: 'monthly' },
+    { url: '/guides/public-provident-fund-vs-national-savings-certificate', priority: '0.8', changefreq: 'monthly' },
+    { url: '/guides/india-post-international-shipping-customs-guide', priority: '0.8', changefreq: 'monthly' },
+    { url: '/guides/india-post-payments-bank-ippb-doorstep-banking', priority: '0.8', changefreq: 'monthly' },
+    { url: '/guides/speed-post-lost-parcel-compensation-claims-process', priority: '0.8', changefreq: 'monthly' },
     { url: '/guides/how-pincode-system-works-india', priority: '0.8', changefreq: 'monthly' },
     { url: '/guides/india-post-speed-post-tracking-guide', priority: '0.8', changefreq: 'monthly' },
     { url: '/guides/courier-address-packaging-guidelines', priority: '0.8', changefreq: 'monthly' },
