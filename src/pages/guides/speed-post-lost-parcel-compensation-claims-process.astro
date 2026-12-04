@@ -89,14 +89,16 @@ const faqSchema = {
       <p class="text-slate-300 text-base sm:text-lg max-w-3xl leading-relaxed">
         Understand your legal rights under the Department of Posts Citizen's Charter: delivery SLA norms, compensation slabs, CPGRAMS escalation, and how to recover your money.
       </p>
-      <div class="flex items-center gap-3 pt-2 text-xs text-slate-400">
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 font-semibold">
-          ✓ Verified against Department of Posts (DoP) Citizen's Charter 2026
+      <div class="flex flex-wrap items-center gap-3 pt-2 text-xs text-slate-400">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800 text-slate-200 border border-slate-700 font-semibold">
+          Last updated: December 5, 2026
         </span>
-        <span>By MyPincodes Consumer Postal Rights Desk</span>
+        <span>Source: <a href="https://www.indiapost.gov.in/VAS/Pages/Content/CitizenCharter.aspx" target="_blank" rel="noopener noreferrer" class="underline text-brand-300">India Post Citizen's Charter</a> &amp; <a href="https://pgportal.gov.in" target="_blank" rel="noopener noreferrer" class="underline text-brand-300">CPGRAMS Portal ↗</a></span>
       </div>
     </div>
   </div>
+
+  {/* TODO: Verify latest Citizen's Charter SLA day counts, 30-day domestic claim window, ₹1,000 loss cap, and 30 SDR international compensation figure on indiapost.gov.in. */}
 
   <!-- Main Article Body -->
   <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-slate-800 leading-relaxed space-y-10">
@@ -133,7 +135,7 @@ const faqSchema = {
 
     <!-- Official Delivery Timelines (SLAs) -->
     <section class="space-y-4">
-      <h2 class="text-2xl font-bold text-slate-900">Official India Post Speed Post Delivery Norms</h2>
+      <h2 class="text-2xl font-bold text-slate-900">Published India Post Speed Post Delivery Norms</h2>
       <p class="text-slate-600">
         To establish whether a parcel was officially delayed, compare your actual delivery date with India Post's published Service Level Agreements (SLAs):
       </p>
