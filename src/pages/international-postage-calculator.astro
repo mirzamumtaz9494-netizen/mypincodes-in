@@ -48,7 +48,8 @@ const faqSchema = {
 
 <Layout 
   title="India Post International Postage Calculator 2026 - EMS & Air Parcel Rates"
-  description="Calculate international postage charges, delivery timelines, and customs forms (CN22/CN23) for sending letters and parcels from India to USA, UK, Canada, UAE, Australia, and 200+ countries."
+  description="Estimate international postage charges, delivery timelines, and customs forms (CN22/CN23) based on India Post published EMS and Air Parcel tariffs."
+  canonical="https://www.mypincodes.in/international-postage-calculator"
   activePage="international"
   schemaJson={[schemaJson, faqSchema]}
 >
@@ -62,7 +63,7 @@ const faqSchema = {
         India Post International <span class="text-accent-400">Postage Calculator</span>
       </h1>
       <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-        Calculate official India Post International EMS (Speed Post) and Air Parcel tariffs, customs clearance requirements (CN22/CN23), and delivery transit times across 200+ global destinations.
+        Estimate India Post International EMS (Speed Post) and Air Parcel tariffs, customs clearance requirements (CN22/CN23), and delivery transit times across 200+ destinations based on published postal schedules.
       </p>
 
       <div class="pt-2 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-300">
@@ -216,16 +217,22 @@ const faqSchema = {
       </div>
     </div>
 
-    <!-- Official International Speed Post Rate Table for Top Destinations -->
+    <!-- International Speed Post Rate Table for Top Destinations -->
     <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-6">
-      <div>
-        <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">Official 2026 Tariff Slabs</span>
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
-          International Speed Post (EMS) Standard Rate Matrix
-        </h2>
-        <p class="text-xs text-slate-500 mt-1">
-          Representative tariffs for documents and parcels across major international postal zones from India.
-        </p>
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">Based on India Post Published Tariffs</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
+            International Speed Post (EMS) Indicative Rate Matrix
+          </h2>
+          <p class="text-xs text-slate-500 mt-1">
+            Indicative rates compiled from India Post international schedules.
+            <a href="https://www.indiapost.gov.in/MBE/Pages/Content/International-Speed-Post-.aspx" target="_blank" rel="noopener noreferrer" class="text-brand-600 underline font-medium">Source: indiapost.gov.in ↗</a>
+          </p>
+        </div>
+        <span class="inline-flex self-start sm:self-auto items-center px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200">
+          Last verified: October 2026
+        </span>
       </div>
 
       <div class="overflow-x-auto">
