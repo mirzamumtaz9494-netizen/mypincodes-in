@@ -58,7 +58,7 @@ const combinedSchema = {
           name: `How long does Speed Post take to deliver to ${district.name}?`,
           acceptedAnswer: {
             '@type': 'Answer',
-            text: `Under official India Post delivery standards, local delivery within ${district.name} takes 1 to 2 business days. Parcels from other districts within ${district.state} arrive in 2 to 3 days, while inter-state or metro consignments generally arrive within 3 to 5 business days.`
+            text: `Under India Post's published delivery standards, local delivery within ${district.name} takes 1 to 2 business days. Parcels from other districts within ${district.state} arrive in 2 to 3 days, while inter-state or metro consignments generally arrive within 3 to 5 business days.`
           }
         },
         {
@@ -208,7 +208,7 @@ const combinedSchema = {
           <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
             Speed Post Delivery Times & Norms for {district.name}
           </h2>
-          <p class="text-xs text-slate-500 mt-0.5">Official Citizen's Charter transit standards published by Department of Posts.</p>
+          <p class="text-xs text-slate-500 mt-0.5">Published Citizen's Charter transit standards by Department of Posts.</p>
         </div>
         <a href="/speed-post-calculator" class="inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:text-brand-700 hover:underline">
           <span>Calculate Exact Postage</span>
