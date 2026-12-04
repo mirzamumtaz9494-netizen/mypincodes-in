@@ -6,8 +6,9 @@ export const prerender = true;
 
 <Layout 
   title="Terms of Service - MyPincodes.in"
-  description="Terms and conditions governing the use of MyPincodes.in postal directory and courier utility tools."
-  activePage="home"
+  description="Terms and conditions governing the use of MyPincodes.in postal directory, calculators, and editorial guides."
+  canonical="https://www.mypincodes.in/terms"
+  activePage="about"
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
     <div class="bg-white rounded-2xl border border-slate-200/80 p-8 sm:p-12 shadow-sm space-y-6">
@@ -18,33 +19,38 @@ export const prerender = true;
           Terms of Service
         </h1>
         <p class="text-slate-500 text-xs mt-2">
-          Last updated: October 2026
+          Last updated: December 5, 2026
         </p>
       </div>
 
       <div class="prose prose-slate max-w-none text-xs sm:text-sm text-slate-700 leading-relaxed space-y-4">
         <p>
-          Welcome to <strong>MyPincodes.in</strong>. By accessing or using this website, you agree to be bound by these Terms of Service. If you disagree with any part of these terms, please discontinue use of our site.
+          Welcome to <strong>MyPincodes.in</strong>, operated by <strong>{'{{OWNER_NAME}}'}</strong>. By accessing or using this website, you agree to comply with these Terms of Service. If you do not agree with any provision below, please discontinue using the website.
         </p>
 
-        <h2 class="text-base font-bold text-slate-900 pt-3">1. Use of Content & Tools</h2>
+        <h2 class="text-base font-bold text-slate-900 pt-3">1. Informational Purpose Only</h2>
         <p>
-          All information, postal data lookup tools, Speed Post calculators, and address formatters provided on MyPincodes.in are for informational and logistical guidance purposes only. While we endeavor to keep the information current and accurate, we make no representations or warranties of any kind regarding completeness or accuracy.
+          All postal codes, post office names, geographic coordinates, Speed Post rate estimates, savings scheme calculators, and educational guides on MyPincodes.in are provided strictly for general informational reference. While we actively validate and update compiled public records, postal circles, office statuses, interest rates, and government tariffs change periodically without prior notice. Always verify critical information directly with <a href="https://www.indiapost.gov.in" target="_blank" rel="noopener noreferrer" class="text-brand-600 underline">India Post</a> or the relevant authority before relying on it for financial, legal, or commercial shipments.
         </p>
 
-        <h2 class="text-base font-bold text-slate-900 pt-3">2. Intellectual Property</h2>
+        <h2 class="text-base font-bold text-slate-900 pt-3">2. Acceptable Use</h2>
         <p>
-          The website design, proprietary software scripts, calculators, user interface, brand assets, and curated layouts are the property of MyPincodes.in. Public domain government data (such as postal code assignments) remain the property of their respective official bodies.
+          You may search, browse, and use our online calculators and formatted address labels for personal or business parcel preparation. Automated bulk scraping, denial-of-service requests, or republishing our original editorial guides as your own work without permission is prohibited.
         </p>
 
-        <h2 class="text-base font-bold text-slate-900 pt-3">3. Limitation of Liability</h2>
+        <h2 class="text-base font-bold text-slate-900 pt-3">3. Intellectual Property &amp; Public Datasets</h2>
         <p>
-          In no event shall MyPincodes.in, its operators, or contributors be liable for any indirect, incidental, special, consequential, or punitive damages resulting from the use of or inability to use our tools, postal calculations, or directory entries.
+          The website design, original prose, calculator scripts, and curated user interface belong to MyPincodes.in ({'{{OWNER_NAME}}'}). Underlying public postal directory records originate from Indian Open Government Data (<a href="https://data.gov.in" target="_blank" rel="noopener noreferrer" class="text-brand-600 underline">data.gov.in</a>) and remain subject to their respective open government data licenses.
         </p>
 
-        <h2 class="text-base font-bold text-slate-900 pt-3">4. Modifications to the Service</h2>
+        <h2 class="text-base font-bold text-slate-900 pt-3">4. Limitation of Liability</h2>
         <p>
-          We reserve the right to withdraw or amend our service, data tables, or utilities without notice.
+          In no event shall MyPincodes.in or {'{{OWNER_NAME}}'} be liable for any direct, indirect, incidental, or consequential damages arising from shipping delays, tariff discrepancies, misaddressed parcels, or reliance on calculator estimates.
+        </p>
+
+        <h2 class="text-base font-bold text-slate-900 pt-3">5. Contact &amp; Governing Law</h2>
+        <p>
+          These terms are governed by the laws of India. Questions regarding these Terms of Service may be sent to <a href="mailto:{{CONTACT_EMAIL}}" class="text-brand-600 underline">{'{{CONTACT_EMAIL}}'}</a>.
         </p>
       </div>
 

@@ -6,7 +6,7 @@ export const prerender = true;
 
 <Layout 
   title="Privacy Policy - MyPincodes.in"
-  description="Privacy Policy for MyPincodes.in explaining data collection, Google Analytics 4, Google AdSense cookies, user opt-out rights, and compliance with Indian DPDP Act and GDPR."
+  description="Privacy Policy for MyPincodes.in detailing cookies, Google Analytics, Google AdSense advertising and opt-out controls (adssettings.google.com), and compliance with Indian IT Act & DPDP Act."
   canonical="https://www.mypincodes.in/privacy-policy"
   activePage="about"
 >
@@ -14,62 +14,61 @@ export const prerender = true;
     <div class="bg-white rounded-2xl border border-slate-200/80 p-8 sm:p-12 shadow-sm space-y-6">
       
       <div class="border-b border-slate-100 pb-6">
-        <span class="text-xs uppercase font-bold text-brand-600 tracking-wider">Compliance & Transparency</span>
+        <span class="text-xs uppercase font-bold text-brand-600 tracking-wider">Legal &amp; Data Protection</span>
         <h1 class="text-3xl font-extrabold text-slate-900 mt-1">
           Privacy Policy
         </h1>
         <p class="text-slate-500 text-xs mt-2">
-          Last updated: December 2026
+          Last updated: December 5, 2026 • Controller: {'{{OWNER_NAME}}'}
         </p>
       </div>
 
       <div class="prose prose-slate max-w-none text-xs sm:text-sm text-slate-700 leading-relaxed space-y-4">
         <p>
-          At <strong>MyPincodes.in</strong>, accessible from <a href="https://www.mypincodes.in" class="text-brand-600 underline">https://www.mypincodes.in</a>, safeguarding visitor privacy is a foundational priority. This Privacy Policy explains what limited technical information may be processed when you use our PIN code search tools, calculators, or editorial guides, how third-party services such as Google Analytics and Google AdSense operate, and your rights regarding cookies and personal data.
+          This Privacy Policy explains how <strong>MyPincodes.in</strong> (<a href="https://www.mypincodes.in" class="text-brand-600 underline">https://www.mypincodes.in</a>), operated by <strong>{'{{OWNER_NAME}}'}</strong>, collects, uses, and safeguards technical and communication data in accordance with applicable Indian law, including the <strong>Information Technology Act, 2000</strong> (and SPDI Rules) and the <strong>Digital Personal Data Protection (DPDP) Act, 2023</strong>.
         </p>
 
-        <h2 class="text-base font-bold text-slate-900 pt-3">1. Information We Collect</h2>
+        <h2 class="text-base font-bold text-slate-900 pt-3">1. Information You Provide &amp; Browser-Side Calculators</h2>
         <p>
-          MyPincodes.in is a free, open public postal reference portal. You are never required to create an account, register, or submit sensitive personal financial data to search PIN codes, calculate Speed Post charges, simulate small savings scheme maturity estimates, or format mailing labels. All calculator inputs (weight, scheme tenure, or postal addresses) run locally inside your browser session and are not stored on our servers.
+          MyPincodes.in does not require user registration, accounts, or logins. Calculator inputs (such as parcel weights, PIN codes, shipping address fields, or savings deposit amounts) are processed in your browser session solely to display estimates and formatted text; we do not store those calculator inputs in user profiles.
         </p>
         <p>
-          If you initiate direct email correspondence with us via <a href="/contact" class="text-brand-600 underline">contact@mypincodes.in</a> or <a href="/contact" class="text-brand-600 underline">data@mypincodes.in</a>, we receive your name, email address, and message contents solely to respond to your inquiry or data correction report.
-        </p>
-
-        <h2 class="text-base font-bold text-slate-900 pt-3">2. Server Log Files & Google Analytics 4 (GA4)</h2>
-        <p>
-          Like standard web platforms, our edge hosting infrastructure (Vercel) and analytics integration (<strong>Google Analytics 4</strong>) process anonymized diagnostic and aggregate traffic metrics. These may include browser type, device viewport, approximate city/country region, referring pages, page load latency, and pages visited. This data is used strictly to measure website performance, diagnose technical errors, and understand which postal guides are most helpful to visitors.
+          If you send us an email at <a href="mailto:{{CONTACT_EMAIL}}" class="text-brand-600 underline">{'{{CONTACT_EMAIL}}'}</a> or submit a correction inquiry via our <a href="/contact" class="text-brand-600 underline">Contact Page</a>, we process your name, email address, and message contents only to respond to your request.
         </p>
 
-        <h2 class="text-base font-bold text-slate-900 pt-3">3. Cookies & Web Beacons</h2>
+        <h2 class="text-base font-bold text-slate-900 pt-3">2. Log Files &amp; Google Analytics</h2>
         <p>
-          MyPincodes.in uses standard browser cookies via third-party partners to store user preferences and optimize user experience. You can choose to disable or clear cookies at any time through your browser settings.
+          Standard server access logs on our hosting platform (Vercel) record technical request metadata such as browser type, operating system, referring URL, requested path, and timestamp for security monitoring and reliability diagnostics.
+        </p>
+        <p>
+          We also use <strong>Google Analytics 4</strong> to understand aggregate traffic volume, device usage, and popular postal guides so we can improve site accuracy and speed. Google Analytics may set first-party or third-party cookies to measure aggregated visitor interactions without identifying you personally by name.
         </p>
 
-        <h2 class="text-base font-bold text-slate-900 pt-3">4. Google AdSense & Third-Party Advertising Partners</h2>
+        <h2 class="text-base font-bold text-slate-900 pt-3">3. Cookies &amp; Third-Party Advertising (Google AdSense)</h2>
         <p>
-          We partner with <strong>Google AdSense</strong> (Publisher ID: <code>ca-pub-7219477762283829</code>) to display relevant advertisements on www.mypincodes.in so our tools remain free to all visitors.
+          MyPincodes.in uses cookies to support analytics and third-party advertising services, including <strong>Google AdSense</strong>, when enabled:
         </p>
         <ul class="list-disc list-inside space-y-1.5 pl-2 text-slate-600">
-          <li>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites on the internet.</li>
-          <li>Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to www.mypincodes.in and/or other sites across the web.</li>
-          <li>Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" class="text-brand-600 underline">Google Ads Settings</a> or <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" class="text-brand-600 underline">Google Advertising & Privacy Policies</a>.</li>
-          <li>Alternatively, visitors can opt out of third-party vendor use of cookies for personalized advertising by visiting <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="text-brand-600 underline">aboutads.info</a>.</li>
+          <li>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to MyPincodes.in or other websites on the internet.</li>
+          <li>Google's use of advertising cookies enables it and its partners to serve personalized or non-personalized ads to visitors.</li>
+          <li>
+            <strong>How to Opt Out:</strong> You may opt out of personalized advertising at any time by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="text-brand-600 underline font-medium">https://adssettings.google.com</a> or by managing cookie permissions directly in your web browser settings. You may also review Google's advertising practices at <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" class="text-brand-600 underline">policies.google.com/technologies/ads</a> and industry opt-out choices at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="text-brand-600 underline">aboutads.info/choices</a>.
+          </li>
         </ul>
 
-        <h2 class="text-base font-bold text-slate-900 pt-3">5. User Privacy Rights (Indian DPDP Act, GDPR & CCPA)</h2>
+        <h2 class="text-base font-bold text-slate-900 pt-3">4. Data Principal Rights (IT Act &amp; DPDP Act, India)</h2>
         <p>
-          In accordance with the <strong>Digital Personal Data Protection (DPDP) Act of India</strong>, GDPR (for EEA visitors), and CCPA (for California visitors), you retain full rights to withdraw cookie consent via your browser preferences, opt out of personalized ad targeting, or request deletion of any email inquiries previously sent to our editorial team.
+          Under the Indian Digital Personal Data Protection Act, 2023 and applicable regional privacy laws, you have the right to request access to, correction of, or erasure of any personal correspondence you sent to us, and to withdraw consent for non-essential cookies via browser controls or Google Ads Settings.
         </p>
 
-        <h2 class="text-base font-bold text-slate-900 pt-3">6. Children's Information</h2>
+        <h2 class="text-base font-bold text-slate-900 pt-3">5. Children's Privacy</h2>
         <p>
-          MyPincodes.in does not knowingly collect any Personal Identifiable Information from children under the age of 13 (or 18 under Indian DPDP guidelines without guardian consent). If you believe a child has submitted personal correspondence to our support email, please contact us immediately so we can purge it.
+          MyPincodes.in is a general postal reference utility and does not knowingly collect personal data from children under 18 years of age without verifiable parental or guardian consent.
         </p>
 
-        <h2 class="text-base font-bold text-slate-900 pt-3">7. Contact Regarding Privacy</h2>
+        <h2 class="text-base font-bold text-slate-900 pt-3">6. Grievance &amp; Contact</h2>
         <p>
-          If you have additional questions or require more information about our Privacy Policy, please reach us at <strong>contact@mypincodes.in</strong> or via our <a href="/contact" class="text-brand-600 underline">Contact Page</a>.
+          For privacy questions, cookie inquiries, or data deletion requests, contact <strong>{'{{OWNER_NAME}}'}</strong> at <a href="mailto:{{CONTACT_EMAIL}}" class="text-brand-600 underline">{'{{CONTACT_EMAIL}}'}</a> ({'{{BUSINESS_ADDRESS_OPTIONAL}}'}).
         </p>
       </div>
 

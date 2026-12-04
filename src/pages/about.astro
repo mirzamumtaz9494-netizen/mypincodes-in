@@ -1,62 +1,81 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { DATASET_SOURCE_LABEL, DATASET_LAST_UPDATED } from '../utils/postalData';
 
 export const prerender = true;
 ---
 
 <Layout 
-  title="About Us - MyPincodes.in Editorial & Postal Research Desk"
-  description="Learn about MyPincodes.in, our mission to simplify India Post information, postal calculators, small savings scheme guides, and courier utilities."
+  title="About Us - MyPincodes.in Editorial & Postal Data Reference"
+  description="Learn about MyPincodes.in: our purpose, public data sources (data.gov.in & indiapost.gov.in), data validation & update workflow, and how users can report corrections."
   canonical="https://www.mypincodes.in/about"
   activePage="about"
 >
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-    <div class="bg-white rounded-2xl border border-slate-200/80 p-8 sm:p-12 shadow-sm space-y-6">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="bg-white rounded-2xl border border-slate-200/80 p-8 sm:p-12 shadow-sm space-y-8">
       
       <div class="border-b border-slate-100 pb-6">
-        <span class="text-xs uppercase font-bold text-brand-600 tracking-wider">About The Project</span>
+        <span class="text-xs uppercase font-bold text-brand-600 tracking-wider">About This Platform</span>
         <h1 class="text-3xl font-extrabold text-slate-900 mt-1">
           About MyPincodes<span class="text-accent-500">.in</span>
         </h1>
-        <p class="text-slate-500 text-sm mt-2">
-          Empowering Indian citizens, e-commerce businesses, and logistics professionals with fast, accurate postal intelligence.
+        <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+          An independent Indian postal directory, courier addressing aid, and postage estimation toolset built on open public datasets.
         </p>
       </div>
 
-      <div class="prose prose-slate max-w-none text-sm text-slate-700 leading-relaxed space-y-4">
-        <p>
-          <strong>MyPincodes.in</strong> was established to provide a modern, lightning-fast, and ad-clutter-free reference for postal data across India. With over 157,000 post offices and 19,300+ unique PIN codes spanning 737 districts, finding accurate postal circles, delivery statuses, and exact shipping tariffs has traditionally been frustrating and slow.
-        </p>
+      <div class="space-y-6 text-sm text-slate-700 leading-relaxed">
+        <section class="space-y-2">
+          <h2 class="text-lg font-bold text-slate-900">1. Purpose of the Site</h2>
+          <p>
+            <strong>MyPincodes.in</strong> helps Indian citizens, students, e-commerce sellers, and logistics senders look up 6-digit Postal Index Numbers (PIN codes), inspect local post office categories (HO, SO, BO), estimate domestic and international parcel charges, and format standardized courier labels to reduce misdeliveries.
+          </p>
+          <p>
+            MyPincodes.in is operated independently by <strong>{'{{OWNER_NAME}}'}</strong> and is <strong>not affiliated with India Post, the Department of Posts, or the Government of India</strong>.
+          </p>
+        </section>
 
-        <h2 class="text-lg font-bold text-slate-900 pt-4">Our Core Mission</h2>
-        <p>
-          Our mission is to build the fastest, most reliable open postal and logistics utility suite in India. We aim to:
-        </p>
-        <ul class="list-disc list-inside space-y-1.5 pl-2 text-slate-600">
-          <li>Provide instant, zero-wait autocomplete lookup for any Indian locality or PIN code.</li>
-          <li>Offer transparent and up-to-date India Post Speed Post tariff calculations with official GST rules.</li>
-          <li>Standardize messy postal addresses into compliant shipping label formats to reduce Return-To-Origin (RTO) rates for small merchants.</li>
-          <li>Deliver structured geographic data and transit distance estimates between Indian postal zones.</li>
-        </ul>
+        <section class="space-y-2">
+          <h2 class="text-lg font-bold text-slate-900">2. Public Data Sources</h2>
+          <ul class="list-disc list-inside space-y-1.5 pl-2 text-slate-600">
+            <li>
+              <strong>Post Office Directory &amp; Boundaries:</strong> Compiled from public releases published via {DATASET_SOURCE_LABEL} (dataset snapshot: {DATASET_LAST_UPDATED}).
+            </li>
+            <li>
+              <strong>Domestic &amp; International Postage Tariffs:</strong> Indicative slabs compiled from published schedules on <a href="https://www.indiapost.gov.in" target="_blank" rel="noopener noreferrer" class="text-brand-600 underline">indiapost.gov.in</a>.
+            </li>
+            <li>
+              <strong>Small Savings Scheme Interest Rates:</strong> Based on quarterly public notifications issued by the Ministry of Finance, Department of Economic Affairs (<a href="https://dea.gov.in" target="_blank" rel="noopener noreferrer" class="text-brand-600 underline">dea.gov.in</a>).
+            </li>
+          </ul>
+        </section>
 
-        <h2 class="text-lg font-bold text-slate-900 pt-4">Data Integrity & Sources</h2>
-        <p>
-          The postal records, post office classifications, and regional administrative divisions hosted on this platform are cross-referenced with public gazette directories provided by the <strong>Department of Posts, Ministry of Communications, Government of India</strong> (Open Government Data - data.gov.in). Small savings scheme interest rates are calibrated against the quarterly notifications issued by the <strong>Ministry of Finance, Department of Economic Affairs</strong>.
-        </p>
+        <section class="space-y-2">
+          <h2 class="text-lg font-bold text-slate-900">3. Data Validation &amp; Update Process</h2>
+          <p>
+            Raw open postal datasets often contain uncleaned coordinate outliers, missing entries, or inconsistent office-type abbreviations. Before publication, our build pipeline:
+          </p>
+          <ul class="list-disc list-inside space-y-1.5 pl-2 text-slate-600">
+            <li>Normalizes office classifications into Head Offices (HO), Sub Offices (SO), and Branch Offices (BO) using dataset types and name suffixes.</li>
+            <li>Filters geographic coordinates against India's bounding box (6.5°–37.5° N, 68°–98° E) and suppresses coordinates more than 50 km away from each district's median centroid instead of displaying misleading locations.</li>
+            <li>Evaluates each PIN page with an automated quality score so thin or coordinate-less records remain excluded from search engine indexing until verified.</li>
+            <li>Reviews small savings and postal rate schedules whenever quarterly Ministry of Finance or India Post notifications are issued.</li>
+          </ul>
+        </section>
 
-        <h2 class="text-lg font-bold text-slate-900 pt-4">Editorial Standards & Fact-Checking</h2>
-        <p>
-          Our in-house postal logistics research desk routinely reviews postal circle restructuring, newly commissioned Sub Offices (SO), and revisions in postal tariffs. Every guide and tariff schedule published on MyPincodes.in undergoes rigorous fact-checking against official India Post Citizen Charters and Universal Postal Union (UPU) international transit agreements.
-        </p>
+        <section class="space-y-2">
+          <h2 class="text-lg font-bold text-slate-900">4. How Data Errors Are Corrected</h2>
+          <p>
+            District bifurcations, newly commissioned Sub Offices, and relocated rural Branch Offices occur periodically. Every individual PIN code page includes a direct <strong>"Report a data error"</strong> link that opens a pre-filled correction form on our <a href="/contact" class="text-brand-600 font-semibold underline">Contact Page</a>. Verified reports cross-checked against public India Post records are patched directly in our structured directory.
+          </p>
+        </section>
 
-        <h2 class="text-lg font-bold text-slate-900 pt-4">Zero-Clutter Philosophy</h2>
-        <p>
-          Unlike legacy directory portals that overwhelm visitors with misleading pop-ups and intrusive redirects, MyPincodes.in is engineered with high Core Web Vitals performance standards, clean mobile typography, and respectful advertising placements.
-        </p>
-
-        <div class="pt-6 border-t border-slate-100 text-xs text-slate-500">
-          Have feedback, corrections, or suggestions? Visit our <a href="/contact" class="text-brand-600 font-semibold underline">Contact Us</a> page.
-        </div>
+        <section class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs text-slate-600">
+          <h2 class="text-sm font-bold text-slate-900">Publisher &amp; Editorial Contact Details</h2>
+          <p><strong>Publisher / Maintainer:</strong> {'{{OWNER_NAME}}'}</p>
+          <p><strong>Contact Email:</strong> <a href="mailto:{{CONTACT_EMAIL}}" class="text-brand-600 underline font-medium">{'{{CONTACT_EMAIL}}'}</a></p>
+          <p><strong>Mailing Address:</strong> {'{{BUSINESS_ADDRESS_OPTIONAL}}'}</p>
+        </section>
       </div>
 
     </div>

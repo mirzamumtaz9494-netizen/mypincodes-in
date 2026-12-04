@@ -5,8 +5,8 @@ export const prerender = true;
 ---
 
 <Layout 
-  title="Contact Us - MyPincodes.in Editorial & Data Support Desk"
-  description="Contact the MyPincodes.in editorial and data operations team for post office boundary corrections, Speed Post tariff updates, API queries, or general support."
+  title="Contact Us & Report Data Errors - MyPincodes.in"
+  description="Contact MyPincodes.in to report a PIN code or post office data error, suggest rate corrections, or ask general questions."
   canonical="https://www.mypincodes.in/contact"
   activePage="about"
 >
@@ -14,45 +14,47 @@ export const prerender = true;
     <div class="bg-white rounded-2xl border border-slate-200/80 p-8 sm:p-10 shadow-sm space-y-6">
       
       <div class="border-b border-slate-100 pb-6">
-        <span class="text-xs uppercase font-bold text-brand-600 tracking-wider">Support & Corrections Desk</span>
+        <span class="text-xs uppercase font-bold text-brand-600 tracking-wider">Support &amp; Data Corrections</span>
         <h1 class="text-3xl font-extrabold text-slate-900 mt-1">
           Contact MyPincodes.in
         </h1>
         <p class="text-slate-600 text-sm mt-2 leading-relaxed">
-          Have a question regarding a post office jurisdiction, small savings rate update, or courier formatting standard? Reach out directly to our editorial and data verification desk below.
+          Spotted an incorrect post office category, broken coordinate, or outdated postal tariff? Use the pre-filled inquiry form below or write directly to our contact address.
         </p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-2">
-        <a href="mailto:contact@mypincodes.in" class="p-5 rounded-xl bg-slate-50 border border-slate-200 hover:border-brand-400 transition-all block">
-          <div class="text-xs font-bold text-brand-700 uppercase">General Support</div>
-          <div class="text-sm font-bold text-slate-900 mt-1 break-all">contact@mypincodes.in</div>
+        <a href="mailto:{{CONTACT_EMAIL}}" class="p-5 rounded-xl bg-slate-50 border border-slate-200 hover:border-brand-400 transition-all block">
+          <div class="text-xs font-bold text-brand-700 uppercase">Primary Contact Email</div>
+          <div class="text-sm font-bold text-slate-900 mt-1 break-all">{'{{CONTACT_EMAIL}}'}</div>
           <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-            General inquiries, partnership queries, and editorial feedback.
-          </p>
-        </a>
-
-        <a href="mailto:data@mypincodes.in" class="p-5 rounded-xl bg-slate-50 border border-slate-200 hover:border-brand-400 transition-all block">
-          <div class="text-xs font-bold text-emerald-700 uppercase">Postal Data Corrections</div>
-          <div class="text-sm font-bold text-slate-900 mt-1 break-all">data@mypincodes.in</div>
-          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-            Report newly opened Sub Offices, bifurcated PIN codes, or updated delivery status.
+            Direct email for feedback, data error reports, and privacy inquiries.
           </p>
         </a>
 
         <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="text-xs font-bold text-slate-500 uppercase">Editorial Desk & Hours</div>
-          <div class="text-sm font-bold text-slate-900 mt-1">Hyderabad / Bengaluru, India</div>
+          <div class="text-xs font-bold text-emerald-700 uppercase">Maintained By</div>
+          <div class="text-sm font-bold text-slate-900 mt-1">{'{{OWNER_NAME}}'}</div>
           <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-            Mon – Fri, 10:00 AM – 6:00 PM IST. Typical response within 24–48 business hours.
+            Independent publisher reviewing directory updates against public data.gov.in releases.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-xs font-bold text-slate-500 uppercase">Mailing Location</div>
+          <div class="text-sm font-bold text-slate-900 mt-1">{'{{BUSINESS_ADDRESS_OPTIONAL}}'}</div>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+            Please include the 6-digit PIN code when reporting a directory error.
           </p>
         </div>
       </div>
 
-      <!-- Direct Email Composer / Inquiry Form -->
+      <!-- Prefill-Aware Inquiry / Data Error Form -->
       <div class="pt-6 border-t border-slate-100">
-        <h2 class="text-lg font-bold text-slate-900 mb-1">Compose an Email to Our Editorial Team</h2>
-        <p class="text-xs text-slate-500 mb-4">Fill in the fields below to launch your default email client pre-addressed to our desk, or copy your drafted message directly.</p>
+        <h2 class="text-lg font-bold text-slate-900 mb-1">Send an Inquiry or Report a PIN Code Error</h2>
+        <p class="text-xs text-slate-500 mb-4">
+          Submitting this form prepares a pre-addressed email in your mail app (or lets you copy the formatted report cleanly if your browser does not open a mail client).
+        </p>
         
         <form id="contactForm" class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -62,64 +64,104 @@ export const prerender = true;
             </div>
             <div>
               <label for="contactEmail" class="block text-xs font-semibold text-slate-700 uppercase mb-1">Email Address *</label>
-              <input type="email" id="contactEmail" required placeholder="you@domain.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+              <input type="email" id="contactEmail" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
             </div>
           </div>
-          <div>
-            <label for="contactCategory" class="block text-xs font-semibold text-slate-700 uppercase mb-1">Inquiry Topic</label>
-            <select id="contactCategory" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none">
-              <option value="Postal Data Correction">Postal Data / PIN Code Correction</option>
-              <option value="Small Savings / Calculator Query">Small Savings / Speed Post Rate Update</option>
-              <option value="Privacy & Policy Inquiry">Privacy Policy / Advertising Compliance</option>
-              <option value="General Feedback">General Feedback or Suggestion</option>
-            </select>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contactCategory" class="block text-xs font-semibold text-slate-700 uppercase mb-1">Inquiry Topic</label>
+              <select id="contactCategory" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                <option value="Postal Data Correction">Postal Data / PIN Code Correction</option>
+                <option value="Small Savings / Calculator Query">Small Savings / Speed Post Rate Update</option>
+                <option value="Privacy & Policy Inquiry">Privacy Policy / Legal Notice</option>
+                <option value="General Feedback">General Feedback</option>
+              </select>
+            </div>
+            <div>
+              <label for="contactPin" class="block text-xs font-semibold text-slate-700 uppercase mb-1">PIN Code (If applicable)</label>
+              <input type="text" id="contactPin" maxlength="6" placeholder="e.g. 500001" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
           </div>
+
+          <div>
+            <label for="contactSubject" class="block text-xs font-semibold text-slate-700 uppercase mb-1">Subject *</label>
+            <input type="text" id="contactSubject" required placeholder="Brief summary of your message" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+          </div>
+
           <div>
             <label for="contactMessage" class="block text-xs font-semibold text-slate-700 uppercase mb-1">Message Details *</label>
-            <textarea id="contactMessage" rows="4" required placeholder="Include PIN code, post office name, or specific page URL if reporting a correction..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"></textarea>
+            <textarea id="contactMessage" rows="4" required placeholder="Describe the post office name, correction needed, or question..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"></textarea>
           </div>
-          <div class="flex flex-wrap items-center gap-3">
-            <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition-all">
-              Prepare Email Inquiry →
-            </button>
-          </div>
+
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition-all">
+            Open Email Draft →
+          </button>
         </form>
 
-        <div id="contactFeedback" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1">
-          <div class="font-bold">✓ Inquiry Prepared</div>
-          <p>Your email client should open with your message addressed to <strong>contact@mypincodes.in</strong>. If your browser blocks mailto links, please write directly to <strong>contact@mypincodes.in</strong>.</p>
+        <div id="contactFeedback" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-2">
+          <div class="font-bold">✓ Email Draft Prepared</div>
+          <p>Your default mail app should launch addressed to <strong>{'{{CONTACT_EMAIL}}'}</strong>. If it does not open automatically, email us directly with the details below:</p>
+          <pre id="draftPreview" class="bg-white p-3 rounded-lg border border-emerald-200 font-mono text-[11px] whitespace-pre-wrap select-all"></pre>
         </div>
       </div>
 
     </div>
 
-    <!-- Helpful Clarification Note -->
+    <!-- Parcel Tracking Disclaimer -->
     <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6 text-xs text-amber-900 leading-relaxed space-y-2">
-      <div class="font-bold text-sm">Important Note Regarding Parcel Tracking & Post Office Complaints:</div>
+      <div class="font-bold text-sm">Important Note About Physical Parcel Tracking &amp; Delivery:</div>
       <p>
-        MyPincodes.in is an independent postal data reference portal and does <strong>not</strong> handle physical mail delivery or Speed Post bookings. If you are experiencing a delayed, lost, or misdelivered parcel, please refer to our <a href="/guides/india-post-complaints-customer-care-guide" class="underline font-bold">India Post Customer Care & CPGRAMS Escalation Guide</a> or dial India Post's toll-free helpline at <strong>1800 266 6868</strong>.
+        MyPincodes.in is an independent informational portal and does <strong>not</strong> dispatch, hold, or track physical India Post shipments. For missing parcels or counter complaints, please contact India Post directly via <a href="https://www.indiapost.gov.in" target="_blank" rel="noopener noreferrer" class="underline font-bold">indiapost.gov.in</a> or review our <a href="/guides/india-post-complaints-customer-care-guide" class="underline font-bold">India Post Grievance Guide</a>.
       </p>
     </div>
   </div>
 </Layout>
 
-<script>
-  const form = document.getElementById('contactForm') as HTMLFormElement;
+<script is:inline>
+  // Pre-fill form if linked from a PIN page ("Report a data error")
+  (function prefillFromQuery() {
+    const params = new URLSearchParams(window.location.search);
+    const pin = params.get('pin');
+    const subject = params.get('subject');
+    if (pin && /^\d{6}$/.test(pin)) {
+      const pinEl = document.getElementById('contactPin');
+      const catEl = document.getElementById('contactCategory');
+      const msgEl = document.getElementById('contactMessage');
+      if (pinEl) pinEl.value = pin;
+      if (catEl) catEl.value = 'Postal Data Correction';
+      if (msgEl && !msgEl.value) {
+        msgEl.value = `Reporting a data issue on PIN code page ${pin}:\n- Affected Post Office:\n- Observed issue:\n- Expected / verified value:`;
+      }
+    }
+    if (subject) {
+      const subEl = document.getElementById('contactSubject');
+      if (subEl) subEl.value = subject;
+    }
+  })();
+
+  const form = document.getElementById('contactForm');
   const feedback = document.getElementById('contactFeedback');
+  const draftPreview = document.getElementById('draftPreview');
+
   if (form) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = (document.getElementById('contactName') as HTMLInputElement).value.trim();
-      const email = (document.getElementById('contactEmail') as HTMLInputElement).value.trim();
-      const category = (document.getElementById('contactCategory') as HTMLSelectElement).value;
-      const msg = (document.getElementById('contactMessage') as HTMLTextAreaElement).value.trim();
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const category = document.getElementById('contactCategory').value;
+      const pin = document.getElementById('contactPin').value.trim();
+      const subjectVal = document.getElementById('contactSubject').value.trim();
+      const msg = document.getElementById('contactMessage').value.trim();
 
-      const recipient = category.includes('Correction') ? 'data@mypincodes.in' : 'contact@mypincodes.in';
-      const subject = encodeURIComponent(`[${category}] Inquiry from ${name}`);
-      const body = encodeURIComponent(`Name: ${name}\nReply-To: ${email}\nCategory: ${category}\n\nMessage:\n${msg}`);
+      const recipient = '{{CONTACT_EMAIL}}';
+      const fullSubject = `[${category}]${pin ? ` [PIN ${pin}]` : ''} ${subjectVal}`;
+      const bodyText = `Name: ${name}\nReply-To: ${email}\nCategory: ${category}${pin ? `\nPIN Code: ${pin}` : ''}\n\nMessage:\n${msg}`;
 
+      if (draftPreview) draftPreview.textContent = `To: ${recipient}\nSubject: ${fullSubject}\n\n${bodyText}`;
       if (feedback) feedback.classList.remove('hidden');
-      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+
+      window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(fullSubject)}&body=${encodeURIComponent(bodyText)}`;
     });
   }
 </script>
