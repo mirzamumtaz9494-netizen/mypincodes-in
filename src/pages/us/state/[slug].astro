@@ -1,6 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import { getAllUSStates } from '../../../utils/usPostalData';
+import usSearchIndex from '../../../data/us/search_index.json';
 
 export const prerender = true;
 
@@ -16,7 +17,14 @@ export async function getStaticPaths() {
 
 const { state } = Astro.props;
 
-// Breadcrumbs Schema
+// Extract cities & representative ZIP codes for this state from the index
+const stateZipsRaw = (usSearchIndex as [string, string, string, string][])
+  .filter((item) => item[2] === state.code);
+
+const sampleZips = stateZipsRaw.slice(0, 36);
+const uniqueCounties = Array.from(new Set(stateZipsRaw.map((i) => i[3]).filter(Boolean))).slice(0, 24);
+const firstDigit = sampleZips[0]?.[0]?.[0] || '0';
+
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -25,19 +33,19 @@ const breadcrumbSchema = {
       '@type': 'ListItem',
       position: 1,
       name: 'Home',
-      item: 'https://mypincodes.in'
+      item: 'https://www.mypincodes.in'
     },
     {
       '@type': 'ListItem',
       position: 2,
       name: 'US Postal',
-      item: 'https://mypincodes.in/us'
+      item: 'https://www.mypincodes.in/us'
     },
     {
       '@type': 'ListItem',
       position: 3,
       name: state.name,
-      item: `https://mypincodes.in/us/state/${state.slug}`
+      item: `https://www.mypincodes.in/us/state/${state.slug}`
     }
   ]
 };
@@ -45,9 +53,11 @@ const breadcrumbSchema = {
 
 <Layout 
   title={`${state.name} (${state.code}) ZIP Code Directory - USPS Postal Codes`}
-  description={`Browse all ${state.zipcodesCount.toLocaleString()} ZIP codes in ${state.name} (${state.code}). Calculate USPS postage rates, view counties, and format shipping labels.`}
+  description={`Browse ${state.zipcodesCount.toLocaleString()} USPS ZIP codes across ${state.countiesCount} counties in ${state.name} (${state.code}). Calculate USPS shipping rates and format CASS shipping labels.`}
+  canonical={`https://www.mypincodes.in/us/state/${state.slug}`}
   activePage="us"
   schemaJson={breadcrumbSchema}
+  noindex={true}
 >
   <!-- Breadcrumbs -->
   <div class="bg-slate-100 border-b border-slate-200">
@@ -62,40 +72,108 @@ const breadcrumbSchema = {
     </div>
   </div>
 
+  <!-- Hero -->
   <div class="bg-gradient-to-b from-blue-950 via-slate-900 to-slate-900 text-white py-12 px-4 sm:px-6 lg:px-8 text-center">
     <div class="max-w-3xl mx-auto space-y-3">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-xs font-semibold text-blue-400 uppercase tracking-wider">
-        State Code: {state.code}
+        State Code: {state.code} • Prefix Zone {firstDigit}xxxx
       </div>
       <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
         {state.name} ZIP Code Directory
       </h1>
-      <p class="text-slate-300 text-sm max-w-xl mx-auto">
-        Complete USPS directory with {state.zipcodesCount.toLocaleString()} postal codes across {state.countiesCount} counties.
+      <p class="text-slate-300 text-sm max-w-xl mx-auto leading-relaxed">
+        Complete United States Postal Service (USPS) directory covering <strong>{state.zipcodesCount.toLocaleString()}</strong> ZIP codes across <strong>{state.countiesCount}</strong> counties in {state.name}.
       </p>
     </div>
   </div>
 
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm text-center space-y-4">
-      <h2 class="text-xl font-bold text-slate-900">Search ZIP Codes in {state.name}</h2>
-      <p class="text-sm text-slate-500 max-w-lg mx-auto">
-        Use our instant search tool above or check out our USPS shipping rate calculator for packages delivering within {state.name}.
-      </p>
-      <div class="flex justify-center gap-4 pt-2">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+
+    <!-- Quick Tools Banner -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="space-y-1 text-center md:text-left">
+        <h2 class="text-xl font-bold text-slate-900">USPS Shipping & Labeling Tools for {state.name}</h2>
+        <p class="text-sm text-slate-600 max-w-xl">
+          Estimate Ground Advantage or Priority Mail rates delivering to {state.code}, or standardize addresses into CASS-compliant formats.
+        </p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-3 shrink-0">
+        <a 
+          href="/us" 
+          class="px-4 py-2.5 rounded-xl bg-slate-900 text-white font-semibold text-xs hover:bg-slate-800 shadow-sm transition-all"
+        >
+          Search All {state.code} ZIPs
+        </a>
         <a 
           href="/us/postage-calculator" 
-          class="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-semibold text-xs hover:bg-blue-700 shadow-sm transition-all"
+          class="px-4 py-2.5 rounded-xl bg-blue-600 text-white font-semibold text-xs hover:bg-blue-700 shadow-sm transition-all"
         >
           Calculate USPS Rates
         </a>
         <a 
           href="/us/address-formatter" 
-          class="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-xs hover:bg-slate-200 border border-slate-200 transition-all"
+          class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-xs hover:bg-slate-200 border border-slate-200 transition-all"
         >
-          Format {state.code} Shipping Label
+          Format {state.code} Label
         </a>
       </div>
     </div>
+
+    <!-- Representative Cities & ZIP Codes in State -->
+    {sampleZips.length > 0 && (
+      <section class="space-y-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+            Active ZIP Codes & Cities in {state.name} ({state.code})
+          </h2>
+          <p class="text-xs text-slate-500 mt-1">
+            Select a 5-digit ZIP code below to inspect county assignments, coordinates, and USPS shipping rates.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+          {sampleZips.map((z) => (
+            <a 
+              href={`/us/zip/${z[0]}`}
+              class="bg-white p-3.5 rounded-xl border border-slate-200 hover:border-blue-500 hover:shadow-md transition-all group"
+            >
+              <div class="font-mono text-sm font-bold text-blue-700 group-hover:text-blue-600">{z[0]}</div>
+              <div class="text-xs font-semibold text-slate-900 truncate mt-0.5">{z[1]}</div>
+              <div class="text-[10px] text-slate-500 truncate">{z[3] || state.code}</div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Major Counties -->
+    {uniqueCounties.length > 0 && (
+      <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+          Counties & Regions Covered in {state.name}
+        </h2>
+        <div class="flex flex-wrap gap-2">
+          {uniqueCounties.map((county) => (
+            <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700">
+              {county}
+            </span>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Editorial USPS Postal Architecture Overview -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold text-slate-900">
+        How USPS ZIP Codes Are Organized in {state.name}
+      </h2>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        The United States Postal Service (USPS) uses the 5-digit <strong>Zone Improvement Plan (ZIP)</strong> system introduced in 1963 to route mail efficiently across {state.name}. Most postal codes across {state.name} begin with the national prefix digit <strong>{firstDigit}</strong>, which directs sorting hubs to the regional distribution network serving {state.name}'s {state.countiesCount} counties.
+      </p>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        When sending packages to {state.name} via USPS Ground Advantage, Priority Mail, or international carriers (such as India Post EMS from overseas), senders should always pair the exact 2-letter uppercase abbreviation (<strong>{state.code}</strong>) with the 5-digit ZIP code on the final address line to avoid automated sorting delays.
+      </p>
+    </section>
+
   </div>
 </Layout>

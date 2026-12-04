@@ -134,6 +134,7 @@ const popularCities = [
   let isFetching = false;
 
   const input = document.getElementById('globalSearchInput') as HTMLInputElement;
+  const searchBtn = document.getElementById('searchSubmitBtn');
   const dropdown = document.getElementById('searchResultsDropdown');
   const resultsList = document.getElementById('searchResultsList');
 
@@ -150,43 +151,64 @@ const popularCities = [
     }
   }
 
+  function findMatches(query: string) {
+    if (!searchData) return [];
+    const isDigitsOnly = /^\d+$/.test(query);
+    const matches = [];
+
+    for (let i = 0; i < searchData.length; i++) {
+      const item = searchData[i];
+      const pin = item[0];
+      const office = item[1].toLowerCase();
+      const dist = item[2].toLowerCase();
+      const state = item[3].toLowerCase();
+
+      if (isDigitsOnly) {
+        if (pin.startsWith(query)) matches.push(item);
+      } else {
+        if (office.includes(query) || dist.includes(query) || pin.includes(query) || state.includes(query)) {
+          matches.push(item);
+        }
+      }
+      if (matches.length >= 10) break;
+    }
+    return matches;
+  }
+
   if (input) {
     input.addEventListener('focus', loadSearchIndex);
 
-    input.addEventListener('input', () => {
+    input.addEventListener('input', async () => {
       const query = input.value.trim().toLowerCase();
       if (!query || query.length < 2) {
         if (dropdown) dropdown.classList.add('hidden');
         return;
       }
 
-      if (!searchData) return;
+      if (!searchData) await loadSearchIndex();
+      renderResults(findMatches(query), query);
+    });
 
-      const isDigitsOnly = /^\d+$/.test(query);
-      const matches = [];
-
-      for (let i = 0; i < searchData.length; i++) {
-        const item = searchData[i];
-        const pin = item[0];
-        const office = item[1].toLowerCase();
-        const dist = item[2].toLowerCase();
-        const state = item[3].toLowerCase();
-
-        if (isDigitsOnly) {
-          if (pin.startsWith(query)) {
-            matches.push(item);
+    if (searchBtn) {
+      searchBtn.addEventListener('click', async () => {
+        const val = input.value.trim();
+        if (/^\d{6}$/.test(val)) {
+          window.location.href = `/pincode/${val}`;
+          return;
+        }
+        if (val.length >= 2) {
+          if (!searchData) await loadSearchIndex();
+          const matches = findMatches(val.toLowerCase());
+          if (matches.length === 1) {
+            window.location.href = `/pincode/${matches[0][0]}`;
+          } else {
+            renderResults(matches, val);
           }
         } else {
-          if (office.includes(query) || dist.includes(query) || pin.includes(query) || state.includes(query)) {
-            matches.push(item);
-          }
+          input.focus();
         }
-
-        if (matches.length >= 10) break;
-      }
-
-      renderResults(matches, query);
-    });
+      });
+    }
 
     document.addEventListener('click', (e) => {
       if (!input.contains(e.target as Node) && dropdown && !dropdown.contains(e.target as Node)) {
@@ -194,11 +216,17 @@ const popularCities = [
       }
     });
 
-    input.addEventListener('keydown', (e) => {
+    input.addEventListener('keydown', async (e) => {
       if (e.key === 'Enter') {
         const val = input.value.trim();
         if (/^\d{6}$/.test(val)) {
           window.location.href = `/pincode/${val}`;
+        } else if (val.length >= 2) {
+          if (!searchData) await loadSearchIndex();
+          const matches = findMatches(val.toLowerCase());
+          if (matches.length > 0) {
+            window.location.href = `/pincode/${matches[0][0]}`;
+          }
         }
       }
     });

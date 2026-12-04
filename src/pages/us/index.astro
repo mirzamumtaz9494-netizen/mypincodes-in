@@ -210,6 +210,30 @@ const popularUSCities = [
           </div>
         </a>
       ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Educational USPS Content Section -->
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-8">
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+        Understanding US ZIP Codes & International Mail from India
+      </h2>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        The <strong>Zone Improvement Plan (ZIP)</strong> code is a 5-digit numeric postal code utilized by the United States Postal Service (USPS). Unlike Indian 6-digit PIN codes where digit 1 represents 9 broad Indian zones, US ZIP codes divide the continental United States and territories into 10 primary national areas numbered <strong>0</strong> (Northeast / Puerto Rico) through <strong>9</strong> (West Coast / Alaska / Hawaii).
+      </p>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        For individuals and e-commerce exporters shipping parcels from India to the United States via <strong>India Post International EMS</strong> or Air Parcel, entering the exact 5-digit ZIP code and official 2-letter USPS state code ensures seamless customs handoff between India Post and USPS International Service Centers (ISC) in New York (JFK), Chicago (ORD), Los Angeles (LAX), and San Francisco (SFO).
+      </p>
+      <div class="pt-2 flex flex-wrap gap-3">
+        <a href="/international-postage-calculator" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-all">
+          Calculate India-to-USA EMS Postage →
+        </a>
+        <a href="/guides/india-post-international-shipping-customs-guide" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-bold transition-all">
+          Read US Customs (CN22/CN23) Guide
+        </a>
+      </div>
     </div>
   </section>
 </Layout>
@@ -219,6 +243,7 @@ const popularUSCities = [
   let usIsFetching = false;
 
   const usInput = document.getElementById('usSearchInput') as HTMLInputElement;
+  const usBtn = document.getElementById('usSearchBtn');
   const usDropdown = document.getElementById('usResultsDropdown');
   const usList = document.getElementById('usResultsList');
 
@@ -235,40 +260,60 @@ const popularUSCities = [
     }
   }
 
+  function findUsMatches(query: string) {
+    if (!usSearchData) return [];
+    const isDigitsOnly = /^\d+$/.test(query);
+    const matches = [];
+    for (let i = 0; i < usSearchData.length; i++) {
+      const item = usSearchData[i];
+      const zip = item[0];
+      const city = item[1].toLowerCase();
+      const stateCode = item[2].toLowerCase();
+      if (isDigitsOnly) {
+        if (zip.startsWith(query)) matches.push(item);
+      } else {
+        if (city.includes(query) || zip.includes(query) || stateCode === query) {
+          matches.push(item);
+        }
+      }
+      if (matches.length >= 10) break;
+    }
+    return matches;
+  }
+
   if (usInput) {
     usInput.addEventListener('focus', loadUsIndex);
 
-    usInput.addEventListener('input', () => {
+    usInput.addEventListener('input', async () => {
       const query = usInput.value.trim().toLowerCase();
       if (!query || query.length < 2) {
         if (usDropdown) usDropdown.classList.add('hidden');
         return;
       }
-
-      if (!usSearchData) return;
-
-      const isDigitsOnly = /^\d+$/.test(query);
-      const matches = [];
-
-      for (let i = 0; i < usSearchData.length; i++) {
-        const item = usSearchData[i]; // [zip, city, stateCode, county]
-        const zip = item[0];
-        const city = item[1].toLowerCase();
-        const stateCode = item[2].toLowerCase();
-
-        if (isDigitsOnly) {
-          if (zip.startsWith(query)) matches.push(item);
-        } else {
-          if (city.includes(query) || zip.includes(query) || stateCode === query) {
-            matches.push(item);
-          }
-        }
-
-        if (matches.length >= 10) break;
-      }
-
-      renderUsResults(matches, query);
+      if (!usSearchData) await loadUsIndex();
+      renderUsResults(findUsMatches(query), query);
     });
+
+    if (usBtn) {
+      usBtn.addEventListener('click', async () => {
+        const val = usInput.value.trim();
+        if (/^\d{5}$/.test(val)) {
+          window.location.href = `/us/zip/${val}`;
+          return;
+        }
+        if (val.length >= 2) {
+          if (!usSearchData) await loadUsIndex();
+          const matches = findUsMatches(val.toLowerCase());
+          if (matches.length === 1) {
+            window.location.href = `/us/zip/${matches[0][0]}`;
+          } else {
+            renderUsResults(matches, val);
+          }
+        } else {
+          usInput.focus();
+        }
+      });
+    }
 
     document.addEventListener('click', (e) => {
       if (!usInput.contains(e.target as Node) && usDropdown && !usDropdown.contains(e.target as Node)) {
@@ -276,11 +321,17 @@ const popularUSCities = [
       }
     });
 
-    usInput.addEventListener('keydown', (e) => {
+    usInput.addEventListener('keydown', async (e) => {
       if (e.key === 'Enter') {
         const val = usInput.value.trim();
         if (/^\d{5}$/.test(val)) {
           window.location.href = `/us/zip/${val}`;
+        } else if (val.length >= 2) {
+          if (!usSearchData) await loadUsIndex();
+          const matches = findUsMatches(val.toLowerCase());
+          if (matches.length > 0) {
+            window.location.href = `/us/zip/${matches[0][0]}`;
+          }
         }
       }
     });

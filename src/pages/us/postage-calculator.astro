@@ -24,7 +24,28 @@ export const prerender = true;
     </div>
   </div>
 
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
     <USPSPostageCalculator />
+
+    <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold text-slate-900">USPS Domestic Service Classes Explained (2026)</h2>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        The United States Postal Service classifies domestic retail parcels into three core service tiers determined by weight, package dimensions, and USPS Postal Zones (Zones 1–8):
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <h3 class="font-bold text-slate-900 text-sm">USPS Ground Advantage</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Economical ground shipping for packages up to 70 lbs, delivered within 2 to 5 business days across all 50 states with \$100 included insurance.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <h3 class="font-bold text-slate-900 text-sm">USPS Priority Mail</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Fast 1 to 3 business day air-assisted delivery featuring Flat Rate boxes and envelopes where any weight up to 70 lbs ships at a single fixed price.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <h3 class="font-bold text-slate-900 text-sm">Priority Mail Express</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Overnight to 2-day expedited service backed by a money-back delivery guarantee and Sunday/holiday delivery in major metro areas.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </Layout>

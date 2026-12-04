@@ -4,7 +4,7 @@ import vercel from '@astrojs/vercel/serverless';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://mypincodes.in',
+  site: 'https://www.mypincodes.in',
   output: 'hybrid',
   adapter: vercel({
     webAnalytics: {

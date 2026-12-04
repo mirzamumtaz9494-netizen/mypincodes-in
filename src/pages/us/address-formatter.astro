@@ -24,7 +24,19 @@ export const prerender = true;
     </div>
   </div>
 
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
     <USAddressFormatter />
+
+    <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold text-slate-900">USPS CASS Addressing & International Label Guidelines</h2>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        The USPS Coding Accuracy Support System (CASS) requires automated mail sorters to read clean uppercase block addresses with standardized street suffixes (such as <code>ST</code>, <code>AVE</code>, <code>BLVD</code>, <code>DR</code>) and official 2-letter state abbreviations.
+      </p>
+      <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-600">
+        <li>Omit commas and punctuation marks on mailing labels so high-speed Optical Character Recognition (OCR) scanners parse lines cleanly.</li>
+        <li>Always place Apartment, Suite, or Unit numbers on the same line immediately following the primary street address (e.g., <code>123 MAIN ST APT 4B</code>).</li>
+        <li>For international parcels mailed from India to the USA, print <strong>UNITED STATES OF AMERICA</strong> in uppercase on the final line underneath the City, State, and 5-digit ZIP code.</li>
+      </ul>
+    </div>
   </div>
 </Layout>

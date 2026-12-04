@@ -3,12 +3,45 @@ import Layout from '../layouts/Layout.astro';
 import AddressFormatter from '../components/AddressFormatter.astro';
 
 export const prerender = true;
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Why do Indian courier parcels fail delivery or face Return-To-Origin (RTO)?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Nearly 30% of domestic e-commerce RTO failures happen because of missing recipient mobile numbers, mismatched 6-digit PIN codes, missing apartment/floor details, or unstructured single-line addresses that automated sorting OCR scanners fail to parse.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'What is the ideal address layout for India Post Speed Post & Delhivery?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Use a clean 4-to-5 line structure: Line 1: Full Name + 10-Digit Mobile; Line 2: House/Flat No. & Street; Line 3: Colony/Locality + Prominent Landmark; Line 4: City/Taluk & District; Line 5: State followed clearly by the 6-digit PIN code without spaces.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'Should I put a hyphen or spaces inside the 6-digit PIN code?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Never insert spaces or hyphens inside the 6 digits of an Indian PIN code (write 560001, not 560 001). Optical sorting machines at India Post National Sorting Hubs read continuous 6-digit numerals to route bags automatically.'
+      }
+    }
+  ]
+};
 ---
 
 <Layout 
   title="Courier & Postal Address Standardizer - Barcode Ready Shipping Labels"
   description="Convert messy customer addresses into standardized India Post & courier shipping formats. Instant one-click copy for BlueDart, Delhivery, Amazon, DTDC & Flipkart packages."
+  canonical="https://www.mypincodes.in/address-formatter"
   activePage="formatter"
+  schemaJson={faqSchema}
 >
   <div class="bg-gradient-to-b from-pinDark-950 via-pinDark-900 to-slate-900 text-white py-12 px-4 sm:px-6 lg:px-8 text-center border-b border-slate-800">
     <div class="max-w-3xl mx-auto space-y-3">
@@ -24,17 +57,50 @@ export const prerender = true;
     </div>
   </div>
 
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
     <AddressFormatter />
 
-    <div class="mt-12 bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8">
-      <h2 class="text-lg font-bold text-slate-900 mb-3">Guidelines for Addressing Mail in India</h2>
-      <ul class="space-y-2 text-xs text-slate-600 list-disc list-inside leading-relaxed">
-        <li>The recipient name and mobile number should always be clearly legible on top and bottom lines.</li>
-        <li>Always write the correct 6-digit PIN code without any spaces or dashes in the destination line.</li>
-        <li>Landmarks are helpful for local last-mile delivery partners but should not replace the locality or house number.</li>
-        <li>For Speed Post and registered articles, providing a valid mobile number enables SMS delivery updates to the consignee.</li>
-      </ul>
+    <!-- Complete E-Commerce & India Post Labeling Standards -->
+    <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-6">
+      <div>
+        <h2 class="text-xl font-bold text-slate-900">Why Address Standardization Prevents Courier Returns (RTO)</h2>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+          Across India's e-commerce and Speed Post logistics network, unstructured shipping labels are one of the leading causes of delayed dispatches and costly Return-to-Origin (RTO) penalties for D2C brands and individual shippers. Modern automated sorting hubs rely on Optical Character Recognition (OCR) cameras that scan parcels at high speed. Formatting addresses into predictable hierarchies guarantees accurate hub sorting and faster last-mile beat delivery.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+          <h3 class="font-bold text-emerald-950 text-sm">✓ Best Practices for "TO" (Recipient) Labels</h3>
+          <ul class="space-y-1.5 text-xs text-emerald-900 list-disc list-inside leading-relaxed">
+            <li>Place the recipient's full name and active 10-digit mobile number on top for SMS/OTP delivery alerts.</li>
+            <li>Specify exact Flat/Door/Plot number before the building or society name.</li>
+            <li>Keep landmarks concise and relevant (e.g., "Near Apollo Pharmacy").</li>
+            <li>Always end the final line with verified District, State, and continuous 6-digit PIN code.</li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <h3 class="font-bold text-slate-900 text-sm">📦 Envelope & Carton Label Placement Rules</h3>
+          <ul class="space-y-1.5 text-xs text-slate-600 list-disc list-inside leading-relaxed">
+            <li>Affix the Recipient ("TO") label clearly on the largest flat top surface or bottom-right area of an envelope.</li>
+            <li>Print the Sender ("FROM") return address in smaller font in the top-left corner or reverse side.</li>
+            <li>Cover thermal paper shipping labels with clear wide tape only at edges (never wrap glossy tape directly across barcode lines, which prevents laser scanners from reading).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQs -->
+    <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold text-slate-900">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+        {faqSchema.mainEntity.map((faq) => (
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <h3 class="font-bold text-slate-900 text-sm">{faq.name}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{faq.acceptedAnswer.text}</p>
+          </div>
+        ))}
+      </div>
     </div>
   </div>
 </Layout>

@@ -8,11 +8,24 @@ const states = getAllStates();
 const totalPincodes = states.reduce((acc, s) => acc + s.pincodesCount, 0);
 const totalOffices = states.reduce((acc, s) => acc + s.officesCount, 0);
 const totalDistricts = states.reduce((acc, s) => acc + s.districtsCount, 0);
+
+const postalZones = [
+  { digit: '1', regions: 'Delhi, Haryana, Punjab, Himachal Pradesh, Jammu & Kashmir, Ladakh, Chandigarh', zone: 'Northern Postal Zone' },
+  { digit: '2', regions: 'Uttar Pradesh, Uttarakhand', zone: 'Northern Postal Zone' },
+  { digit: '3', regions: 'Rajasthan, Gujarat, Daman & Diu, Dadra & Nagar Haveli', zone: 'Western Postal Zone' },
+  { digit: '4', regions: 'Maharashtra, Goa, Madhya Pradesh, Chhattisgarh', zone: 'Western Postal Zone' },
+  { digit: '5', regions: 'Andhra Pradesh, Telangana, Karnataka', zone: 'Southern Postal Zone' },
+  { digit: '6', regions: 'Tamil Nadu, Kerala, Puducherry, Lakshadweep', zone: 'Southern Postal Zone' },
+  { digit: '7', regions: 'West Bengal, Odisha, Assam, Sikkim, North Eastern States, Andaman & Nicobar', zone: 'Eastern Postal Zone' },
+  { digit: '8', regions: 'Bihar, Jharkhand', zone: 'Eastern Postal Zone' },
+  { digit: '9', regions: 'Army Postal Service (APS) / Field Post Offices (FPO) — 56 APO & 99 APO', zone: 'Functional Military Zone' }
+];
 ---
 
 <Layout 
   title="All 36 States & Union Territories PIN Code Directory - India Post"
   description="Browse postal codes and post offices across all 36 States & Union Territories of India. Complete directory covering 737 districts and 157,126+ post offices."
+  canonical="https://www.mypincodes.in/states"
   activePage="states"
 >
   <div class="bg-gradient-to-b from-pinDark-950 via-pinDark-900 to-slate-900 text-white py-12 px-4 sm:px-6 lg:px-8 text-center border-b border-slate-800">
@@ -45,7 +58,7 @@ const totalDistricts = states.reduce((acc, s) => acc + s.districtsCount, 0);
     </div>
   </div>
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
       {states.map((st) => (
         <a 
@@ -80,5 +93,36 @@ const totalDistricts = states.reduce((acc, s) => acc + s.districtsCount, 0);
         </a>
       ))}
     </div>
+
+    <!-- Editorial Overview: India's 9 Postal Zones & 23 Circles -->
+    <section class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-6">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Understanding India's 9 Postal Zones & 23 Postal Circles</h2>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+          India Post manages the world's largest distributed postal network. For operational efficiency across all 36 States and Union Territories, the Department of Posts divides the country into <strong>23 administrative Postal Circles</strong> (generally aligned with state boundaries, with smaller UTs integrated into neighboring circles) and <strong>9 top-level PIN zones</strong> identified by the first digit of every 6-digit PIN code:
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="bg-slate-100 text-slate-700 font-bold uppercase tracking-wider text-xs">
+            <tr>
+              <th class="p-3.5 border-b">First Digit</th>
+              <th class="p-3.5 border-b">Administrative Zone</th>
+              <th class="p-3.5 border-b">States & Union Territories Covered</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            {postalZones.map((z) => (
+              <tr class="hover:bg-slate-50">
+                <td class="p-3.5 font-mono font-extrabold text-brand-700 text-base">{z.digit}xxxx</td>
+                <td class="p-3.5 font-semibold text-slate-900">{z.zone}</td>
+                <td class="p-3.5">{z.regions}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
   </div>
 </Layout>

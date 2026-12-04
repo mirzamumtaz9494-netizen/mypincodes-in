@@ -45,8 +45,10 @@ const schemaJson = {
 <Layout 
   title={`${zipcode} ZIP Code - ${data.city}, ${data.state} (${data.stateCode}) | USPS Rates & Info`}
   description={`Details for US ZIP code ${zipcode} in ${data.city}, ${data.county} County, ${data.state}. Calculate USPS Ground Advantage, Priority Mail rates, and format shipping labels.`}
+  canonical={`https://www.mypincodes.in/us/zip/${zipcode}`}
   activePage="us"
   schemaJson={schemaJson}
+  noindex={true}
 >
   <!-- Breadcrumbs -->
   <div class="bg-slate-100 border-b border-slate-200">

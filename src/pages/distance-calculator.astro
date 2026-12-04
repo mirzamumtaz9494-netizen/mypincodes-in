@@ -3,12 +3,45 @@ import Layout from '../layouts/Layout.astro';
 import DistanceCalculator from '../components/DistanceCalculator.astro';
 
 export const prerender = true;
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'How does the PIN-to-PIN Distance Calculator compute distance?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Our distance engine uses verified latitude and longitude coordinates mapped to official Indian Head Post Offices and applies the spherical Haversine formula to compute great-circle aerial distance, combined with an Indian highway network routing factor to estimate realistic road transit mileage.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'Why does India Post use distance slabs for Speed Post charges?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'India Post prices domestic Speed Post consignments across 5 clear distance tiers: Local (same city), up to 200 km, 201 to 1,000 km, 1,001 to 2,000 km, and above 2,000 km. Knowing the aerial distance between origin and destination PIN codes lets senders predict their exact tariff slab.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'How long does Speed Post take across different distance brackets in India?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Local and intra-city shipments up to 200 km generally deliver within 1 to 2 working days. Inter-city deliveries between 201 and 1,000 km take 2 to 3 working days, while long-haul consignments exceeding 1,000 km take 3 to 5 working days depending on National Sorting Hub air connectivity.'
+      }
+    }
+  ]
+};
 ---
 
 <Layout 
   title="PIN-to-PIN Distance & Transit Estimator - Calculate Distance Between Pincodes"
   description="Calculate straight-line aerial and road transit distance between any two Indian PIN codes with estimated delivery timeline and India Post distance tariff slabs."
+  canonical="https://www.mypincodes.in/distance-calculator"
   activePage="distance"
+  schemaJson={faqSchema}
 >
   <div class="bg-gradient-to-b from-pinDark-950 via-pinDark-900 to-slate-900 text-white py-12 px-4 sm:px-6 lg:px-8 text-center border-b border-slate-800">
     <div class="max-w-3xl mx-auto space-y-3">
@@ -24,7 +57,95 @@ export const prerender = true;
     </div>
   </div>
 
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
     <DistanceCalculator />
+
+    <!-- India Post Distance Tariff Slabs Explanation -->
+    <section class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-900">How Postal Distance Determines Shipping Cost & Transit Time</h2>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        When dispatching documents or parcels through India Post Speed Post or commercial courier networks (Blue Dart, Delhivery, DTDC), distance is calculated between the origin National Sorting Hub (NSH) and destination hub rather than driving directions. India Post groups all domestic shipments into five official distance brackets:
+      </p>
+
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="bg-slate-100 text-slate-700 font-bold uppercase tracking-wider text-xs">
+            <tr>
+              <th class="p-3.5 border-b">India Post Distance Tier</th>
+              <th class="p-3.5 border-b">Typical Route Example</th>
+              <th class="p-3.5 border-b">Primary Mode of Transport</th>
+              <th class="p-3.5 border-b">Expected Speed Post SLA</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr>
+              <td class="p-3.5 font-bold text-slate-900">Local (Same City / Delivery Zone)</td>
+              <td class="p-3.5">560001 to 560034 (Bengaluru)</td>
+              <td class="p-3.5">Intra-city Mail Motor Service</td>
+              <td class="p-3.5 font-semibold text-emerald-700">1 to 2 Working Days</td>
+            </tr>
+            <tr class="bg-slate-50/60">
+              <td class="p-3.5 font-bold text-slate-900">Up to 200 km</td>
+              <td class="p-3.5">Mumbai (400001) to Pune (411001)</td>
+              <td class="p-3.5">Dedicated Night Mail Vans / Rail</td>
+              <td class="p-3.5 font-semibold text-emerald-700">1 to 2 Working Days</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-bold text-slate-900">201 to 1,000 km</td>
+              <td class="p-3.5">Chennai (600001) to Hyderabad (500001)</td>
+              <td class="p-3.5">Regional Air / Express Rail Cargo</td>
+              <td class="p-3.5 font-semibold text-brand-700">2 to 3 Working Days</td>
+            </tr>
+            <tr class="bg-slate-50/60">
+              <td class="p-3.5 font-bold text-slate-900">1,001 to 2,000 km</td>
+              <td class="p-3.5">New Delhi (110001) to Mumbai (400001)</td>
+              <td class="p-3.5">Commercial Airline Belly Cargo</td>
+              <td class="p-3.5 font-semibold text-brand-700">2 to 4 Working Days</td>
+            </tr>
+            <tr>
+              <td class="p-3.5 font-bold text-slate-900">Above 2,000 km</td>
+              <td class="p-3.5">New Delhi (110001) to Kochi / Guwahati</td>
+              <td class="p-3.5">Dedicated Postal Freighter + Hub Feeder</td>
+              <td class="p-3.5 font-semibold text-amber-700">3 to 5 Working Days</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Calculation Methodology -->
+    <section class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold text-slate-900">Aerial (Haversine) Distance vs. Road Transit Distance</h2>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Geographic routing calculators distinguish between two key metrics:
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <h3 class="font-bold text-slate-900 text-sm">✈️ Great-Circle Aerial Distance</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Calculated via the Haversine formula over Earth's curvature using latitude and longitude coordinates of both PIN codes. Aerial distance closely reflects airmail cargo routes and is the standard metric used for Speed Post tariff tiers.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <h3 class="font-bold text-slate-900 text-sm">🚚 Estimated Road Surface Distance</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Surface couriers and regional trucks travel along National Highways (NH) and mountainous terrains. In India, actual road mileage typically averages <strong>1.22× to 1.35×</strong> the straight-line aerial distance depending on geography.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold text-slate-900">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+        {faqSchema.mainEntity.map((faq) => (
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <h3 class="font-bold text-slate-900 text-sm">{faq.name}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{faq.acceptedAnswer.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
   </div>
 </Layout>

@@ -27,7 +27,7 @@ const totalZips = states.reduce((acc, s) => acc + s.zipcodesCount, 0);
     </div>
   </div>
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
       {states.map((st) => (
         <a 
@@ -43,6 +43,13 @@ const totalZips = states.reduce((acc, s) => acc + s.zipcodesCount, 0);
           </div>
         </a>
       ))}
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold text-slate-900">USPS National ZIP Code Regional Prefix Structure</h2>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        The first digit of every 5-digit United States ZIP code corresponds to a geographical group of U.S. states, progressing generally from east to west: prefixes <strong>0–3</strong> span New England, the Mid-Atlantic, and the Southeast; <strong>4–6</strong> cover the Midwest and Great Plains; and <strong>7–9</strong> route mail through Texas, the Mountain West, California, and the Pacific Northwest.
+      </p>
     </div>
   </div>
 </Layout>

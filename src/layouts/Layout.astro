@@ -9,6 +9,7 @@ interface Props {
   canonical?: string;
   activePage?: string;
   schemaJson?: any;
+  noindex?: boolean;
 }
 
 const {
@@ -16,7 +17,8 @@ const {
   description = 'Find all India PIN codes, post offices, Speed Post rate calculator, and courier tools. Instant lookup for 157,126+ post offices across 19,300+ postal codes.',
   canonical: propCanonical,
   activePage = 'home',
-  schemaJson
+  schemaJson,
+  noindex = false
 } = Astro.props;
 
 const siteUrl = 'https://www.mypincodes.in';
@@ -46,6 +48,7 @@ const defaultSchema = {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonical} />
 
     <!-- Open Graph / Facebook -->
