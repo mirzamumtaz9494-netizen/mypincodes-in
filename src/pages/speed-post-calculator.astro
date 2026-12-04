@@ -3,6 +3,43 @@ import Layout from '../layouts/Layout.astro';
 import SpeedPostCalculator from '../components/SpeedPostCalculator.astro';
 
 export const prerender = true;
+
+// Compute 4 real Speed Post worked examples directly from the rate formula
+const RATE_TABLE: Record<string, { label: string; slabs: [number, number, number, number] }> = {
+  local: { label: 'Local (Same City)', slabs: [15, 25, 30, 10] },
+  '200': { label: 'Up to 200 km', slabs: [35, 35, 50, 15] },
+  '1000': { label: '201 to 1,000 km', slabs: [35, 40, 60, 30] },
+  '2000': { label: '1,001 to 2,000 km', slabs: [35, 60, 70, 40] },
+  '2000plus': { label: 'Above 2,000 km', slabs: [35, 70, 80, 50] }
+};
+
+function computeSpeedPostExample(weightGrams: number, slabKey: string, scenario: string) {
+  const row = RATE_TABLE[slabKey];
+  const s = row.slabs;
+  let base = 0;
+  if (weightGrams <= 50) base = s[0];
+  else if (weightGrams <= 200) base = s[1];
+  else if (weightGrams <= 500) base = s[2];
+  else base = s[2] + Math.ceil((weightGrams - 500) / 500) * s[3];
+
+  const gst = Math.round(base * 0.18 * 100) / 100;
+  const total = Math.round((base + gst) * 100) / 100;
+  return {
+    scenario,
+    weightGrams,
+    distanceLabel: row.label,
+    base: base.toFixed(2),
+    gst: gst.toFixed(2),
+    total: total.toFixed(2)
+  };
+}
+
+const workedExamples = [
+  computeSpeedPostExample(50, 'local', 'Legal document / letter within city'),
+  computeSpeedPostExample(200, '1000', 'Small book or documents (Chennai to Hyderabad)'),
+  computeSpeedPostExample(500, '2000', 'Half-kg e-commerce order (Delhi to Mumbai)'),
+  computeSpeedPostExample(1500, '2000plus', '1.5 kg family gift box (Delhi to Kochi)')
+];
 ---
 
 <Layout 
@@ -20,16 +57,68 @@ export const prerender = true;
         India Post Speed Post Rate Calculator
       </h1>
       <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">
-        Compute accurate postage for Speed Post letters and parcels across all domestic distance slabs with updated 18% GST.
+        Estimate domestic postage for Speed Post letters and parcels across all distance slabs with 18% GST based on India Post published rate charts.
       </p>
     </div>
   </div>
 
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
     <SpeedPostCalculator />
 
+    <!-- How This Is Calculated -->
+    <section class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <h2 class="text-xl font-bold text-slate-900">How Speed Post Charges Are Calculated</h2>
+        <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200">
+          Last verified: October 2026
+        </span>
+      </div>
+      <div class="text-sm text-slate-600 leading-relaxed space-y-3">
+        <p>
+          <strong>1. Weight Tier Formula:</strong> Domestic Speed Post tariffs step across fixed weight brackets: <code>≤ 50 g</code>, <code>51–200 g</code>, and <code>201–500 g</code>. Above 500 grams (up to the 35,000 g ceiling), the calculator computes extra 500 g increments using <code>ceil((weight - 500) / 500) × per_500g_rate</code>.
+        </p>
+        <p>
+          <strong>2. Distance Brackets:</strong> If you supply both 6-digit Origin and Destination PIN codes, the tool queries our validated PIN coordinates and places your shipment automatically into one of 5 India Post distance tiers (Local, ≤200 km, 201–1,000 km, 1,001–2,000 km, or &gt;2,000 km).
+        </p>
+        <p>
+          <strong>3. GST & Assumptions:</strong> Total counter price adds statutory <strong>18% GST</strong> (<code>Total = Base + round(Base × 0.18, 2)</code>). Assumptions: standard retail booking without optional add-ons such as Proof of Delivery (POD: ₹10) or consignment insurance.
+        </p>
+      </div>
+    </section>
+
+    <!-- Worked Examples Computed by Code -->
+    <section class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold text-slate-900">Worked Examples (Computed with 18% GST)</h2>
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="bg-slate-100 text-slate-700 font-bold uppercase text-xs">
+            <tr>
+              <th class="p-3.5 border-b">Scenario</th>
+              <th class="p-3.5 border-b">Weight</th>
+              <th class="p-3.5 border-b">Distance Slab</th>
+              <th class="p-3.5 border-b">Base Tariff</th>
+              <th class="p-3.5 border-b">18% GST</th>
+              <th class="p-3.5 border-b">Total Payable</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-800">
+            {workedExamples.map((ex) => (
+              <tr class="hover:bg-slate-50">
+                <td class="p-3.5 font-semibold text-slate-900">{ex.scenario}</td>
+                <td class="p-3.5 font-mono">{ex.weightGrams} g</td>
+                <td class="p-3.5">{ex.distanceLabel}</td>
+                <td class="p-3.5 font-mono">₹{ex.base}</td>
+                <td class="p-3.5 font-mono">₹{ex.gst}</td>
+                <td class="p-3.5 font-mono font-bold text-brand-700">₹{ex.total}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- Tariff Reference Table -->
-    <div class="mt-16 bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm">
+    <section class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
         <div>
           <h2 class="text-xl font-bold text-slate-900">Domestic Speed Post Rate Schedule (Indicative)</h2>
@@ -91,33 +180,22 @@ export const prerender = true;
         </table>
       </div>
       <p class="text-[11px] text-slate-500 mt-3 leading-relaxed">
-        * Note: Goods and Services Tax (GST) of 18% is added to the base charges shown above. Maximum allowable weight for domestic Speed Post is 35 kilograms. Proof of delivery (POD) can be obtained with an additional charge of ₹10 per article.
+        * Goods and Services Tax (GST) of 18% is added to base charges. Maximum allowable weight for domestic Speed Post is 35 kg.
       </p>
-    </div>
+    </section>
 
-    <!-- Speed Post Services, POD, COD & Compensation Guide -->
-    <div class="mt-10 bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-6">
-      <h2 class="text-xl font-bold text-slate-900">Key Rules & Value-Added Features of India Post Speed Post</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-          <h3 class="font-bold text-slate-900 text-sm">📦 Parcel Weight vs. Volumetric Limit</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            India Post calculates Speed Post charges strictly on actual dead weight up to 35 kg, whereas private couriers often charge higher volumetric (dimensional) weight for light bulky boxes.
-          </p>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-          <h3 class="font-bold text-slate-900 text-sm">💵 Cash on Delivery (COD) Support</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            Registered e-commerce sellers and BNPL contract customers can book Speed Post parcels with Cash on Delivery collection up to ₹50,000 per consignment across 19,300+ PIN codes.
-          </p>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-          <h3 class="font-bold text-slate-900 text-sm">🛡️ Citizen Charter Delivery Guarantee</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            If delivery exceeds official SLA transit timelines due to operational delay, senders can claim a 100% refund of Speed Post charges via <a href="/guides/speed-post-lost-parcel-compensation-claims-process" class="text-brand-600 underline font-semibold">India Post & CPGRAMS</a>.
-          </p>
-        </div>
-      </div>
-    </div>
+    <!-- 300+ Words Explanatory Guide -->
+    <section class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-4 text-sm text-slate-600 leading-relaxed">
+      <h2 class="text-xl font-bold text-slate-900">Who Should Use This Calculator, Common Mistakes & Pricing Factors</h2>
+      <p>
+        <strong>Who should use it:</strong> Online sellers, small business shippers, students dispatching exam forms or transcripts, legal professionals mailing notices, and families sending gifts across India rely on Speed Post because it combines nationwide PIN-level delivery (reaching over 157,000 post offices, including remote rural areas) with transparent slab pricing. Estimating total postage including 18% GST beforehand prevents cash surprises at post office booking counters and helps e-commerce merchants quote accurate customer shipping charges.
+      </p>
+      <p>
+        <strong>Common mistakes to avoid:</strong> First, weighing parcels at home without accounting for outer corrugated cardboard cartons, bubble wrap, and tape often pushes a 195 g item above the 200 g threshold into the 201–500 g slab. Similarly, weighing at 505 g charges the full 1 kg slab rate. Second, forgetting to factor 18% GST into quoted base tariffs makes shipping budgets look 18% lower than the printed counter receipt. Third, assuming retail rates apply identically to corporate Bulk Book Now Pay Later (BNPL) accounts—contracted business shippers generating higher monthly volumes may qualify for published volume discounts at National Sorting Hubs.
+      </p>
+      <p>
+        <strong>What affects the final counter bill:</strong> While Speed Post bases standard charges on dead weight (unlike private couriers that default to volumetric weight), optional add-on services change the final amount. Requesting Proof of Delivery (POD) adds ₹10 plus GST per consignment, Cash-on-Delivery (COD) service for business customers incurs collection handling fees, and declaring parcel insurance value adds statutory insurance premiums.
+      </p>
+    </section>
   </div>
 </Layout>

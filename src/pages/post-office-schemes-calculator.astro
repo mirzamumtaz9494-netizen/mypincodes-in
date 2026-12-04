@@ -3,59 +3,56 @@ import Layout from '../layouts/Layout.astro';
 
 export const prerender = true;
 
+// Compute 4 real worked examples directly from the exact small savings formulas
+function calcSSY(annualDeposit: number) {
+  let bal = 0;
+  let dep = 0;
+  for (let yr = 1; yr <= 21; yr++) {
+    if (yr <= 15) { bal += annualDeposit; dep += annualDeposit; }
+    bal += bal * 0.082;
+  }
+  return { scheme: 'Sukanya Samriddhi (SSY)', rate: '8.2% p.a.', deposit: `₹${annualDeposit.toLocaleString('en-IN')}/yr (15 yrs)`, maturity: `₹${Math.round(bal).toLocaleString('en-IN')}`, note: `Total invested ₹${dep.toLocaleString('en-IN')} • 21 yrs` };
+}
+
+function calcPPF(annualDeposit: number) {
+  let bal = 0;
+  let dep = 0;
+  for (let yr = 1; yr <= 15; yr++) {
+    bal += annualDeposit;
+    dep += annualDeposit;
+    bal += bal * 0.071;
+  }
+  return { scheme: 'Public Provident Fund (PPF)', rate: '7.1% p.a.', deposit: `₹${annualDeposit.toLocaleString('en-IN')}/yr (15 yrs)`, maturity: `₹${Math.round(bal).toLocaleString('en-IN')}`, note: `Total invested ₹${dep.toLocaleString('en-IN')} • EEE Tax-Free` };
+}
+
+function calcSCSS(lumpSum: number) {
+  const quarterly = Math.round((lumpSum * 0.082) / 4);
+  const totalInt = quarterly * 4 * 5;
+  return { scheme: 'Senior Citizen (SCSS)', rate: '8.2% p.a.', deposit: `₹${lumpSum.toLocaleString('en-IN')} Lump Sum`, maturity: `₹${(lumpSum + totalInt).toLocaleString('en-IN')}`, note: `₹${quarterly.toLocaleString('en-IN')} paid every quarter (5 yrs)` };
+}
+
+function calcPOMIS(lumpSum: number) {
+  const monthly = Math.round((lumpSum * 0.074) / 12);
+  const totalInt = monthly * 12 * 5;
+  return { scheme: 'Monthly Income (POMIS)', rate: '7.4% p.a.', deposit: `₹${lumpSum.toLocaleString('en-IN')} Lump Sum`, maturity: `₹${(lumpSum + totalInt).toLocaleString('en-IN')}`, note: `₹${monthly.toLocaleString('en-IN')} paid every month (5 yrs)` };
+}
+
+const workedExamples = [
+  calcSSY(150000),
+  calcPPF(150000),
+  calcSCSS(1500000),
+  calcPOMIS(900000)
+];
+
 const schemaJson = {
   '@context': 'https://schema.org',
   '@type': 'FinancialProduct',
-  name: 'India Post Small Savings Schemes Calculator 2026',
-  description: 'Calculate interest rates, maturity amounts, and tax benefits for Sukanya Samriddhi Yojana (SSY), PPF, Senior Citizen Savings Scheme (SCSS), MIS, NSC, and KVP across all Indian post offices.',
+  name: 'Post Office Small Savings Schemes Calculator 2026',
+  description: 'Estimate maturity amounts, monthly/quarterly payouts, and tax rules for Sukanya Samriddhi (SSY), PPF, Senior Citizen Savings Scheme (SCSS), POMIS, NSC, and KVP.',
   provider: {
-    '@type': 'GovernmentOrganization',
-    name: 'Department of Posts, Ministry of Communications, Government of India'
-  },
-  offers: [
-    {
-      '@type': 'Offer',
-      name: 'Sukanya Samriddhi Account (SSA)',
-      priceCurrency: 'INR',
-      price: '250',
-      description: '8.2% annual interest compounded yearly. Tax exemption under Section 80C and EEE tax status.'
-    },
-    {
-      '@type': 'Offer',
-      name: 'Senior Citizen Savings Scheme (SCSS)',
-      priceCurrency: 'INR',
-      price: '1000',
-      description: '8.2% annual interest paid quarterly. Max investment limit ₹30 Lakhs.'
-    },
-    {
-      '@type': 'Offer',
-      name: 'Public Provident Fund (PPF)',
-      priceCurrency: 'INR',
-      price: '500',
-      description: '7.1% annual interest compounded yearly. 15-year tenure with EEE tax status.'
-    },
-    {
-      '@type': 'Offer',
-      name: 'Post Office Monthly Income Scheme (POMIS)',
-      priceCurrency: 'INR',
-      price: '1000',
-      description: '7.4% annual interest paid monthly. Max limit ₹9 Lakhs for single and ₹15 Lakhs for joint accounts.'
-    },
-    {
-      '@type': 'Offer',
-      name: 'National Savings Certificate (NSC VIII Issue)',
-      priceCurrency: 'INR',
-      price: '1000',
-      description: '7.7% annual interest compounded annually, payable at 5-year maturity.'
-    },
-    {
-      '@type': 'Offer',
-      name: 'Kisan Vikas Patra (KVP)',
-      priceCurrency: 'INR',
-      price: '1000',
-      description: '7.5% annual interest. Investment doubles in 115 months (9 years 7 months).'
-    }
-  ]
+    '@type': 'Organization',
+    name: 'MyPincodes.in'
+  }
 };
 
 const faqSchema = {
@@ -64,34 +61,26 @@ const faqSchema = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: 'What are the latest Post Office savings scheme interest rates for 2026 in India?',
+      name: 'What are the Post Office savings scheme interest rates covered for 2026?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'For 2026, the Ministry of Finance offers 8.2% p.a. for Sukanya Samriddhi Yojana (SSY) and Senior Citizen Savings Scheme (SCSS), 7.7% for National Savings Certificate (NSC), 7.5% for Kisan Vikas Patra (KVP), 7.4% for Post Office Monthly Income Scheme (POMIS), and 7.1% for Public Provident Fund (PPF).'
+        text: 'Based on Ministry of Finance published small savings rates, SSY and SCSS offer 8.2% p.a., NSC VIII Issue offers 7.7% p.a., Kisan Vikas Patra (KVP) offers 7.5% p.a., Post Office Monthly Income Scheme (POMIS) offers 7.4% p.a., and Public Provident Fund (PPF) offers 7.1% p.a.'
       }
     },
     {
       '@type': 'Question',
-      name: 'Can I open a Post Office Savings Scheme at any Branch Post Office (BO)?',
+      name: 'Which Post Office schemes offer Section 80C tax deductions?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Through the Core Banking Solution (CBS) and DARPAN mobile devices, all 157,000+ Head Offices (HO), Sub Offices (SO), and rural Branch Offices (BO) across India are empowered to open and service small savings scheme accounts.'
+        text: 'Deposits into Sukanya Samriddhi Yojana (SSY), Public Provident Fund (PPF), National Savings Certificate (NSC), 5-Year Time Deposit (POTD), and Senior Citizen Savings Scheme (SCSS) qualify for Old Tax Regime deductions up to ₹1.5 Lakh per financial year under Section 80C.'
       }
     },
     {
       '@type': 'Question',
-      name: 'Which Post Office savings schemes offer tax deduction under Section 80C?',
+      name: 'How does POMIS monthly payout get credited?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Sukanya Samriddhi Yojana (SSY), Public Provident Fund (PPF), National Savings Certificate (NSC), 5-Year Post Office Time Deposit (POTD), and Senior Citizen Savings Scheme (SCSS) qualify for tax deductions up to ₹1.5 Lakh per financial year under Section 80C of the Income Tax Act.'
-      }
-    },
-    {
-      '@type': 'Question',
-      name: 'How does the Post Office Monthly Income Scheme (POMIS) interest payout work?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'POMIS offers a 7.4% annual interest rate paid on a monthly basis directly into your Post Office Savings Bank account or IPPB account. For an investment of ₹9 Lakhs (single account maximum), the monthly payout is exactly ₹5,550.'
+        text: 'POMIS calculates simple monthly interest (Principal × 7.4% ÷ 12) and credits it automatically every month to your linked Post Office Savings Account.'
       }
     }
   ]
@@ -99,8 +88,9 @@ const faqSchema = {
 ---
 
 <Layout 
-  title="Post Office Savings Schemes & Interest Calculator 2026 - All India Post Bank Rates"
-  description="Calculate maturity amounts, monthly interest payouts, and tax deductions for Sukanya Samriddhi (8.2%), PPF (7.1%), SCSS (8.2%), POMIS (7.4%), NSC (7.7%), and KVP across India Post."
+  title="Post Office Savings Schemes & Interest Calculator 2026 - Small Savings Estimator"
+  description="Calculate indicative maturity amounts, monthly/quarterly interest payouts, and tax benefits for Sukanya Samriddhi (8.2%), PPF (7.1%), SCSS (8.2%), POMIS (7.4%), NSC (7.7%), and KVP."
+  canonical="https://www.mypincodes.in/post-office-schemes-calculator"
   activePage="schemes"
   schemaJson={[schemaJson, faqSchema]}
 >
@@ -114,19 +104,15 @@ const faqSchema = {
         Post Office Savings Schemes <span class="text-accent-400">Calculator 2026</span>
       </h1>
       <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-        Government-backed sovereign guarantee savings accounts across 157,000+ Indian post offices. Calculate exact interest returns, maturity timelines, and Section 80C tax exemptions.
+        Estimate maturity returns, monthly or quarterly payouts, and Section 80C eligibility across major Indian small savings accounts.
       </p>
 
-      <!-- Sovereign Guarantee Badge -->
       <div class="pt-2 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-300">
         <span class="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-full border border-white/10">
-          <span class="text-emerald-400 font-bold">✓</span> Sovereign Government Guarantee
+          <span class="text-emerald-400 font-bold">✓</span> Government Small Savings Norms
         </span>
         <span class="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-full border border-white/10">
-          <span class="text-accent-400 font-bold">✓</span> 100% Capital Protection
-        </span>
-        <span class="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-full border border-white/10">
-          <span class="text-brand-400 font-bold">✓</span> EEE Tax Benefits (SSY & PPF)
+          <span class="text-accent-400 font-bold">✓</span> Last verified: October 2026
         </span>
       </div>
     </div>
@@ -165,47 +151,58 @@ const faqSchema = {
         
         <!-- Controls Column (Left) -->
         <div class="lg:col-span-7 space-y-6">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <h2 id="schemeTitle" class="text-xl sm:text-2xl font-bold text-slate-900">
               Sukanya Samriddhi Account (SSA)
             </h2>
-            <span id="rateBadge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold font-mono">
+            <span id="rateBadge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold font-mono shrink-0">
               8.20% p.a.
             </span>
           </div>
           <p id="schemeDescription" class="text-xs text-slate-600 leading-relaxed">
-            High-interest government initiative for the girl child below 10 years of age. Deposit for 15 years; matures upon 21 years with 100% tax-free interest.
+            High-interest savings scheme for a girl child below 10 years of age. Deposit for 15 years; matures at 21 years from account opening.
           </p>
 
-          <!-- Investment Input -->
+          <!-- Investment Input (Numeric Input + Synced Slider) -->
           <div class="space-y-2">
-            <div class="flex justify-between items-center text-xs">
-              <label for="investmentInput" id="investmentLabel" class="font-bold text-slate-700">
+            <div class="flex flex-wrap justify-between items-center text-xs gap-2">
+              <label for="investmentNumeric" id="investmentLabel" class="font-bold text-slate-700">
                 Annual Investment Amount (₹)
               </label>
-              <span id="investmentDisplay" class="font-mono font-extrabold text-brand-600 text-base">
-                ₹ 1,50,000
-              </span>
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-slate-600">₹</span>
+                <input 
+                  type="number" 
+                  id="investmentNumeric" 
+                  min="250" 
+                  max="150000" 
+                  step="500" 
+                  value="150000" 
+                  class="w-36 px-3 py-1.5 rounded-lg border border-slate-300 font-mono font-bold text-brand-700 text-sm text-right"
+                />
+              </div>
             </div>
             <input 
               type="range" 
               id="investmentSlider" 
-              min="1000" 
+              min="250" 
               max="150000" 
-              step="1000" 
+              step="500" 
               value="150000" 
               class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600"
             />
             <div class="flex justify-between text-[11px] text-slate-400 font-mono">
               <span id="minLimitLabel">Min: ₹250</span>
+              <span id="investmentDisplay" class="font-bold text-slate-600">₹ 1,50,000</span>
               <span id="maxLimitLabel">Max: ₹1,50,000 / year</span>
             </div>
+            <div id="schemeErrorBox" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-medium"></div>
           </div>
 
           <!-- Tenure / Age Input -->
           <div id="tenureContainer" class="space-y-2">
             <div class="flex justify-between items-center text-xs">
-              <label for="tenureInput" id="tenureLabel" class="font-bold text-slate-700">
+              <label for="tenureSlider" id="tenureLabel" class="font-bold text-slate-700">
                 Girl Child's Current Age
               </label>
               <span id="tenureDisplay" class="font-mono font-bold text-slate-800 text-sm">
@@ -230,12 +227,12 @@ const faqSchema = {
           <!-- Feature Highlights Checklist -->
           <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100 space-y-2 text-xs text-slate-700">
             <div class="font-bold text-slate-900 flex items-center gap-1.5">
-              <span>📋</span> Key Scheme Guidelines (Ministry of Finance 2026):
+              <span>📋</span> Key Scheme Rules:
             </div>
             <ul id="schemeHighlights" class="space-y-1.5 text-slate-600 list-disc list-inside">
               <li>Section 80C Tax Exemption up to ₹1,50,000 per financial year.</li>
-              <li>Exempt-Exempt-Exempt (EEE) status: Principal, Interest, and Maturity are 100% Tax-Free.</li>
-              <li>Compounded annually; deposited for 15 years from account opening.</li>
+              <li>Exempt-Exempt-Exempt (EEE) status under the Income Tax Act.</li>
+              <li>Compounded annually; deposited for 15 years, matures after 21 years.</li>
             </ul>
           </div>
         </div>
@@ -266,12 +263,12 @@ const faqSchema = {
               <div class="flex justify-between items-center">
                 <span class="text-slate-400">Maturity Year:</span>
                 <span id="maturityYearDisplay" class="font-mono font-bold text-white text-sm">
-                  2047 (21 Years)
+                  2047
                 </span>
               </div>
               <div class="flex justify-between items-center">
-                <span class="text-slate-400">Tax Exemption:</span>
-                <span id="taxStatusDisplay" class="font-bold text-accent-300 text-xs">
+                <span class="text-slate-400">Tax / Payout Note:</span>
+                <span id="taxStatusDisplay" class="font-bold text-accent-300 text-xs text-right">
                   Section 80C + 10(10D) [EEE]
                 </span>
               </div>
@@ -279,12 +276,62 @@ const faqSchema = {
           </div>
 
           <div class="mt-6 pt-4 border-t border-slate-800/80 text-[11px] text-slate-400 leading-relaxed">
-            *Interest rates are reviewed and notified quarterly by the Ministry of Finance, Government of India. Accounts can be transferred across any post office in India free of charge.
+            *Interest rates are reviewed quarterly by the Ministry of Finance. Always verify current rates at <a href="https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx" target="_blank" rel="noopener noreferrer" class="underline text-brand-300">indiapost.gov.in ↗</a>.
           </div>
         </div>
 
       </div>
     </div>
+
+    <!-- How This Is Calculated -->
+    <section class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">How Maturity & Interest Payouts Are Calculated</h2>
+        <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200">
+          Last verified: October 2026
+        </span>
+      </div>
+      <div class="text-sm text-slate-600 leading-relaxed space-y-3">
+        <p>
+          <strong>1. Annual Compounding Recurring Schemes (SSY &amp; PPF):</strong> For SSY (8.2%, 15 deposit years / 21 maturity years) and PPF (7.1%, 15 years), each year's balance compounds annually using an iterative year-end balance model: <code>Balance[y] = (Balance[y-1] + Deposit[y]) × (1 + r)</code>, assuming deposits are made at the start of the financial year (on or before April 5th to maximize monthly minimum-balance accrual).
+        </p>
+        <p>
+          <strong>2. Periodic Income Schemes (SCSS &amp; POMIS):</strong> Because interest is disbursed rather than compounded inside the account, payouts follow linear simple interest: <code>Quarterly SCSS = (Principal × 0.082) / 4</code> and <code>Monthly POMIS = (Principal × 0.074) / 12</code> over 5 years.
+        </p>
+        <p>
+          <strong>3. Cumulative Certificates (NSC &amp; KVP):</strong> NSC (7.7%) compounds annually over 5 years: <code>Maturity = Principal × (1.077)⁵</code>. KVP doubles the principal upon reaching 115 months (9 years and 7 months) at 7.5% annual compounding.
+        </p>
+      </div>
+    </section>
+
+    <!-- Worked Examples Computed by Code -->
+    <section class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Worked Examples (Computed at Published Rates)</h2>
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="bg-slate-100 text-slate-700 font-bold uppercase text-xs">
+            <tr>
+              <th class="p-3.5 border-b">Scheme</th>
+              <th class="p-3.5 border-b">Interest Rate</th>
+              <th class="p-3.5 border-b">Deposit Example</th>
+              <th class="p-3.5 border-b">Total Maturity / Value</th>
+              <th class="p-3.5 border-b">Key Details</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-800">
+            {workedExamples.map((ex) => (
+              <tr class="hover:bg-slate-50">
+                <td class="p-3.5 font-semibold text-slate-900">{ex.scheme}</td>
+                <td class="p-3.5 font-mono font-bold text-emerald-700">{ex.rate}</td>
+                <td class="p-3.5">{ex.deposit}</td>
+                <td class="p-3.5 font-mono font-bold text-brand-700">{ex.maturity}</td>
+                <td class="p-3.5 text-xs text-slate-600">{ex.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
 
     <!-- 2026 Interest Rates Comparison Schedule Table -->
     <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-6">
@@ -310,7 +357,7 @@ const faqSchema = {
             <tr>
               <th class="p-3.5">Scheme Name</th>
               <th class="p-3.5">Interest Rate (p.a.)</th>
-              <th class="p-3.5">Compounding Frequency</th>
+              <th class="p-3.5">Compounding / Payout</th>
               <th class="p-3.5">Minimum Deposit</th>
               <th class="p-3.5">Tenure / Maturity</th>
               <th class="p-3.5">Tax Benefit (80C)</th>
@@ -365,43 +412,24 @@ const faqSchema = {
               <td class="p-3.5">15 Years (Block of 5)</td>
               <td class="p-3.5 text-emerald-700 font-semibold">Yes (EEE)</td>
             </tr>
-            <tr class="hover:bg-slate-50">
-              <td class="p-3.5 font-bold text-slate-900">5-Year Post Office Time Deposit (POTD)</td>
-              <td class="p-3.5 font-mono font-bold text-brand-600">7.5%</td>
-              <td class="p-3.5 text-slate-600">Quarterly (Compounded)</td>
-              <td class="p-3.5 font-mono">₹1,000</td>
-              <td class="p-3.5">5 Years</td>
-              <td class="p-3.5 text-emerald-700 font-semibold">Yes (Sec 80C)</td>
-            </tr>
           </tbody>
         </table>
       </div>
     </div>
 
-    <!-- Editorial In-Depth Guide: Why Choose Post Office Over Commercial Banks -->
-    <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-10 shadow-sm space-y-6 text-slate-700 text-sm leading-relaxed">
-      <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
-        Why Indian Citizens Prefer Post Office Small Savings Schemes
-      </h2>
+    <!-- 300+ Words Explanatory Content -->
+    <section class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-4 text-sm text-slate-600 leading-relaxed">
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Who Should Use This Tool, Common Investment Mistakes & Return Factors</h2>
       <p>
-        The <strong>National Savings Institute (NSI)</strong> and the <strong>Department of Posts</strong> operate the world's most extensive public savings architecture. Unlike commercial bank fixed deposits that are insured only up to ₹5,00,000 under the Deposit Insurance and Credit Guarantee Corporation (DICGC), Post Office deposits enjoy an **unconditional sovereign guarantee** from the Government of India, making them the safest savings instrument in the country.
+        <strong>Who should use these schemes:</strong> Salaried taxpayers seeking Section 80C deductions under the Old Tax Regime, parents building a disciplined higher-education corpus for a daughter (via SSY), and retired senior citizens prioritizing predictable capital-protected quarterly or monthly income (via SCSS and POMIS) turn to Post Office small savings accounts because they carry a full Government of India sovereign guarantee rather than equity market volatility.
       </p>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
-        <div class="bg-slate-50 p-5 rounded-xl border border-slate-100 space-y-2">
-          <div class="text-brand-600 font-bold text-sm">1. Sovereign Backing</div>
-          <p class="text-xs text-slate-600 leading-relaxed">Every rupee deposited in Post Office schemes is backed directly by the Consolidated Fund of India, guaranteeing absolute capital protection.</p>
-        </div>
-        <div class="bg-slate-50 p-5 rounded-xl border border-slate-100 space-y-2">
-          <div class="text-brand-600 font-bold text-sm">2. Doorstep IPPB Integration</div>
-          <p class="text-xs text-slate-600 leading-relaxed">With India Post Payments Bank (IPPB), accounts can be managed via mobile apps, and rural Gramin Dak Sevaks provide doorstep cash deposit and withdrawal via AePS.</p>
-        </div>
-        <div class="bg-slate-50 p-5 rounded-xl border border-slate-100 space-y-2">
-          <div class="text-brand-600 font-bold text-sm">3. Highest Regulated Rates</div>
-          <p class="text-xs text-slate-600 leading-relaxed">Schemes like SSY (8.2%) and SCSS (8.2%) consistently outpace major scheduled commercial bank 5-year fixed deposit offerings.</p>
-        </div>
-      </div>
-    </div>
+      <p>
+        <strong>Common mistakes investors make:</strong> First, depositing PPF or SSY contributions late in the month (after the 5th of any calendar month) forfeits an entire month's interest calculation because both schemes compute interest on the lowest account balance between the close of the 5th and the end of the month. Second, failing to deposit at least the annual minimum (₹250 in SSY or ₹500 in PPF) puts accounts into default, incurring ₹50 per defaulted year regularization fees. Third, assuming all Post Office schemes are tax-free—while SSY and PPF hold EEE tax-exempt maturity status, interest from SCSS, POMIS, NSC (final year), and KVP is taxable at slab rates, and SCSS interest above ₹50,000 triggers TDS unless Form 15H is filed when eligible.
+      </p>
+      <p>
+        <strong>What affects your final maturity payout:</strong> Central Government small savings rates are reviewed every quarter. For fixed-lock instruments such as SCSS, POMIS, NSC, and KVP, the interest rate prevailing on your opening date stays locked for the entire 5-year tenure; for ongoing annual accounts such as PPF and SSY, annual interest adjusts whenever quarterly government notifications change rates. Missing deposits, partial withdrawals after year 7 (PPF) or for education after age 18 (SSY), and exact monthly deposit timing also alter actual passbook maturity totals.
+      </p>
+    </section>
 
     <!-- FAQ Section -->
     <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-10 shadow-sm space-y-6">
@@ -409,29 +437,12 @@ const faqSchema = {
         Frequently Asked Questions: Post Office Schemes
       </h2>
       <div class="space-y-4 text-xs leading-relaxed text-slate-600">
-        <details class="bg-slate-50 p-4 rounded-xl border border-slate-100 group">
-          <summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center text-sm">
-            <span>Can Non-Resident Indians (NRIs) open Post Office savings accounts?</span>
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-          </summary>
-          <p class="mt-2 text-slate-600">
-            No, NRIs are not eligible to open new Post Office small savings scheme accounts (including PPF, SCSS, and POMIS). However, if an Indian resident opens an account and subsequently becomes an NRI, the account can continue till maturity on a non-repatriation basis without extension.
-          </p>
-        </details>
-
-        <details class="bg-slate-50 p-4 rounded-xl border border-slate-100 group">
-          <summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center text-sm">
-            <span>What documents are required to open an account at my local Post Office?</span>
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-          </summary>
-          <div class="mt-2 text-slate-600 space-y-1">
-            <p>1. Official account opening form (available at any Head or Sub Post Office).</p>
-            <p>2. Proof of Identity (Aadhaar Card, Voter ID, Passport, or Driving License).</p>
-            <p>3. Proof of Address (Aadhaar or utility bill matching current PIN code).</p>
-            <p>4. PAN Card (mandatory for deposits exceeding ₹50,000).</p>
-            <p>5. Passport-sized photographs and birth certificate (for minor accounts like SSY).</p>
+        {faqSchema.mainEntity.map((faq) => (
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <h3 class="font-bold text-slate-900 text-sm">{faq.name}</h3>
+            <p>{faq.acceptedAnswer.text}</p>
           </div>
-        </details>
+        ))}
       </div>
     </div>
 
@@ -439,7 +450,6 @@ const faqSchema = {
 </Layout>
 
 <script is:inline>
-  // Financial Calculator Engine for India Post Schemes
   const schemes = {
     ssy: {
       title: "Sukanya Samriddhi Account (SSA)",
@@ -449,30 +459,25 @@ const faqSchema = {
       inputLabel: "Annual Investment Amount (₹)",
       min: 250,
       max: 150000,
-      step: 1000,
+      step: 500,
       defaultVal: 150000,
       hasTenure: true,
-      tenureLabel: "Girl Child's Current Age",
-      tenureMin: 1,
-      tenureMax: 10,
-      defaultTenure: 1,
       highlights: [
         "100% Tax-Free under Section 80C and Section 10(10D) (Exempt-Exempt-Exempt).",
-        "Compound interest credited annually at sovereign 8.2% rate.",
+        "Compound interest credited annually at 8.2% p.a.",
         "Matures 21 years from account opening or upon girl's marriage after age 18."
       ],
-      calculate: (amount, age) => {
+      calculate: (amount) => {
         const depositYears = 15;
         const maturityYears = 21;
         let balance = 0;
         let totalDeposit = 0;
-        const rate = 0.082;
         for (let year = 1; year <= maturityYears; year++) {
           if (year <= depositYears) {
             balance += amount;
             totalDeposit += amount;
           }
-          balance += balance * rate;
+          balance += balance * 0.082;
         }
         return {
           totalDeposit: Math.round(totalDeposit),
@@ -487,7 +492,7 @@ const faqSchema = {
       title: "Senior Citizen Savings Scheme (SCSS)",
       rate: 0.082,
       rateText: "8.20% p.a.",
-      desc: "For individuals aged 60+ (or 55+ for VRS retirees). Highest sovereign quarterly payout scheme in India.",
+      desc: "For individuals aged 60+ (or 55+ for VRS retirees). Highest quarterly payout small savings scheme.",
       inputLabel: "Lump Sum Deposit Amount (₹)",
       min: 1000,
       max: 3000000,
@@ -495,21 +500,20 @@ const faqSchema = {
       defaultVal: 1500000,
       hasTenure: false,
       highlights: [
-        "Maximum deposit ceiling increased to ₹30 Lakhs per individual.",
+        "Maximum deposit ceiling is ₹30 Lakhs per individual.",
         "Quarterly interest payout directly credited to savings account.",
-        "Section 80C deduction up to ₹1.5 Lakhs. Section 80TTB exemption on interest up to ₹50,000."
+        "Section 80C deduction up to ₹1.5 Lakhs; Section 80TTB exemption on interest up to ₹50,000."
       ],
       calculate: (amount) => {
-        const rate = 0.082;
         const years = 5;
-        const quarterlyInterest = (amount * rate) / 4;
+        const quarterlyInterest = (amount * 0.082) / 4;
         const totalInterest = quarterlyInterest * 4 * years;
         return {
           totalDeposit: amount,
-          maturityAmount: amount + totalInterest,
+          maturityAmount: Math.round(amount + totalInterest),
           totalInterest: Math.round(totalInterest),
           maturityYear: new Date().getFullYear() + years,
-          taxStatus: "Sec 80C + ₹" + Math.round(quarterlyInterest).toLocaleString('en-IN') + "/quarter"
+          taxStatus: "₹" + Math.round(quarterlyInterest).toLocaleString('en-IN') + " Quarterly Payout"
         };
       }
     },
@@ -517,7 +521,7 @@ const faqSchema = {
       title: "Public Provident Fund (PPF)",
       rate: 0.071,
       rateText: "7.10% p.a.",
-      desc: "15-year government sovereign fund for all Indian citizens with complete EEE tax exemption.",
+      desc: "15-year government sovereign fund for Indian residents with EEE tax exemption.",
       inputLabel: "Annual Investment Amount (₹)",
       min: 500,
       max: 150000,
@@ -525,26 +529,25 @@ const faqSchema = {
       defaultVal: 150000,
       hasTenure: false,
       highlights: [
-        "Completely tax-free interest and maturity under Section 10(10D).",
-        "15-year tenure extendable indefinitely in blocks of 5 years with or without deposits.",
-        "Loan and partial withdrawal facility available from 3rd and 7th financial years."
+        "Tax-free interest and maturity under Section 10(10D).",
+        "15-year tenure extendable in blocks of 5 years.",
+        "Loan and partial withdrawal facilities available from 3rd and 7th financial years."
       ],
       calculate: (amount) => {
-        const rate = 0.071;
         const years = 15;
         let balance = 0;
         let totalDeposit = 0;
         for (let i = 1; i <= years; i++) {
           balance += amount;
           totalDeposit += amount;
-          balance += balance * rate;
+          balance += balance * 0.071;
         }
         return {
-          totalDeposit: totalDeposit,
+          totalDeposit,
           maturityAmount: Math.round(balance),
           totalInterest: Math.round(balance - totalDeposit),
           maturityYear: new Date().getFullYear() + years,
-          taxStatus: "Section 80C [EEE 100% Tax-Free]"
+          taxStatus: "Section 80C [EEE Tax-Free]"
         };
       }
     },
@@ -552,7 +555,7 @@ const faqSchema = {
       title: "Post Office Monthly Income Scheme (POMIS)",
       rate: 0.074,
       rateText: "7.40% p.a.",
-      desc: "Guaranteed monthly income for retirees and families. Single account max ₹9L; Joint account max ₹15L.",
+      desc: "Guaranteed monthly income for 5 years. Single account max ₹9L; Joint account max ₹15L.",
       inputLabel: "Lump Sum Investment Amount (₹)",
       min: 1000,
       max: 1500000,
@@ -560,18 +563,17 @@ const faqSchema = {
       defaultVal: 900000,
       hasTenure: false,
       highlights: [
-        "Fixed monthly income payout: ₹5,550/month for ₹9 Lakhs; ₹9,250/month for ₹15 Lakhs.",
-        "5-year maturity with 100% principal refund.",
-        "Automatic monthly credit into Post Office Savings Bank (POSB) or IPPB savings account."
+        "Monthly payout: ₹5,550/mo on ₹9 Lakhs; ₹9,250/mo on ₹15 Lakhs.",
+        "5-year maturity with full principal refund.",
+        "Automatic monthly credit into Post Office Savings Bank account."
       ],
       calculate: (amount) => {
-        const rate = 0.074;
         const years = 5;
-        const monthlyInterest = (amount * rate) / 12;
+        const monthlyInterest = (amount * 0.074) / 12;
         const totalInterest = monthlyInterest * 12 * years;
         return {
           totalDeposit: amount,
-          maturityAmount: amount + totalInterest,
+          maturityAmount: Math.round(amount + totalInterest),
           totalInterest: Math.round(totalInterest),
           maturityYear: new Date().getFullYear() + years,
           taxStatus: "₹" + Math.round(monthlyInterest).toLocaleString('en-IN') + " Monthly Payout"
@@ -582,7 +584,7 @@ const faqSchema = {
       title: "National Savings Certificate (NSC VIII Issue)",
       rate: 0.077,
       rateText: "7.70% p.a.",
-      desc: "5-year fixed sovereign certificate. High interest compounded annually, payable at maturity.",
+      desc: "5-year fixed sovereign certificate compounded annually and payable at maturity.",
       inputLabel: "Investment Amount (₹)",
       min: 1000,
       max: 2000000,
@@ -590,20 +592,19 @@ const faqSchema = {
       defaultVal: 100000,
       hasTenure: false,
       highlights: [
-        "No upper ceiling on investment amount.",
-        "Interest accrued annually qualifies for fresh Section 80C tax deduction.",
-        "Widely accepted as collateral security for commercial business and bank loans."
+        "No upper ceiling on investment amount (up to ₹20L simulated here).",
+        "First 4 years of accrued interest qualify under Section 80C limit.",
+        "Accepted as collateral pledge for bank loans."
       ],
       calculate: (amount) => {
-        const rate = 0.077;
         const years = 5;
-        const maturity = amount * Math.pow(1 + rate, years);
+        const maturity = amount * Math.pow(1.077, years);
         return {
           totalDeposit: amount,
           maturityAmount: Math.round(maturity),
           totalInterest: Math.round(maturity - amount),
           maturityYear: new Date().getFullYear() + years,
-          taxStatus: "Section 80C Eligible"
+          taxStatus: "Section 80C Eligible (ETE)"
         };
       }
     },
@@ -611,7 +612,7 @@ const faqSchema = {
       title: "Kisan Vikas Patra (KVP)",
       rate: 0.075,
       rateText: "7.50% p.a.",
-      desc: "Doubles your principal in exactly 115 months (9 years and 7 months) with sovereign safety.",
+      desc: "Doubles your principal in 115 months (9 years and 7 months).",
       inputLabel: "Investment Amount (₹)",
       min: 1000,
       max: 2000000,
@@ -619,19 +620,17 @@ const faqSchema = {
       defaultVal: 100000,
       hasTenure: false,
       highlights: [
-        "Guaranteed 2x return: ₹1,00,000 becomes exactly ₹2,00,000.",
-        "Maturity tenure: 115 months (9 years 7 months).",
-        "Premature encashment permitted after 2 years and 6 months."
+        "Principal doubles over 115 months (9 years 7 months).",
+        "No upper investment ceiling.",
+        "Premature encashment allowed after 2 years and 6 months."
       ],
-      calculate: (amount) => {
-        return {
-          totalDeposit: amount,
-          maturityAmount: amount * 2,
-          totalInterest: amount,
-          maturityYear: new Date().getFullYear() + 9,
-          taxStatus: "100% Capital Guaranteed"
-        };
-      }
+      calculate: (amount) => ({
+        totalDeposit: amount,
+        maturityAmount: amount * 2,
+        totalInterest: amount,
+        maturityYear: new Date().getFullYear() + 9,
+        taxStatus: "2x Maturity in 115 Months"
+      })
     }
   };
 
@@ -645,39 +644,53 @@ const faqSchema = {
     document.getElementById('investmentLabel').innerText = s.inputLabel;
 
     const slider = document.getElementById('investmentSlider');
-    slider.min = s.min;
-    slider.max = s.max;
-    slider.step = s.step;
-    if (slider.value > s.max || slider.value < s.min) {
-      slider.value = s.defaultVal;
-    }
+    const numInput = document.getElementById('investmentNumeric');
+    slider.min = String(s.min);
+    slider.max = String(s.max);
+    slider.step = String(s.step);
+    numInput.min = String(s.min);
+    numInput.max = String(s.max);
+    numInput.step = String(s.step);
+
+    slider.value = String(s.defaultVal);
+    numInput.value = String(s.defaultVal);
 
     document.getElementById('minLimitLabel').innerText = `Min: ₹${s.min.toLocaleString('en-IN')}`;
     document.getElementById('maxLimitLabel').innerText = `Max: ₹${s.max.toLocaleString('en-IN')}`;
 
     const tenureBox = document.getElementById('tenureContainer');
-    if (s.hasTenure) {
-      tenureBox.style.display = 'block';
-    } else {
-      tenureBox.style.display = 'none';
-    }
+    tenureBox.style.display = s.hasTenure ? 'block' : 'none';
 
     const hlList = document.getElementById('schemeHighlights');
     hlList.innerHTML = s.highlights.map(h => `<li>${h}</li>`).join('');
 
-    calculate();
+    calculate(true);
   }
 
-  function calculate() {
+  function calculate(fromNumeric = false) {
     const s = schemes[activeScheme];
-    const amount = Number(document.getElementById('investmentSlider').value);
+    const slider = document.getElementById('investmentSlider');
+    const numInput = document.getElementById('investmentNumeric');
+    const errorBox = document.getElementById('schemeErrorBox');
+
+    const amount = Number(fromNumeric ? numInput.value : slider.value);
     const tenure = Number(document.getElementById('tenureSlider').value);
+
+    errorBox.classList.add('hidden');
+
+    if (!Number.isFinite(amount) || amount < s.min || amount > s.max) {
+      errorBox.innerText = `For ${s.title}, please enter an amount between ₹${s.min.toLocaleString('en-IN')} and ₹${s.max.toLocaleString('en-IN')}.`;
+      errorBox.classList.remove('hidden');
+      return;
+    }
+
+    if (fromNumeric) slider.value = String(amount);
+    else numInput.value = String(amount);
 
     document.getElementById('investmentDisplay').innerText = `₹ ${amount.toLocaleString('en-IN')}`;
     document.getElementById('tenureDisplay').innerText = `${tenure} Year${tenure > 1 ? 's' : ''}`;
 
     const res = s.calculate(amount, tenure);
-
     document.getElementById('maturityAmountDisplay').innerText = `₹ ${res.maturityAmount.toLocaleString('en-IN')}`;
     document.getElementById('totalDepositDisplay').innerText = `₹ ${res.totalDeposit.toLocaleString('en-IN')}`;
     document.getElementById('totalInterestDisplay').innerText = `₹ ${res.totalInterest.toLocaleString('en-IN')}`;
@@ -686,22 +699,20 @@ const faqSchema = {
   }
 
   document.querySelectorAll('.scheme-tab').forEach(tab => {
-    tab.addEventListener('click', (e) => {
+    tab.addEventListener('click', () => {
       document.querySelectorAll('.scheme-tab').forEach(t => {
         t.classList.remove('bg-brand-600', 'text-white', 'shadow-md');
         t.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
       });
       tab.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
       tab.classList.add('bg-brand-600', 'text-white', 'shadow-md');
-
       activeScheme = tab.dataset.scheme;
       updateUI();
     });
   });
 
-  document.getElementById('investmentSlider').addEventListener('input', calculate);
-  document.getElementById('tenureSlider').addEventListener('input', calculate);
-
-  // Initialize
+  document.getElementById('investmentSlider').addEventListener('input', () => calculate(false));
+  document.getElementById('investmentNumeric').addEventListener('input', () => calculate(true));
+  document.getElementById('tenureSlider').addEventListener('input', () => calculate(true));
   updateUI();
 </script>

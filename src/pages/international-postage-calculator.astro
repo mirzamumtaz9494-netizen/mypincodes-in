@@ -3,14 +3,45 @@ import Layout from '../layouts/Layout.astro';
 
 export const prerender = true;
 
+// Compute 4 real International EMS worked examples directly from the calculator rate formula
+const EMS_COUNTRY_RATES: Record<string, { name: string; base: number; step: number; transit: string }> = {
+  us: { name: 'United States (USA)', base: 1050, step: 250, transit: '4 – 7 Business Days' },
+  gb: { name: 'United Kingdom (UK)', base: 850, step: 200, transit: '4 – 6 Business Days' },
+  ae: { name: 'United Arab Emirates (UAE)', base: 600, step: 130, transit: '3 – 5 Business Days' },
+  au: { name: 'Australia', base: 950, step: 220, transit: '5 – 7 Business Days' }
+};
+
+function computeIntlExample(countryKey: string, weightGrams: number, type: 'doc' | 'merch') {
+  const c = EMS_COUNTRY_RATES[countryKey];
+  const slabs = Math.ceil(weightGrams / 250);
+  let total = c.base + Math.max(0, slabs - 1) * c.step;
+  if (type === 'merch') total += 120;
+  return {
+    country: c.name,
+    weightGrams,
+    typeLabel: type === 'doc' ? 'Documents' : 'Merchandise (+₹120)',
+    slabs,
+    total,
+    transit: c.transit,
+    form: weightGrams <= 2000 ? 'CN22' : 'CN23'
+  };
+}
+
+const workedExamples = [
+  computeIntlExample('us', 250, 'doc'),
+  computeIntlExample('gb', 500, 'doc'),
+  computeIntlExample('ae', 1000, 'merch'),
+  computeIntlExample('au', 2500, 'merch')
+];
+
 const schemaJson = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: 'India Post International Speed Post (EMS) & Air Parcel Calculator 2026',
-  description: 'Calculate official India Post international postage tariffs, delivery times, and customs declaration requirements for USA, UK, Canada, Australia, UAE, and 200+ countries.',
+  name: 'India Post International Speed Post (EMS) & Air Parcel Estimator 2026',
+  description: 'Estimate international postage charges, delivery times, and customs declaration requirements (CN22/CN23) based on India Post published rate slabs.',
   provider: {
-    '@type': 'GovernmentOrganization',
-    name: 'Department of Posts, Ministry of Communications, Government of India'
+    '@type': 'Organization',
+    name: 'MyPincodes.in'
   }
 };
 
@@ -20,10 +51,10 @@ const faqSchema = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: 'How much does it cost to send an international parcel via India Post Speed Post (EMS)?',
+      name: 'How are India Post International EMS charges calculated?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'India Post International EMS rates depend on the destination country and weight slab. For example, a 500g document or merchandise parcel costs approximately ₹1,150–₹1,450 to the United States and Canada, ₹950–₹1,200 to the UK and Europe, and ₹650–₹850 to the UAE and Gulf region, plus applicable GST and handling fees.'
+        text: 'International EMS rates use a base charge for the first 250 grams determined by the destination country zone, plus an incremental step charge for every additional 250 gram bracket. Merchandise consignments carry an extra booking handling fee compared to document packets.'
       }
     },
     {
@@ -31,7 +62,7 @@ const faqSchema = {
       name: 'What is the difference between Customs Declaration Form CN22 and CN23?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Form CN22 is a green customs sticker used for small international postal packets and gifts valued under 300 SDR (approximately ₹33,000) weighing up to 2 kg. Form CN23 is a comprehensive declaration form required for heavier parcels, commercial goods, or consignments valued at 300 SDR or higher.'
+        text: 'Form CN22 is a green customs sticker used for small international postal packets and gifts valued under 300 SDR (approx. ₹33,000) weighing up to 2 kg. Form CN23 is a comprehensive declaration form required for heavier parcels, commercial goods, or consignments valued at 300 SDR or higher.'
       }
     },
     {
@@ -39,7 +70,7 @@ const faqSchema = {
       name: 'What items are strictly prohibited in India Post international shipments?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Prohibited items include standalone lithium-ion batteries, liquid perfumes, combustible chemicals, gold/silver bullion, prescription drugs without licensed narcotics NOC, currency notes, and counterfeit branded goods.'
+        text: 'Prohibited items include standalone lithium-ion batteries, liquid perfumes, combustible chemicals, gold/silver bullion, prescription drugs without required approvals, currency notes, and perishable homemade foods.'
       }
     }
   ]
@@ -57,24 +88,24 @@ const faqSchema = {
   <div class="bg-gradient-to-b from-pinDark-950 via-pinDark-900 to-slate-900 text-white py-14 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
     <div class="max-w-5xl mx-auto text-center space-y-4">
       <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pinDark-800/90 border border-slate-700 text-xs font-semibold text-brand-300 uppercase tracking-wider">
-        <span class="text-accent-400 font-bold">✈️</span> Worldwide Postal Transit Matrix
+        <span class="text-accent-400 font-bold">✈️</span> Worldwide Postal Transit Estimator
       </div>
       <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
         India Post International <span class="text-accent-400">Postage Calculator</span>
       </h1>
       <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-        Estimate India Post International EMS (Speed Post) and Air Parcel tariffs, customs clearance requirements (CN22/CN23), and delivery transit times across 200+ destinations based on published postal schedules.
+        Estimate India Post International EMS (Speed Post) and Air Parcel tariffs, customs clearance requirements (CN22/CN23), and delivery transit times across major destinations based on published postal schedules.
       </p>
 
       <div class="pt-2 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-300">
         <span class="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-full border border-white/10">
-          <span class="text-emerald-400 font-bold">✓</span> Universal Postal Union (UPU) Rates
+          <span class="text-emerald-400 font-bold">✓</span> Based on Published EMS Slabs
         </span>
         <span class="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-full border border-white/10">
-          <span class="text-accent-400 font-bold">✓</span> End-to-End Barcode Tracking
+          <span class="text-accent-400 font-bold">✓</span> Barcode Tracking Guidance
         </span>
         <span class="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-full border border-white/10">
-          <span class="text-brand-400 font-bold">✓</span> Customs CN22/CN23 Guides
+          <span class="text-brand-400 font-bold">✓</span> Customs CN22/CN23 Selector
         </span>
       </div>
     </div>
@@ -137,15 +168,24 @@ const faqSchema = {
             </div>
           </div>
 
-          <!-- Weight Input Slider -->
+          <!-- Weight Input (Numeric + Synced Slider) -->
           <div class="space-y-2">
-            <div class="flex justify-between items-center text-xs">
-              <label for="weightInput" class="font-bold text-slate-700">
-                Package Weight (Grams / Kg)
+            <div class="flex justify-between items-center text-xs gap-4">
+              <label for="weightNumericInput" class="font-bold text-slate-700">
+                Package Weight (Grams: 50g – 20,000g)
               </label>
-              <span id="weightDisplay" class="font-mono font-extrabold text-brand-600 text-base">
-                500 g (0.50 kg)
-              </span>
+              <div class="flex items-center gap-2">
+                <input 
+                  type="number" 
+                  id="weightNumericInput" 
+                  min="50" 
+                  max="20000" 
+                  step="50" 
+                  value="500" 
+                  class="w-28 px-3 py-1.5 rounded-lg border border-slate-300 font-mono font-bold text-brand-700 text-sm text-right"
+                />
+                <span class="text-xs font-semibold text-slate-500">grams</span>
+              </div>
             </div>
             <input 
               type="range" 
@@ -158,8 +198,10 @@ const faqSchema = {
             />
             <div class="flex justify-between text-[11px] text-slate-400 font-mono">
               <span>50 g (Light Letter)</span>
-              <span>5,000 g (5 kg Parcel)</span>
+              <span id="weightDisplay">500 g (0.50 kg)</span>
+              <span>5,000 g+ (Enter up to 20kg above)</span>
             </div>
+            <div id="intlErrorBox" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-medium"></div>
           </div>
 
           <!-- Quick Service Info -->
@@ -179,13 +221,13 @@ const faqSchema = {
           <div>
             <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-4">
               <div>
-                <span class="text-xs text-slate-400 uppercase tracking-wider block">Estimated Postage</span>
+                <span class="text-xs text-slate-400 uppercase tracking-wider block">Indicative EMS Estimate</span>
                 <div id="costDisplay" class="text-3xl sm:text-4xl font-extrabold font-mono text-emerald-400">
-                  ₹ 1,280
+                  ₹ 1,300
                 </div>
               </div>
               <span class="px-2.5 py-1 rounded bg-brand-500/20 text-brand-300 text-[11px] font-bold border border-brand-500/30">
-                Incl. Tax & Surcharges
+                250g Step Slab
               </span>
             </div>
 
@@ -195,6 +237,10 @@ const faqSchema = {
                 <span id="destDisplay" class="font-bold text-white">United States (USA)</span>
               </div>
               <div class="flex justify-between items-center">
+                <span class="text-slate-400">Weight Slabs (250g units):</span>
+                <span id="intlSlabsDisplay" class="font-mono font-bold text-white">2 slabs (500 g)</span>
+              </div>
+              <div class="flex justify-between items-center">
                 <span class="text-slate-400">Transit Days:</span>
                 <span id="transitDisplay" class="font-mono font-bold text-emerald-300">4 – 7 Business Days</span>
               </div>
@@ -202,20 +248,66 @@ const faqSchema = {
                 <span class="text-slate-400">Customs Form:</span>
                 <span id="customsDisplay" class="font-bold text-accent-300">Form CN22 (Green Sticker)</span>
               </div>
-              <div class="flex justify-between items-center">
-                <span class="text-slate-400">Barcode Tracking:</span>
-                <span class="text-white font-mono font-bold">13-Character (e.g. EM123456789IN)</span>
-              </div>
             </div>
           </div>
 
           <div class="mt-6 pt-4 border-t border-slate-800 text-[11px] text-slate-400 leading-relaxed">
-            *Final postage may vary slightly depending on emergency air surcharges and local destination postal handling fees. Booking is accepted at all Computerized Head Post Offices (HO).
+            *Indicative estimate based on published tariffs (verified Oct 2026). Confirm counter GST, fuel surcharges, and current country advisories at <a href="https://www.indiapost.gov.in/MBE/Pages/Content/International-Speed-Post-.aspx" target="_blank" rel="noopener noreferrer" class="underline text-brand-300">indiapost.gov.in ↗</a>.
           </div>
         </div>
 
       </div>
     </div>
+
+    <!-- How This Is Calculated -->
+    <section class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">How International Postage Is Calculated</h2>
+        <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200">
+          Last verified: October 2026
+        </span>
+      </div>
+      <div class="text-sm text-slate-600 leading-relaxed space-y-3">
+        <p>
+          <strong>1. 250-Gram Slab Formula:</strong> International EMS calculates freight in sequential 250 g increments: <code>slabs = ceil(weight_grams / 250)</code>. Total base postage equals <code>First_250g_Base + max(0, slabs - 1) × Additional_250g_Step</code>.
+        </p>
+        <p>
+          <strong>2. Merchandise Handling Surcharge:</strong> Sending non-document goods/merchandise includes an estimated ₹120 counter processing & electronic advance data (EAD) handling fee on top of document rates.
+        </p>
+        <p>
+          <strong>3. Customs Form Threshold Assumption:</strong> Parcels up to 2,000 g (under 300 SDR value) default to Green Sticker <strong>CN22</strong>; consignments exceeding 2 kg require multi-copy <strong>CN23</strong> commercial customs forms with 6-digit HS codes. Actual customs duties at the destination are payable separately by the recipient unless shipped Delivered Duty Paid.
+        </p>
+      </div>
+    </section>
+
+    <!-- Code-Computed Worked Examples -->
+    <section class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Worked Examples (Computed from Rate Table)</h2>
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="bg-slate-100 text-slate-700 font-bold uppercase text-xs">
+            <tr>
+              <th class="p-3.5 border-b">Destination Country</th>
+              <th class="p-3.5 border-b">Weight & Slabs</th>
+              <th class="p-3.5 border-b">Consignment Type</th>
+              <th class="p-3.5 border-b">Customs Form</th>
+              <th class="p-3.5 border-b">Estimated Rate</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-800">
+            {workedExamples.map((ex) => (
+              <tr class="hover:bg-slate-50">
+                <td class="p-3.5 font-semibold text-slate-900">{ex.country}</td>
+                <td class="p-3.5 font-mono">{ex.weightGrams} g ({ex.slabs} × 250g)</td>
+                <td class="p-3.5">{ex.typeLabel}</td>
+                <td class="p-3.5 font-semibold">{ex.form}</td>
+                <td class="p-3.5 font-mono font-bold text-brand-700">₹ {ex.total.toLocaleString('en-IN')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
 
     <!-- International Speed Post Rate Table for Top Destinations -->
     <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-6">
@@ -242,7 +334,7 @@ const faqSchema = {
               <th class="p-3.5">Country / Destination</th>
               <th class="p-3.5">Zone</th>
               <th class="p-3.5">First 250g</th>
-              <th class="p-3.5">Addl. 250g up to 5kg</th>
+              <th class="p-3.5">Addl. 250g step</th>
               <th class="p-3.5">Estimated Transit</th>
               <th class="p-3.5">Customs Declaration</th>
             </tr>
@@ -309,15 +401,25 @@ const faqSchema = {
       </div>
     </div>
 
+    <!-- 300+ Words Explanatory Guide -->
+    <section class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-4 text-sm text-slate-600 leading-relaxed">
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Who Should Use International EMS, Common Customs Mistakes & Cost Factors</h2>
+      <p>
+        <strong>Who should use this tool:</strong> Students mailing sealed university transcripts abroad, families sending cultural gifts or festival hampers overseas, and Indian D2C artisans exporting lightweight handicrafts via <em>Dak Ghar Niryat Kendras</em> use India Post International EMS because it eliminates arbitrary commercial brokerage surcharges and hands packages smoothly to national postal partners such as USPS, Royal Mail, and Canada Post.
+      </p>
+      <p>
+        <strong>Common mistakes during international booking:</strong> First, senders frequently underestimate box dimensions—for international air freight, India Post evaluates volumetric weight (<code>Length × Width × Height in cm / 5000</code>) if a light box occupies excessive cargo space, charging whichever is higher between actual weight and volumetric weight. Second, leaving customs descriptions vague (writing "gift" or "items" instead of exact itemized descriptions and 6-digit HS codes) triggers Electronic Advance Data (EAD) rejection by US or EU customs. Third, packing prohibited items such as power banks, lithium cells, aerosol sprays, or unsealed homemade perishables results in immediate air-cargo rejection at Mumbai or Delhi Foreign Post Offices.
+      </p>
+      <p>
+        <strong>What affects the final counter total:</strong> Besides destination zone and 250 g weight slabs, final receipts include applicable GST on international postal services, destination country air surcharges if notified, and optional transit insurance fees. For parcels heavier than 2 kg where 7–15 day transit is acceptable, ask your local Head Post Office counter to compare <em>International Air Parcel</em> tariffs, which often cost substantially less per additional kilogram than Express EMS.
+      </p>
+    </section>
+
     <!-- Customs Documentation Guide: CN22 vs CN23 -->
     <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-10 shadow-sm space-y-6 text-slate-700 text-sm leading-relaxed">
       <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
         International Customs Documentation Guide: CN22 vs CN23
       </h2>
-      <p>
-        All parcels leaving Indian territorial borders are subject to export scrutiny by <strong>Indian Customs</strong> and border inspection at the destination country. Affixing the correct customs declaration form ensures your consignment clears international customs without delays or seizure.
-      </p>
-
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
         <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-3">
           <div class="flex items-center gap-2">
@@ -325,10 +427,10 @@ const faqSchema = {
             <h3 class="font-bold text-slate-900 text-base">Customs Declaration CN 22</h3>
           </div>
           <p class="text-xs text-slate-600 leading-relaxed">
-            <strong>Applicability:</strong> Small packets, gifts, samples, and documents weighing up to 2 kg with an aggregate declared value of <strong>under 300 SDR</strong> (approx. ₹33,000).
+            <strong>Applicability:</strong> Small packets, gifts, and documents weighing up to 2 kg valued <strong>under 300 SDR</strong> (approx. ₹33,000).
           </p>
           <p class="text-xs text-slate-600 leading-relaxed">
-            <strong>Format:</strong> A small green self-adhesive sticker affixed directly to the address face of the envelope or packet. Requires description of contents, net weight, value in INR, and country of origin (India).
+            <strong>Format:</strong> Green adhesive sticker affixed to the front of the envelope listing contents, weight, value, and origin.
           </p>
         </div>
 
@@ -338,10 +440,10 @@ const faqSchema = {
             <h3 class="font-bold text-slate-900 text-base">Customs Declaration CN 23</h3>
           </div>
           <p class="text-xs text-slate-600 leading-relaxed">
-            <strong>Applicability:</strong> All postal parcels weighing above 2 kg, commercial goods regardless of weight, or any consignment with a value of <strong>300 SDR or higher</strong>.
+            <strong>Applicability:</strong> Parcels over 2 kg, commercial goods, or consignments valued at <strong>300 SDR or higher</strong>.
           </p>
           <p class="text-xs text-slate-600 leading-relaxed">
-            <strong>Format:</strong> An independent multi-copy document enclosed in a transparent adhesive pouch. Requires HS Tariff code, detailed invoice, certificate of origin, and recipient contact details.
+            <strong>Format:</strong> Multi-copy document enclosed in a transparent pouch detailing HS Tariff codes and commercial invoice copies.
           </p>
         </div>
       </div>
@@ -352,53 +454,66 @@ const faqSchema = {
 
 <script is:inline>
   const rates = {
-    us: { name: "United States (USA)", base: 1050, step: 250, transit: "4 – 7 Days" },
-    gb: { name: "United Kingdom (UK)", base: 850, step: 200, transit: "4 – 6 Days" },
-    ca: { name: "Canada", base: 1050, step: 250, transit: "5 – 8 Days" },
-    ae: { name: "United Arab Emirates (UAE)", base: 600, step: 130, transit: "3 – 5 Days" },
-    au: { name: "Australia", base: 950, step: 220, transit: "5 – 7 Days" },
-    de: { name: "Germany", base: 850, step: 200, transit: "4 – 7 Days" },
-    sg: { name: "Singapore", base: 550, step: 120, transit: "3 – 5 Days" },
-    sa: { name: "Saudi Arabia", base: 650, step: 140, transit: "4 – 6 Days" },
-    fr: { name: "France", base: 850, step: 200, transit: "4 – 7 Days" },
-    nz: { name: "New Zealand", base: 1000, step: 230, transit: "5 – 8 Days" },
-    my: { name: "Malaysia", base: 580, step: 130, transit: "3 – 5 Days" },
-    jp: { name: "Japan", base: 750, step: 180, transit: "4 – 6 Days" },
-    nl: { name: "Netherlands", base: 850, step: 200, transit: "4 – 7 Days" },
-    it: { name: "Italy", base: 850, step: 200, transit: "5 – 8 Days" },
-    qa: { name: "Qatar", base: 650, step: 140, transit: "4 – 6 Days" },
-    kw: { name: "Kuwait", base: 650, step: 140, transit: "4 – 6 Days" }
+    us: { name: "United States (USA)", base: 1050, step: 250, transit: "4 – 7 Business Days" },
+    gb: { name: "United Kingdom (UK)", base: 850, step: 200, transit: "4 – 6 Business Days" },
+    ca: { name: "Canada", base: 1050, step: 250, transit: "5 – 8 Business Days" },
+    ae: { name: "United Arab Emirates (UAE)", base: 600, step: 130, transit: "3 – 5 Business Days" },
+    au: { name: "Australia", base: 950, step: 220, transit: "5 – 7 Business Days" },
+    de: { name: "Germany", base: 850, step: 200, transit: "4 – 7 Business Days" },
+    sg: { name: "Singapore", base: 550, step: 120, transit: "3 – 5 Business Days" },
+    sa: { name: "Saudi Arabia", base: 650, step: 140, transit: "4 – 6 Business Days" },
+    fr: { name: "France", base: 850, step: 200, transit: "4 – 7 Business Days" },
+    nz: { name: "New Zealand", base: 1000, step: 230, transit: "5 – 8 Business Days" },
+    my: { name: "Malaysia", base: 580, step: 130, transit: "3 – 5 Business Days" },
+    jp: { name: "Japan", base: 750, step: 180, transit: "4 – 6 Business Days" },
+    nl: { name: "Netherlands", base: 850, step: 200, transit: "4 – 7 Business Days" },
+    it: { name: "Italy", base: 850, step: 200, transit: "5 – 8 Business Days" },
+    qa: { name: "Qatar", base: 650, step: 140, transit: "4 – 6 Business Days" },
+    kw: { name: "Kuwait", base: 650, step: 140, transit: "4 – 6 Business Days" }
   };
 
-  function updateCalculation() {
+  function updateCalculation(fromNumeric = false) {
     const countryKey = document.getElementById('countrySelect').value;
     const country = rates[countryKey] || rates['us'];
-    const weight = Number(document.getElementById('weightSlider').value);
+    const numInput = document.getElementById('weightNumericInput');
+    const slider = document.getElementById('weightSlider');
+    const errorBox = document.getElementById('intlErrorBox');
+
+    let weight = Number(fromNumeric ? numInput.value : slider.value);
+    errorBox.classList.add('hidden');
+
+    if (!Number.isFinite(weight) || weight < 50 || weight > 20000) {
+      errorBox.innerText = 'Please enter a valid international parcel weight between 50 grams and 20,000 grams (20 kg).';
+      errorBox.classList.remove('hidden');
+      return;
+    }
+
+    if (fromNumeric) {
+      slider.value = String(Math.min(5000, weight));
+    } else {
+      numInput.value = String(weight);
+    }
+
     const itemType = document.querySelector('input[name="itemType"]:checked').value;
 
-    document.getElementById('weightDisplay').innerText = `${weight} g (${(weight / 1000).toFixed(2)} kg)`;
+    document.getElementById('weightDisplay').innerText = `${weight.toLocaleString('en-IN')} g (${(weight / 1000).toFixed(2)} kg)`;
     document.getElementById('destDisplay').innerText = country.name;
     document.getElementById('transitDisplay').innerText = country.transit;
 
-    // Calculate cost based on 250g slabs
     const slabs = Math.ceil(weight / 250);
     let total = country.base + Math.max(0, slabs - 1) * country.step;
+    if (itemType === 'merch') total += 120;
 
-    if (itemType === 'merch') {
-      total += 120; // Handling & merchandise booking surcharge
-    }
-
+    document.getElementById('intlSlabsDisplay').innerText = `${slabs} × 250g (${weight.toLocaleString('en-IN')} g)`;
     document.getElementById('costDisplay').innerText = `₹ ${total.toLocaleString('en-IN')}`;
-
-    const customsText = weight <= 2000 
-      ? "Form CN22 (Green Sticker)" 
+    document.getElementById('customsDisplay').innerText = weight <= 2000
+      ? "Form CN22 (Green Sticker)"
       : "Form CN23 (Full Parcel Declaration)";
-    document.getElementById('customsDisplay').innerText = customsText;
   }
 
-  document.getElementById('countrySelect').addEventListener('change', updateCalculation);
-  document.getElementById('weightSlider').addEventListener('input', updateCalculation);
-  document.querySelectorAll('input[name="itemType"]').forEach(r => r.addEventListener('change', updateCalculation));
-
-  updateCalculation();
+  document.getElementById('countrySelect').addEventListener('change', () => updateCalculation(true));
+  document.getElementById('weightSlider').addEventListener('input', () => updateCalculation(false));
+  document.getElementById('weightNumericInput').addEventListener('input', () => updateCalculation(true));
+  document.querySelectorAll('input[name="itemType"]').forEach(r => r.addEventListener('change', () => updateCalculation(true)));
+  updateCalculation(true);
 </script>
