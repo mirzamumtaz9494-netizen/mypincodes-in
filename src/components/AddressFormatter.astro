@@ -3,13 +3,20 @@ interface Props {
   defaultPin?: string;
   defaultDistrict?: string;
   defaultState?: string;
+  defaultLocality?: string;
 }
 
 const {
   defaultPin = '',
   defaultDistrict = '',
-  defaultState = ''
+  defaultState = '',
+  defaultLocality = ''
 } = Astro.props;
+
+const previewPin = defaultPin || 'XXXXXX';
+const previewDistrict = (defaultDistrict || '[CITY / DISTRICT]').toUpperCase();
+const previewState = (defaultState || '[STATE / UT]').toUpperCase();
+const previewLocality = defaultLocality || '[Street / Colony / Locality]';
 ---
 
 <div class="bg-white rounded-2xl shadow-xl border border-slate-200/80 p-6 sm:p-8 max-w-3xl mx-auto">
@@ -19,10 +26,10 @@ const {
     </div>
     <div>
       <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-        Courier & Postal Address Standardizer
+        Courier & Postal Address Formatter
       </h2>
       <p class="text-xs sm:text-sm text-slate-500">
-        Generate compliant, barcode-ready shipping label addresses for India Post, BlueDart, Delhivery, DTDC & Amazon.
+        Generate standardized shipping label addresses for India Post, BlueDart, Delhivery, DTDC & e-commerce parcels.
       </p>
     </div>
   </div>
@@ -36,7 +43,7 @@ const {
       <input 
         type="text" 
         id="recipientName" 
-        placeholder="e.g. Rahul Sharma"
+        placeholder="e.g. Recipient Name"
         class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 text-sm"
       />
     </div>
@@ -49,7 +56,7 @@ const {
       <input 
         type="tel" 
         id="recipientPhone" 
-        placeholder="e.g. +91 98765 43210"
+        placeholder="e.g. +91 XXXXX XXXXX"
         class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 text-sm"
       />
     </div>
@@ -62,7 +69,7 @@ const {
       <input 
         type="text" 
         id="houseDetails" 
-        placeholder="e.g. Flat 402, Sai Residency, 4th Cross"
+        placeholder="e.g. House / Flat No., Building Name"
         class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 text-sm"
       />
     </div>
@@ -75,7 +82,8 @@ const {
       <input 
         type="text" 
         id="streetLocality" 
-        placeholder="e.g. Indiranagar 1st Stage"
+        value={defaultLocality}
+        placeholder="e.g. Main Road, Locality Name"
         class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 text-sm"
       />
     </div>
@@ -88,7 +96,7 @@ const {
       <input 
         type="text" 
         id="landmark" 
-        placeholder="e.g. Near Metro Pillar 42"
+        placeholder="e.g. Near Post Office / Bus Stand"
         class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 text-sm"
       />
     </div>
@@ -102,7 +110,7 @@ const {
         type="text" 
         id="cityDistrict" 
         value={defaultDistrict}
-        placeholder="e.g. Bengaluru"
+        placeholder="e.g. City / District Name"
         class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 text-sm"
       />
     </div>
@@ -116,7 +124,7 @@ const {
         type="text" 
         id="stateName" 
         value={defaultState}
-        placeholder="e.g. Karnataka"
+        placeholder="e.g. State / UT Name"
         class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 text-sm"
       />
     </div>
@@ -131,9 +139,10 @@ const {
         id="pincodeField" 
         maxlength="6"
         value={defaultPin}
-        placeholder="e.g. 560038"
+        placeholder="e.g. 6-digit PIN code"
         class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 text-sm font-mono font-semibold"
       />
+      <p id="addressValidationMsg" class="hidden text-xs text-rose-600 mt-1"></p>
     </div>
 
   </div>
@@ -145,7 +154,7 @@ const {
         <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
         </svg>
-        Standard Delivery Address Label
+        Sample Delivery Address Format {defaultPin ? `(${defaultPin})` : ''}
       </span>
 
       <button 
@@ -160,28 +169,37 @@ const {
       </button>
     </div>
 
-    <pre id="addressPreview" class="font-sans text-sm text-slate-800 leading-relaxed whitespace-pre-wrap select-all">
-To,
-Rahul Sharma
-Flat 402, Sai Residency, 4th Cross
-Indiranagar 1st Stage (Near Metro Pillar 42)
-BENGALURU, KARNATAKA - 560038
-Mobile: +91 98765 43210
-INDIA
-    </pre>
+    <pre id="addressPreview" class="font-sans text-sm text-slate-800 leading-relaxed whitespace-pre-wrap select-all">{`To,
+[Recipient Name]
+[Flat / House No., Building Name]
+${previewLocality}
+${previewDistrict}, ${previewState} - ${previewPin}
+Mobile: [10-Digit Mobile Number]
+INDIA`}</pre>
   </div>
 </div>
 
 <script>
   function updateAddressPreview() {
-    const name = (document.getElementById('recipientName') as HTMLInputElement)?.value.trim() || 'Rahul Sharma';
-    const phone = (document.getElementById('recipientPhone') as HTMLInputElement)?.value.trim() || '+91 98765 43210';
-    const house = (document.getElementById('houseDetails') as HTMLInputElement)?.value.trim() || 'Flat 402, Sai Residency, 4th Cross';
-    const street = (document.getElementById('streetLocality') as HTMLInputElement)?.value.trim() || 'Indiranagar 1st Stage';
+    const name = (document.getElementById('recipientName') as HTMLInputElement)?.value.trim() || '[Recipient Name]';
+    const phone = (document.getElementById('recipientPhone') as HTMLInputElement)?.value.trim() || '[10-Digit Mobile Number]';
+    const house = (document.getElementById('houseDetails') as HTMLInputElement)?.value.trim() || '[Flat / House No., Building Name]';
+    const street = (document.getElementById('streetLocality') as HTMLInputElement)?.value.trim() || '[Street / Colony / Locality]';
     const landmark = (document.getElementById('landmark') as HTMLInputElement)?.value.trim();
-    const city = (document.getElementById('cityDistrict') as HTMLInputElement)?.value.trim() || 'BENGALURU';
-    const state = (document.getElementById('stateName') as HTMLInputElement)?.value.trim() || 'KARNATAKA';
-    const pin = (document.getElementById('pincodeField') as HTMLInputElement)?.value.trim() || '560038';
+    const city = (document.getElementById('cityDistrict') as HTMLInputElement)?.value.trim() || '[CITY / DISTRICT]';
+    const state = (document.getElementById('stateName') as HTMLInputElement)?.value.trim() || '[STATE / UT]';
+    const pinInput = (document.getElementById('pincodeField') as HTMLInputElement)?.value.trim() || '';
+    const pin = pinInput || 'XXXXXX';
+
+    const validationEl = document.getElementById('addressValidationMsg');
+    if (validationEl) {
+      if (pinInput && !/^\d{6}$/.test(pinInput)) {
+        validationEl.textContent = 'Please enter a valid 6-digit numeric PIN code without spaces.';
+        validationEl.classList.remove('hidden');
+      } else {
+        validationEl.classList.add('hidden');
+      }
+    }
 
     let streetLine = street;
     if (landmark) {

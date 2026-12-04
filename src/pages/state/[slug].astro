@@ -77,7 +77,8 @@ const combinedSchema = {
 
 <Layout 
   title={`${state.name} PIN Code Directory 2026 - All ${state.districtsCount} Districts & Post Offices`}
-  description={`Official postal directory for ${state.name}. Browse all ${state.districtsCount} districts, ${state.pincodesCount.toLocaleString('en-IN')} PIN codes, and ${state.officesCount.toLocaleString('en-IN')} post offices. View delivery circles and tariffs.`}
+  description={`Postal directory for ${state.name}. Browse all ${state.districtsCount} districts, ${state.pincodesCount.toLocaleString('en-IN')} PIN codes, and ${state.officesCount.toLocaleString('en-IN')} post offices.`}
+  canonical={`https://www.mypincodes.in/state/${state.slug}`}
   activePage="states"
   schemaJson={combinedSchema}
 >

@@ -1,6 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import { getAllDistricts, getStateBySlug } from '../../../utils/postalData';
+import { getAllDistricts, getStateBySlug, getPinEnrichedInfo } from '../../../utils/postalData';
 
 export const prerender = true;
 
@@ -85,7 +85,8 @@ const combinedSchema = {
 
 <Layout 
   title={`${district.name} PIN Codes List - ${district.state} Post Offices (2026 Directory)`}
-  description={`Find all ${district.pincodes.length} PIN codes and ${district.officesCount} post offices in ${district.name} district, ${district.state}. Official India Post directory with Speed Post delivery times, sorting hubs, and parcel tariffs.`}
+  description={`Browse ${district.pincodes.length} PIN codes and ${district.officesCount} post offices in ${district.name} district, ${district.state}. Includes Speed Post delivery norms and area details.`}
+  canonical={`https://www.mypincodes.in/district/${district.stateSlug}/${district.slug}`}
   activePage="states"
   schemaJson={combinedSchema}
 >
@@ -146,20 +147,26 @@ const combinedSchema = {
         </a>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-        {district.pincodes.map((pin) => (
-          <a 
-            href={`/pincode/${pin}`}
-            class="bg-white p-3.5 rounded-xl border border-slate-200 hover:border-brand-500 hover:shadow-md transition-all text-center group"
-          >
-            <div class="font-mono text-base font-bold text-slate-900 group-hover:text-brand-600 transition-colors">
-              {pin}
-            </div>
-            <div class="text-[11px] text-slate-400 mt-0.5 group-hover:text-brand-500">
-              View Offices →
-            </div>
-          </a>
-        ))}
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+        {district.pincodes.map((pin) => {
+          const areaName = getPinEnrichedInfo(pin)?.a || district.name;
+          return (
+            <a 
+              href={`/pincode/${pin}`}
+              class="bg-white p-3.5 rounded-xl border border-slate-200 hover:border-brand-500 hover:shadow-md transition-all group"
+            >
+              <div class="font-mono text-base font-bold text-slate-900 group-hover:text-brand-600 transition-colors">
+                {pin}
+              </div>
+              <div class="text-xs font-medium text-slate-700 truncate mt-0.5">
+                {areaName}
+              </div>
+              <div class="text-[11px] text-slate-400 mt-0.5 group-hover:text-brand-500">
+                View Offices →
+              </div>
+            </a>
+          );
+        })}
       </div>
     </section>
 

@@ -1,5 +1,9 @@
 import type { APIRoute } from 'astro';
-import { getPincodeData } from '../../../utils/postalData';
+import {
+  getPincodeData,
+  normalizeOfficeType,
+  isValidOfficeCoordinate
+} from '../../../utils/postalData';
 
 export const prerender = false;
 
@@ -40,6 +44,17 @@ export const GET: APIRoute = async ({ url }) => {
     );
   }
 
+  const cleanedOffices = (data.offices || []).map((off) => {
+    const validCoord = isValidOfficeCoordinate(off.lat, off.lng, data.state, data.district);
+    return {
+      name: off.name,
+      type: normalizeOfficeType(off.type, off.name),
+      delivery: off.delivery,
+      lat: validCoord ? off.lat : null,
+      lng: validCoord ? off.lng : null
+    };
+  });
+
   return new Response(
     JSON.stringify({
       success: true,
@@ -49,8 +64,8 @@ export const GET: APIRoute = async ({ url }) => {
       circle: data.circle,
       division: data.division,
       region: data.region,
-      officesCount: data.offices?.length || 0,
-      offices: data.offices || []
+      officesCount: cleanedOffices.length,
+      offices: cleanedOffices
     }),
     {
       status: 200,

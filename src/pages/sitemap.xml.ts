@@ -1,72 +1,123 @@
 import type { APIRoute } from 'astro';
-import { getAllStates, getAllDistricts } from '../utils/postalData';
+import { getAllStates, getAllDistricts, getIndexablePincodes } from '../utils/postalData';
 
 export const prerender = true;
 
-export const GET: APIRoute = async () => {
+const DATASET_LASTMOD = '2026-10-23';
+const EDITORIAL_LASTMOD = '2026-12-05';
+const MAX_URLS_PER_SITEMAP = 50000;
+
+export const GET: APIRoute = async ({ url }) => {
   const baseUrl = 'https://www.mypincodes.in';
   const states = getAllStates();
   const districts = getAllDistricts();
+  const indexablePincodes = getIndexablePincodes();
 
   const staticPages = [
-    { url: '', priority: '1.0', changefreq: 'weekly' },
-    { url: '/speed-post-calculator', priority: '0.9', changefreq: 'monthly' },
-    { url: '/post-office-schemes-calculator', priority: '0.9', changefreq: 'weekly' },
-    { url: '/international-postage-calculator', priority: '0.9', changefreq: 'weekly' },
-    { url: '/speed-post-rates-chart', priority: '0.9', changefreq: 'monthly' },
-    { url: '/address-formatter', priority: '0.9', changefreq: 'monthly' },
-    { url: '/distance-calculator', priority: '0.9', changefreq: 'monthly' },
-    { url: '/guides', priority: '0.9', changefreq: 'weekly' },
-    { url: '/guides/sukanya-samriddhi-yojana-ssy-guide-2026', priority: '0.8', changefreq: 'monthly' },
-    { url: '/guides/post-office-monthly-income-scheme-pomis-guide', priority: '0.8', changefreq: 'monthly' },
-    { url: '/guides/senior-citizen-savings-scheme-scss-guide-2026', priority: '0.8', changefreq: 'monthly' },
-    { url: '/guides/public-provident-fund-vs-national-savings-certificate', priority: '0.8', changefreq: 'monthly' },
-    { url: '/guides/india-post-international-shipping-customs-guide', priority: '0.8', changefreq: 'monthly' },
-    { url: '/guides/india-post-payments-bank-ippb-doorstep-banking', priority: '0.8', changefreq: 'monthly' },
-    { url: '/guides/speed-post-lost-parcel-compensation-claims-process', priority: '0.8', changefreq: 'monthly' },
-    { url: '/guides/how-pincode-system-works-india', priority: '0.8', changefreq: 'monthly' },
-    { url: '/guides/india-post-speed-post-tracking-guide', priority: '0.8', changefreq: 'monthly' },
-    { url: '/guides/courier-address-packaging-guidelines', priority: '0.8', changefreq: 'monthly' },
-    { url: '/guides/speed-post-vs-registered-post-courier', priority: '0.8', changefreq: 'monthly' },
-    { url: '/guides/india-post-complaints-customer-care-guide', priority: '0.8', changefreq: 'monthly' },
-    { url: '/states', priority: '0.8', changefreq: 'monthly' },
-    { url: '/about', priority: '0.4', changefreq: 'yearly' },
-    { url: '/contact', priority: '0.4', changefreq: 'yearly' },
-    { url: '/privacy-policy', priority: '0.3', changefreq: 'yearly' },
-    { url: '/terms', priority: '0.3', changefreq: 'yearly' },
-    { url: '/disclaimer', priority: '0.3', changefreq: 'yearly' }
+    { url: '', priority: '1.0', changefreq: 'weekly', lastmod: EDITORIAL_LASTMOD },
+    { url: '/speed-post-calculator', priority: '0.9', changefreq: 'monthly', lastmod: EDITORIAL_LASTMOD },
+    { url: '/post-office-schemes-calculator', priority: '0.9', changefreq: 'weekly', lastmod: EDITORIAL_LASTMOD },
+    { url: '/international-postage-calculator', priority: '0.9', changefreq: 'weekly', lastmod: EDITORIAL_LASTMOD },
+    { url: '/speed-post-rates-chart', priority: '0.9', changefreq: 'monthly', lastmod: EDITORIAL_LASTMOD },
+    { url: '/address-formatter', priority: '0.9', changefreq: 'monthly', lastmod: EDITORIAL_LASTMOD },
+    { url: '/distance-calculator', priority: '0.9', changefreq: 'monthly', lastmod: EDITORIAL_LASTMOD },
+    { url: '/guides', priority: '0.9', changefreq: 'weekly', lastmod: EDITORIAL_LASTMOD },
+    { url: '/guides/sukanya-samriddhi-yojana-ssy-guide-2026', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-29' },
+    { url: '/guides/post-office-monthly-income-scheme-pomis-guide', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-29' },
+    { url: '/guides/senior-citizen-savings-scheme-scss-guide-2026', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-29' },
+    { url: '/guides/public-provident-fund-vs-national-savings-certificate', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-29' },
+    { url: '/guides/india-post-international-shipping-customs-guide', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-29' },
+    { url: '/guides/india-post-payments-bank-ippb-doorstep-banking', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-29' },
+    { url: '/guides/speed-post-lost-parcel-compensation-claims-process', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-29' },
+    { url: '/guides/how-pincode-system-works-india', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-11' },
+    { url: '/guides/india-post-speed-post-tracking-guide', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-11' },
+    { url: '/guides/courier-address-packaging-guidelines', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-11' },
+    { url: '/guides/speed-post-vs-registered-post-courier', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-11' },
+    { url: '/guides/india-post-complaints-customer-care-guide', priority: '0.8', changefreq: 'monthly', lastmod: '2026-12-05' },
+    { url: '/states', priority: '0.8', changefreq: 'monthly', lastmod: EDITORIAL_LASTMOD },
+    { url: '/about', priority: '0.4', changefreq: 'monthly', lastmod: EDITORIAL_LASTMOD },
+    { url: '/contact', priority: '0.4', changefreq: 'monthly', lastmod: EDITORIAL_LASTMOD },
+    { url: '/privacy-policy', priority: '0.3', changefreq: 'monthly', lastmod: EDITORIAL_LASTMOD },
+    { url: '/terms', priority: '0.3', changefreq: 'yearly', lastmod: EDITORIAL_LASTMOD },
+    { url: '/disclaimer', priority: '0.3', changefreq: 'yearly', lastmod: EDITORIAL_LASTMOD }
   ];
+
+  // Collect all indexable URLs cleanly
+  const allEntries: Array<{ loc: string; lastmod: string; changefreq: string; priority: string }> = [];
+
+  for (const page of staticPages) {
+    allEntries.push({
+      loc: `${baseUrl}${page.url}`,
+      lastmod: page.lastmod,
+      changefreq: page.changefreq,
+      priority: page.priority
+    });
+  }
+
+  for (const st of states) {
+    allEntries.push({
+      loc: `${baseUrl}/state/${st.slug}`,
+      lastmod: DATASET_LASTMOD,
+      changefreq: 'monthly',
+      priority: '0.8'
+    });
+  }
+
+  for (const d of districts) {
+    allEntries.push({
+      loc: `${baseUrl}/district/${d.stateSlug}/${d.slug}`,
+      lastmod: DATASET_LASTMOD,
+      changefreq: 'monthly',
+      priority: '0.7'
+    });
+  }
+
+  for (const pin of indexablePincodes) {
+    allEntries.push({
+      loc: `${baseUrl}/pincode/${pin}`,
+      lastmod: DATASET_LASTMOD,
+      changefreq: 'monthly',
+      priority: '0.6'
+    });
+  }
+
+  // Split automatically into sitemapindex if total exceeds 50,000 URLs
+  const partParam = url.searchParams.get('part');
+  if (allEntries.length > MAX_URLS_PER_SITEMAP && !partParam) {
+    const numParts = Math.ceil(allEntries.length / MAX_URLS_PER_SITEMAP);
+    let idxXml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
+    idxXml += `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
+    for (let i = 1; i <= numParts; i++) {
+      idxXml += `  <sitemap>\n`;
+      idxXml += `    <loc>${baseUrl}/sitemap.xml?part=${i}</loc>\n`;
+      idxXml += `    <lastmod>${EDITORIAL_LASTMOD}</lastmod>\n`;
+      idxXml += `  </sitemap>\n`;
+    }
+    idxXml += `</sitemapindex>`;
+    return new Response(idxXml, {
+      headers: {
+        'Content-Type': 'application/xml; charset=utf-8',
+        'Cache-Control': 'public, max-age=86400'
+      }
+    });
+  }
+
+  const sliceIndex = partParam ? Math.max(0, parseInt(partParam, 10) - 1) : 0;
+  const chunk = allEntries.slice(
+    sliceIndex * MAX_URLS_PER_SITEMAP,
+    (sliceIndex + 1) * MAX_URLS_PER_SITEMAP
+  );
 
   let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
   xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
-
-  // Static Pages
-  for (const page of staticPages) {
+  for (const entry of chunk) {
     xml += `  <url>\n`;
-    xml += `    <loc>${baseUrl}${page.url}</loc>\n`;
-    xml += `    <changefreq>${page.changefreq}</changefreq>\n`;
-    xml += `    <priority>${page.priority}</priority>\n`;
+    xml += `    <loc>${entry.loc}</loc>\n`;
+    xml += `    <lastmod>${entry.lastmod}</lastmod>\n`;
+    xml += `    <changefreq>${entry.changefreq}</changefreq>\n`;
+    xml += `    <priority>${entry.priority}</priority>\n`;
     xml += `  </url>\n`;
   }
-
-  // State Pages (36)
-  for (const st of states) {
-    xml += `  <url>\n`;
-    xml += `    <loc>${baseUrl}/state/${st.slug}</loc>\n`;
-    xml += `    <changefreq>monthly</changefreq>\n`;
-    xml += `    <priority>0.8</priority>\n`;
-    xml += `  </url>\n`;
-  }
-
-  // District Pages (737)
-  for (const d of districts) {
-    xml += `  <url>\n`;
-    xml += `    <loc>${baseUrl}/district/${d.stateSlug}/${d.slug}</loc>\n`;
-    xml += `    <changefreq>monthly</changefreq>\n`;
-    xml += `    <priority>0.7</priority>\n`;
-    xml += `  </url>\n`;
-  }
-
   xml += `</urlset>`;
 
   return new Response(xml, {

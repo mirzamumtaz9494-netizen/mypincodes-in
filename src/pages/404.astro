@@ -1,0 +1,34 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+export const prerender = true;
+---
+
+<Layout
+  title="Page Not Found (404) - MyPincodes.in"
+  description="The requested page or postal code could not be found on MyPincodes.in."
+  noindex={true}
+>
+  <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center space-y-6">
+    <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-slate-100 border border-slate-200 text-3xl font-mono font-black text-slate-700">
+      404
+    </div>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
+      Page Not Found
+    </h1>
+    <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+      The URL you requested does not exist or may have moved. Use our PIN code search or browse all Indian States & Union Territories below.
+    </p>
+    <div class="flex flex-wrap justify-center gap-3 pt-4">
+      <a href="/" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition-all">
+        Go to Homepage
+      </a>
+      <a href="/states" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-sm font-semibold transition-all">
+        Browse All States
+      </a>
+      <a href="/guides" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-sm font-semibold transition-all">
+        Explore Postal Guides
+      </a>
+    </div>
+  </div>
+</Layout>

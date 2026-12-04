@@ -8,20 +8,17 @@ export const prerender = false;
 
 const { zipcode } = Astro.params;
 
-if (!zipcode || !/^\d{5}$/.test(zipcode)) {
-  return Astro.redirect('/us');
-}
-
-const data = await getUSZipData(zipcode);
+const isValidZipFormat = Boolean(zipcode && /^\d{5}$/.test(zipcode));
+const data = isValidZipFormat ? await getUSZipData(zipcode!) : null;
 
 if (!data) {
-  return Astro.redirect('/us');
+  Astro.response.status = 404;
 }
 
-const primaryPlace = data.places[0] || { name: data.city, county: data.county };
+const primaryPlace = data?.places[0] || { name: data?.city || '', county: data?.county || '' };
 
 // Structured Data for Google Rich Snippets
-const schemaJson = {
+const schemaJson = data ? {
   '@context': 'https://schema.org',
   '@type': 'Place',
   name: `${zipcode} ZIP Code - ${data.city}, ${data.stateCode}`,
@@ -39,17 +36,26 @@ const schemaJson = {
       longitude: primaryPlace.lng
     }
   } : {})
-};
+} : undefined;
 ---
 
 <Layout 
-  title={`${zipcode} ZIP Code - ${data.city}, ${data.state} (${data.stateCode}) | USPS Rates & Info`}
-  description={`Details for US ZIP code ${zipcode} in ${data.city}, ${data.county} County, ${data.state}. Calculate USPS Ground Advantage, Priority Mail rates, and format shipping labels.`}
-  canonical={`https://www.mypincodes.in/us/zip/${zipcode}`}
+  title={data ? `${zipcode} ZIP Code - ${data.city}, ${data.state} (${data.stateCode}) | USPS Rates & Info` : `ZIP Code ${zipcode || ''} Not Found - MyPincodes.in`}
+  description={data ? `Details for US ZIP code ${zipcode} in ${data.city}, ${data.county} County, ${data.state}. Calculate USPS Ground Advantage, Priority Mail rates, and format shipping labels.` : `ZIP code ${zipcode || ''} was not found.`}
+  canonical={data ? `https://www.mypincodes.in/us/zip/${zipcode}` : undefined}
   activePage="us"
   schemaJson={schemaJson}
   noindex={true}
 >
+  {!data ? (
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center space-y-6">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-slate-100 border border-slate-200 text-3xl font-mono font-black text-slate-700">404</div>
+      <h1 class="text-3xl font-extrabold text-slate-900">US ZIP Code "{zipcode || ''}" Not Found</h1>
+      <p class="text-sm text-slate-600">US ZIP codes must be 5 numeric digits found in the USPS directory.</p>
+      <a href="/us" class="inline-block px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold">Search US ZIP Codes</a>
+    </div>
+  ) : (
+  <>
   <!-- Breadcrumbs -->
   <div class="bg-slate-100 border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 text-xs text-slate-500 flex items-center gap-2">
@@ -142,4 +148,6 @@ const schemaJson = {
     </div>
 
   </div>
+  </>
+  )}
 </Layout>

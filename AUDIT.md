@@ -53,4 +53,15 @@
 
 ## 4. Indexing Allocation (Task 4 Quality Gate)
 
-*(To be updated with exact computed indexable vs `noindex` counts upon completing Task 4.)*
+Quality score gate (`MIN_INDEXABLE_QUALITY_SCORE = 75` out of 100, evaluated from office count, validated India coordinates within 50 km of district median, nearby coordinate PINs, metadata completeness, and unique generated prose length):
+
+| Category | Indexable | Noindex (`noindex, follow`) | Total |
+| :--- | ---: | ---: | ---: |
+| **India PIN Pages (`/pincode/[pin]`)** | **16,097** | **3,203** | **19,300** |
+| **India Districts (`/district/...`)** | 737 | 0 | 737 |
+| **India States (`/state/...`)** | 36 | 0 | 36 |
+| **Static Hubs, Tools, Guides & Legal** | 26 | 0 | 26 |
+| **US State Pages (`/us/state/...`)** | 0 | 53 | 53 |
+| **US ZIP Pages (`/us/zip/...`)** | 0 | 41,488 | 41,488 |
+| **404 Error / Invalid PIN Pages** | 0 | All | Dynamic |
+| **Total Sitemap (`sitemap.xml`) URLs** | **16,896** | Excluded | `< 50,000` (single valid `<urlset>`) |

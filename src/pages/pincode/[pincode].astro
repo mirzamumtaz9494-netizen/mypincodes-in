@@ -2,32 +2,106 @@
 import Layout from '../../layouts/Layout.astro';
 import SpeedPostCalculator from '../../components/SpeedPostCalculator.astro';
 import AddressFormatter from '../../components/AddressFormatter.astro';
-import { getPincodeData, getNearbyPincodes } from '../../utils/postalData';
+import {
+  getPincodeData,
+  getStateByName,
+  slugify,
+  normalizeOfficeType,
+  getOfficeTypeLabel,
+  formatOfficeNetworkSummary,
+  cleanAreaName,
+  isValidOfficeCoordinate,
+  hasReliableDeliveryData,
+  getPinEnrichedInfo,
+  getNearestPincodes,
+  getDistrictPincodesWithAreas,
+  getDistrictAndCapitalDistances,
+  computePincodeQualityScore,
+  DATASET_SOURCE_LABEL,
+  DATASET_LAST_UPDATED
+} from '../../utils/postalData';
 
 // On-demand edge rendering via Vercel adapter
 export const prerender = false;
 
 const { pincode } = Astro.params;
+const isValidPinFormat = Boolean(pincode && /^\d{6}$/.test(pincode));
+const data = isValidPinFormat ? await getPincodeData(pincode!) : null;
 
-if (!pincode || !/^\d{6}$/.test(pincode)) {
-  return Astro.redirect('/');
+let isNotFound = !isValidPinFormat || !data;
+if (isNotFound) {
+  Astro.response.status = 404;
 }
 
-const data = await getPincodeData(pincode);
+// Compute all data-driven fields safely when PIN exists
+const stateObj = data ? getStateByName(data.state) : undefined;
+const stateSlug = stateObj?.slug || (data ? slugify(data.state) : '');
+const districtSlug = data ? slugify(data.district) : '';
 
-if (!data) {
-  return Astro.redirect('/');
-}
+const processedOffices = (data?.offices || []).map((off) => {
+  const category = normalizeOfficeType(off.type, off.name);
+  const validCoord = data
+    ? isValidOfficeCoordinate(off.lat, off.lng, data.state, data.district)
+    : false;
+  return {
+    name: off.name,
+    area: cleanAreaName(off.name),
+    category,
+    categoryLabel: getOfficeTypeLabel(category),
+    delivery: off.delivery,
+    hasValidCoord: validCoord,
+    lat: validCoord ? Number(off.lat) : null,
+    lng: validCoord ? Number(off.lng) : null
+  };
+});
 
-const nearby = getNearbyPincodes(pincode, data.district, 10);
-const primaryOffice = data.offices[0]?.name || 'Post Office';
+// Sort offices cleanly: HO first, then SO, then BO
+const categoryOrder = { HO: 0, SO: 1, BO: 2 };
+processedOffices.sort((a, b) => categoryOrder[a.category] - categoryOrder[b.category]);
+
+const hoOffices = processedOffices.filter((o) => o.category === 'HO');
+const soOffices = processedOffices.filter((o) => o.category === 'SO');
+const boOffices = processedOffices.filter((o) => o.category === 'BO');
+
+const hoCount = hoOffices.length;
+const soCount = soOffices.length;
+const boCount = boOffices.length;
+const networkSummaryText = formatOfficeNetworkSummary(hoCount, soCount, boCount);
+
+const showDeliveryColumn = data ? hasReliableDeliveryData(data.offices) : false;
+const deliveryCount = processedOffices.filter((o) => o.delivery === 'Delivery').length;
+const nonDeliveryCount = processedOffices.filter((o) => o.delivery === 'Non Delivery').length;
+
+const primaryOffice = processedOffices[0]?.name || 'Post Office';
+const primaryArea = processedOffices[0]?.area || data?.district || '';
+const distinctAreas = Array.from(new Set(processedOffices.map((o) => o.area).filter(Boolean)));
+const areasPreviewList = distinctAreas.slice(0, 6);
+
+// Coordinates & Distances
+const enriched = pincode ? getPinEnrichedInfo(pincode) : undefined;
+const firstValidOffice = processedOffices.find((o) => o.hasValidCoord);
+const centroidLat = enriched?.lat ?? firstValidOffice?.lat ?? null;
+const centroidLng = enriched?.lng ?? firstValidOffice?.lng ?? null;
+const validCoordsCount = processedOffices.filter((o) => o.hasValidCoord).length;
+
+const nearestPincodes = data
+  ? getNearestPincodes(pincode!, centroidLat, centroidLng, 8)
+  : [];
+
+const districtPeers = data
+  ? getDistrictPincodesWithAreas(pincode!, data.district, stateSlug, 16)
+  : [];
+
+const distancesInfo = data
+  ? getDistrictAndCapitalDistances(stateSlug, data.state, data.district, centroidLat, centroidLng)
+  : null;
 
 // Postal Zone and Digit Hierarchy Breakdown
-const firstDigit = pincode[0];
+const firstDigit = pincode ? pincode[0] : '';
 const zoneMap: Record<string, string> = {
-  '1': 'Northern Zone (Delhi, Haryana, Punjab, Himachal Pradesh, J&K, Chandigarh)',
+  '1': 'Northern Zone (Delhi, Haryana, Punjab, Himachal Pradesh, J&K, Ladakh, Chandigarh)',
   '2': 'Northern Zone (Uttar Pradesh, Uttarakhand)',
-  '3': 'Western Zone (Rajasthan, Gujarat, Daman & Diu, Dadra & Nagar Haveli)',
+  '3': 'Western Zone (Rajasthan, Gujarat, Dadra & Nagar Haveli and Daman & Diu)',
   '4': 'Western Zone (Maharashtra, Goa, Madhya Pradesh, Chhattisgarh)',
   '5': 'Southern Zone (Andhra Pradesh, Telangana, Karnataka)',
   '6': 'Southern Zone (Tamil Nadu, Kerala, Lakshadweep, Puducherry)',
@@ -35,387 +109,570 @@ const zoneMap: Record<string, string> = {
   '8': 'Eastern Zone (Bihar, Jharkhand)',
   '9': 'Army Postal Service (APS) / Field Post Office (FPO)'
 };
-const zoneName = zoneMap[firstDigit] || 'Indian Postal Geographical Zone';
-const firstTwo = pincode.slice(0, 2);
-const firstThree = pincode.slice(0, 3);
-const lastThree = pincode.slice(3);
+const zoneName = zoneMap[firstDigit] || 'Indian Postal Zone';
+const firstTwo = pincode ? pincode.slice(0, 2) : '';
+const firstThree = pincode ? pincode.slice(0, 3) : '';
+const lastThree = pincode ? pincode.slice(3) : '';
 
-const hoCount = data.offices.filter(o => o.type === 'HO').length;
-const soCount = data.offices.filter(o => o.type === 'SO').length;
-const boCount = data.offices.filter(o => o.type === 'BO').length;
-const deliveryCount = data.offices.filter(o => o.delivery.toLowerCase().includes('delivery') && !o.delivery.toLowerCase().includes('non')).length;
+// Localized summary prose constructed strictly from actual data (no fabricated facts)
+const areasText =
+  areasPreviewList.length > 0
+    ? `${areasPreviewList.join(', ')}${distinctAreas.length > 6 ? ` and ${distinctAreas.length - 6} more localities` : ''}`
+    : data?.district || '';
 
-// Structured Data for Google Rich Snippets
-const schemaJson = {
-  '@context': 'https://schema.org',
-  '@type': 'Place',
-  name: `${pincode} PIN Code - ${data.district}, ${data.state}`,
-  address: {
-    '@type': 'PostalAddress',
-    postalCode: pincode,
-    addressLocality: data.district,
-    addressRegion: data.state,
-    addressCountry: 'IN'
-  },
-  containsPlace: data.offices.map((off) => ({
-    '@type': 'PostOffice',
-    name: off.name,
-    address: {
-      '@type': 'PostalAddress',
-      postalCode: pincode,
-      addressLocality: data.district,
-      addressRegion: data.state,
-      addressCountry: 'IN'
-    },
-    ...(off.lat && off.lng ? {
-      geo: {
-        '@type': 'GeoCoordinates',
-        latitude: off.lat,
-        longitude: off.lng
-      }
-    } : {})
-  }))
-};
+const localizedParagraph1 = data
+  ? `PIN code ${pincode} serves ${areasText} in ${data.district} district, ${data.state}. Administratively, this postal code falls under ${data.division} within ${data.region} (${data.circle}). Together, it covers ${processedOffices.length} post ${processedOffices.length === 1 ? 'office' : 'offices'}: ${networkSummaryText}.`
+  : '';
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: `What post offices are under PIN code ${pincode}?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `PIN code ${pincode} covers ${data.offices.length} post office(s) in ${data.district}, ${data.state}, including ${data.offices.map(o => o.name).slice(0, 5).join(', ')}.`
-      }
-    },
-    {
-      '@type': 'Question',
-      name: `What is the delivery status for PIN code ${pincode}?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `${deliveryCount} of ${data.offices.length} post office(s) under PIN code ${pincode} provide daily doorstep mail and parcel delivery services.`
-      }
-    },
-    {
-      '@type': 'Question',
-      name: `Which postal division and circle administers PIN ${pincode}?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `PIN code ${pincode} is administered by the ${data.division} under the ${data.circle} in ${data.state}.`
-      }
-    },
-    {
-      '@type': 'Question',
-      name: `Can I open an India Post Payments Bank (IPPB) account in ${pincode}?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `Yes, post offices under PIN code ${pincode} offer India Post Payments Bank (IPPB) micro-banking, Aadhaar-enabled payment services (AePS), and Post Office Savings Schemes.`
-      }
+const localizedParagraph2 = data
+  ? `${
+      showDeliveryColumn
+        ? `${deliveryCount} out of ${processedOffices.length} ${processedOffices.length === 1 ? 'office handles' : 'offices handle'} daily mail delivery${nonDeliveryCount > 0 ? `, while ${nonDeliveryCount} ${nonDeliveryCount === 1 ? 'operates' : 'operate'} as a non-delivery counter facility` : ''}. `
+        : ''
+    }${
+      distancesInfo?.distanceToDistrictKm != null
+        ? `Geographically, ${pincode} is located approximately ${distancesInfo.distanceToDistrictKm} km from ${distancesInfo.districtHqName}${distancesInfo.distanceToCapitalKm != null && distancesInfo.stateCapitalName ? ` and ${distancesInfo.distanceToCapitalKm.toLocaleString('en-IN')} km from state capital ${distancesInfo.stateCapitalName}` : ''}.`
+        : 'Verified office-level map coordinates are not published in the current dataset for exact distance measurement from the district headquarters.'
+    }`
+  : '';
+
+// Unique Dynamic FAQs using real page data
+const dynamicFaqs = data
+  ? [
+      {
+        q: `How many post offices are located in PIN code ${pincode}?`,
+        a: `There ${processedOffices.length === 1 ? 'is 1 post office' : `are ${processedOffices.length} post offices`} assigned to PIN code ${pincode} in ${data.district}, ${data.state}: ${networkSummaryText}, including ${processedOffices.slice(0, 4).map((o) => o.name).join(', ')}.`
+      },
+      {
+        q: hoCount > 0
+          ? `Which post office is the Head Office (HO) for ${pincode}?`
+          : `Which post offices handle Sub Office (SO) or Branch Office (BO) duties in ${pincode}?`,
+        a: hoCount > 0
+          ? `The Head Office (HO) under PIN code ${pincode} is ${hoOffices.map((o) => o.name).join(', ')}, operating under ${data.division}.`
+          : soCount > 0
+            ? `PIN code ${pincode} does not house an HO directly; Sub ${soCount === 1 ? 'Office' : 'Offices'} (${soOffices.map((o) => o.name).slice(0, 3).join(', ')}) and ${boCount > 0 ? `${boCount} Branch ${boCount === 1 ? 'Office' : 'Offices'}` : 'local counters'} operate under ${data.division}.`
+            : `PIN code ${pincode} serves ${boCount} rural Branch ${boCount === 1 ? 'Office' : 'Offices'} (${boOffices.map((o) => o.name).slice(0, 3).join(', ')}) administered by ${data.division}.`
+      },
+      {
+        q: `Which division, region and circle administers ${pincode}?`,
+        a: `PIN code ${pincode} is administered by ${data.division} in ${data.region} under ${data.circle} (${data.state}).`
+      },
+      ...(showDeliveryColumn
+        ? [
+            {
+              q: `Which offices in ${pincode} support home delivery?`,
+              a: deliveryCount > 0
+                ? `${deliveryCount} out of ${processedOffices.length} post ${processedOffices.length === 1 ? 'office' : 'offices'} in ${pincode} offer delivery status ("Delivery"), including ${processedOffices.filter((o) => o.delivery === 'Delivery').slice(0, 4).map((o) => o.name).join(', ')}.`
+                : `All ${processedOffices.length} post ${processedOffices.length === 1 ? 'office' : 'offices'} under ${pincode} are designated Non Delivery facilities in the dataset.`
+            }
+          ]
+        : []),
+      ...(distancesInfo?.distanceToDistrictKm != null
+        ? [
+            {
+              q: `How far is ${pincode} from ${distancesInfo.districtHqName} and ${distancesInfo.stateCapitalName || 'the state capital'}?`,
+              a: `Based on validated India Post coordinates, ${pincode} (${primaryArea}) lies approximately ${distancesInfo.distanceToDistrictKm} km from ${distancesInfo.districtHqName}${distancesInfo.distanceToCapitalKm != null && distancesInfo.stateCapitalName ? ` and ${distancesInfo.distanceToCapitalKm.toLocaleString('en-IN')} km from ${distancesInfo.stateCapitalName}` : ''}.`
+            }
+          ]
+        : [])
+    ]
+  : [];
+
+const uniqueNarrativeText = `${localizedParagraph1} ${localizedParagraph2} ${dynamicFaqs.map((f) => `${f.q} ${f.a}`).join(' ')}`;
+
+// Task 4: Quality Gate Evaluation
+const qualityResult = data
+  ? computePincodeQualityScore({
+      officesCount: processedOffices.length,
+      validCoordsCount,
+      nearbyCount: nearestPincodes.length,
+      hasCompleteMetadata: Boolean(data.division && data.region && data.circle && data.district),
+      uniqueAreaCount: distinctAreas.length,
+      uniqueTextLength: uniqueNarrativeText.length
+    })
+  : { score: 0, indexable: false };
+
+const shouldNoindex = isNotFound || !qualityResult.indexable;
+
+// Unique 150-160 character meta description generated strictly from data
+function buildMetaDescription(): string {
+  if (!data) return `PIN code ${pincode || ''} was not found in the MyPincodes.in Indian postal directory. Search verified 6-digit PIN codes across India.`;
+  const raw = `${pincode} (${primaryArea}) in ${data.district}, ${data.state}: ${processedOffices.length} post office(s) (${networkSummaryText}) under ${data.division}, ${data.circle}.`;
+  if (raw.length <= 160) return raw;
+  return raw.slice(0, 157).trimEnd() + '...';
+}
+
+const pageTitle = data
+  ? `${pincode} PIN Code (${primaryArea}), ${data.district}, ${data.state} | MyPincodes.in`
+  : `PIN Code ${pincode || ''} Not Found (404) - MyPincodes.in`;
+
+const pageDesc = buildMetaDescription();
+const canonicalUrl = isNotFound
+  ? undefined
+  : `https://www.mypincodes.in/pincode/${pincode}`;
+
+// JSON-LD Schemas: Place + BreadcrumbList + visible FAQPage
+const breadcrumbSchema = data
+  ? {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.mypincodes.in' },
+        { '@type': 'ListItem', position: 2, name: data.state, item: `https://www.mypincodes.in/state/${stateSlug}` },
+        { '@type': 'ListItem', position: 3, name: data.district, item: `https://www.mypincodes.in/district/${stateSlug}/${districtSlug}` },
+        { '@type': 'ListItem', position: 4, name: pincode, item: `https://www.mypincodes.in/pincode/${pincode}` }
+      ]
     }
-  ]
-};
+  : null;
+
+const placeSchema = data
+  ? {
+      '@type': 'Place',
+      name: `${pincode} PIN Code - ${primaryArea}, ${data.district}, ${data.state}`,
+      address: {
+        '@type': 'PostalAddress',
+        postalCode: pincode,
+        addressLocality: data.district,
+        addressRegion: data.state,
+        addressCountry: 'IN'
+      },
+      containsPlace: processedOffices.map((off) => ({
+        '@type': 'PostOffice',
+        name: off.name,
+        address: {
+          '@type': 'PostalAddress',
+          postalCode: pincode,
+          addressLocality: data.district,
+          addressRegion: data.state,
+          addressCountry: 'IN'
+        },
+        ...(off.hasValidCoord && off.lat != null && off.lng != null
+          ? {
+              geo: {
+                '@type': 'GeoCoordinates',
+                latitude: off.lat,
+                longitude: off.lng
+              }
+            }
+          : {})
+      }))
+    }
+  : null;
+
+const faqSchema =
+  data && dynamicFaqs.length > 0
+    ? {
+        '@type': 'FAQPage',
+        mainEntity: dynamicFaqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: f.a
+          }
+        }))
+      }
+    : null;
+
+const combinedSchema = data
+  ? {
+      '@context': 'https://schema.org',
+      '@graph': [placeSchema, breadcrumbSchema, ...(faqSchema ? [faqSchema] : [])]
+    }
+  : undefined;
 ---
 
 <Layout 
-  title={`${pincode} PIN Code - ${data.district}, ${data.state} | Post Offices, Transit & Rates`}
-  description={`Comprehensive postal intelligence for PIN code ${pincode} in ${data.district}, ${data.state}. Details on ${data.offices.length} post offices, delivery status, Speed Post tariffs, and IPPB services.`}
+  title={pageTitle}
+  description={pageDesc}
+  canonical={canonicalUrl}
   activePage="home"
-  schemaJson={[schemaJson, faqSchema]}
+  schemaJson={combinedSchema}
+  noindex={shouldNoindex}
 >
-  <!-- Breadcrumbs -->
-  <div class="bg-slate-100 border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 text-xs text-slate-500 flex items-center gap-2">
-      <a href="/" class="hover:text-brand-600">Home</a>
-      <span>/</span>
-      <a href="/states" class="hover:text-brand-600">States</a>
-      <span>/</span>
-      <a href={`/district/${data.state.toLowerCase().replace(/[^a-z0-9]+/g, '-')}/${data.district.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} class="hover:text-brand-600">
-        {data.district}
-      </a>
-      <span>/</span>
-      <span class="text-slate-800 font-semibold">{pincode}</span>
-    </div>
-  </div>
-
-  <!-- Hero Header for PIN -->
-  <div class="bg-gradient-to-b from-pinDark-950 via-pinDark-900 to-slate-900 text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
-    <div class="max-w-5xl mx-auto">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div>
-          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pinDark-800/90 border border-slate-700 text-xs font-semibold text-brand-300 uppercase tracking-wider mb-3">
-            <span class="text-accent-400 font-bold">⚡</span> India Postal Data Reference
-          </div>
-          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight font-mono text-white flex items-center gap-3">
-            <span>{pincode}</span>
-            <span class="text-base sm:text-lg font-sans font-normal text-slate-300">
-              ({data.district}, {data.state})
-            </span>
-          </h1>
-          <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
-            Administered by <strong>{data.division}</strong> under the <strong>{data.circle}</strong>. Serves {data.offices.length} postal facility/facilities including {primaryOffice}.
-          </p>
-        </div>
-
-        <!-- Quick Summary Box -->
-        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/10 text-xs space-y-2 shrink-0">
-          <div class="flex justify-between gap-6">
-            <span class="text-slate-400">Postal Circle:</span>
-            <span class="font-semibold text-white">{data.circle}</span>
-          </div>
-          <div class="flex justify-between gap-6">
-            <span class="text-slate-400">Postal Division:</span>
-            <span class="font-semibold text-white">{data.division}</span>
-          </div>
-          <div class="flex justify-between gap-6">
-            <span class="text-slate-400">Postal Region:</span>
-            <span class="font-semibold text-white">{data.region}</span>
-          </div>
-          <div class="flex justify-between gap-6">
-            <span class="text-slate-400">State / UT:</span>
-            <span class="font-semibold text-white">{data.state}</span>
-          </div>
-        </div>
+  {isNotFound ? (
+    <!-- Proper HTTP 404 Page (No Soft-404 Redirects) -->
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center space-y-6">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-rose-50 border border-rose-200 text-3xl font-mono font-black text-rose-600">
+        404
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
+        PIN Code "{pincode || ''}" Not Found
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+        {!isValidPinFormat
+          ? 'An Indian Postal Index Number (PIN) must be exactly 6 numeric digits (110001 to 855117).'
+          : `No active post office records exist for PIN code ${pincode} in our current India Post dataset.`}
+      </p>
+      <div class="flex flex-wrap justify-center gap-3 pt-4">
+        <a href="/" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition-all">
+          Search Indian PIN Codes
+        </a>
+        <a href="/states" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-sm font-semibold transition-all">
+          Browse All 36 States & UTs
+        </a>
       </div>
     </div>
-  </div>
-
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
-
-    <!-- Unique Editorial Section: Digit Architecture Breakdown for THIS Pincode -->
-    <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-6">
-      <div>
-        <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">PIN Architecture</span>
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
-          Understanding PIN Code {pincode} Structure
-        </h2>
-        <p class="text-xs text-slate-500 mt-1">
-          How the 6 digits in {pincode} guide mail sorting from national distribution centers to local delivery beats.
-        </p>
-      </div>
-
-      <!-- Digit Blocks Visualizer -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="text-2xl font-black font-mono text-brand-600">{firstDigit}</div>
-          <div class="text-[11px] font-bold text-slate-800 mt-1">Zone: Digit 1</div>
-          <div class="text-[10px] text-slate-500 mt-0.5">{zoneName}</div>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="text-2xl font-black font-mono text-accent-600">{firstTwo}</div>
-          <div class="text-[11px] font-bold text-slate-800 mt-1">Sub-Zone: Digits 1-2</div>
-          <div class="text-[10px] text-slate-500 mt-0.5">{data.state} Postal Circle</div>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="text-2xl font-black font-mono text-emerald-600">{firstThree}</div>
-          <div class="text-[11px] font-bold text-slate-800 mt-1">Sorting District: 1-3</div>
-          <div class="text-[10px] text-slate-500 mt-0.5">{data.division} Hub</div>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="text-2xl font-black font-mono text-purple-600">{lastThree}</div>
-          <div class="text-[11px] font-bold text-slate-800 mt-1">Delivery Beats: 4-6</div>
-          <div class="text-[10px] text-slate-500 mt-0.5">{primaryOffice}</div>
+  ) : (
+    <>
+      <!-- Breadcrumbs: Home > State > District > PIN -->
+      <div class="bg-slate-100 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 text-xs text-slate-500 flex flex-wrap items-center gap-2">
+          <a href="/" class="hover:text-brand-600">Home</a>
+          <span>/</span>
+          <a href={`/state/${stateSlug}`} class="hover:text-brand-600">{data!.state}</a>
+          <span>/</span>
+          <a href={`/district/${stateSlug}/${districtSlug}`} class="hover:text-brand-600">{data!.district}</a>
+          <span>/</span>
+          <span class="text-slate-800 font-semibold">{pincode}</span>
         </div>
       </div>
 
-      <div class="text-xs text-slate-600 leading-relaxed space-y-2 border-t border-slate-100 pt-4">
-        <p>
-          The postal code <strong>{pincode}</strong> is situated in <strong>{data.district}</strong> district, <strong>{data.state}</strong>. In the Indian postal index architecture, the first digit <code class="font-mono text-brand-700 bg-brand-50 px-1 py-0.5 rounded">{firstDigit}</code> routes all domestic parcels and letters directly into the <strong>{zoneName}</strong>. The first two digits <code class="font-mono text-accent-700 bg-accent-50 px-1 py-0.5 rounded">{firstTwo}</code> isolate the parcel to the <strong>{data.circle}</strong>.
-        </p>
-        <p>
-          Once consignments reach the <strong>{data.division}</strong> sorting hub (designated by <code class="font-mono text-emerald-700 bg-emerald-50 px-1 py-0.5 rounded">{firstThree}</code>), the final three digits <code class="font-mono text-purple-700 bg-purple-50 px-1 py-0.5 rounded">{lastThree}</code> assign delivery responsibility across the <strong>{data.offices.length}</strong> designated delivery post office(s).
-        </p>
-      </div>
-    </div>
+      <!-- Hero Header for PIN -->
+      <div class="bg-gradient-to-b from-pinDark-950 via-pinDark-900 to-slate-900 text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+        <div class="max-w-5xl mx-auto">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pinDark-800/90 border border-slate-700 text-xs font-semibold text-brand-300 uppercase tracking-wider mb-3">
+                <span>⚡</span> Indian Postal Data Reference
+              </div>
+              <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight font-mono text-white flex flex-wrap items-center gap-3">
+                <span>{pincode}</span>
+                <span class="text-base sm:text-lg font-sans font-normal text-slate-300">
+                  ({primaryArea}, {data!.district}, {data!.state})
+                </span>
+              </h1>
+              <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
+                Administered by <strong>{data!.division}</strong> under <strong>{data!.circle}</strong>. Network includes {networkSummaryText}.
+              </p>
+            </div>
 
-    <!-- Post Offices Table -->
-    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-      <div class="p-6 border-b border-slate-100 flex items-center justify-between">
-        <div>
-          <h2 class="text-lg font-bold text-slate-900">
-            Post Offices under PIN Code {pincode} ({data.offices.length})
-          </h2>
-          <p class="text-xs text-slate-500 mt-0.5">
-            Network includes {hoCount > 0 ? `${hoCount} Head Office(s), ` : ''}{soCount > 0 ? `${soCount} Sub Office(s), ` : ''}{boCount > 0 ? `${boCount} Branch Office(s)` : ''}.
-          </p>
+            <!-- Quick Summary Box -->
+            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/10 text-xs space-y-2 shrink-0">
+              <div class="flex justify-between gap-6">
+                <span class="text-slate-400">Postal Circle:</span>
+                <span class="font-semibold text-white">{data!.circle}</span>
+              </div>
+              <div class="flex justify-between gap-6">
+                <span class="text-slate-400">Postal Division:</span>
+                <span class="font-semibold text-white">{data!.division}</span>
+              </div>
+              <div class="flex justify-between gap-6">
+                <span class="text-slate-400">Postal Region:</span>
+                <span class="font-semibold text-white">{data!.region}</span>
+              </div>
+              <div class="flex justify-between gap-6">
+                <span class="text-slate-400">District / State:</span>
+                <span class="font-semibold text-white">{data!.district}, {data!.state}</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs border-collapse">
-          <thead class="bg-slate-50 text-slate-700 font-bold uppercase tracking-wider border-b border-slate-200">
-            <tr>
-              <th class="p-4">Post Office Name</th>
-              <th class="p-4">Office Category</th>
-              <th class="p-4">Delivery Status</th>
-              <th class="p-4">Postal Division</th>
-              <th class="p-4">Geographic Coordinates</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100 text-slate-800">
-            {data.offices.map((off) => (
-              <tr class="hover:bg-slate-50 transition-colors">
-                <td class="p-4 font-semibold text-slate-900 flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-brand-500"></span>
-                  {off.name}
-                </td>
-                <td class="p-4">
-                  <span class={`inline-block px-2 py-0.5 rounded text-[11px] font-bold ${
-                    off.type === 'HO' ? 'bg-purple-100 text-purple-700' :
-                    off.type === 'SO' ? 'bg-blue-100 text-blue-700' :
-                    'bg-slate-100 text-slate-700'
-                  }`}>
-                    {off.type === 'HO' ? 'Head Office (HO)' :
-                     off.type === 'SO' ? 'Sub Office (SO)' :
-                     'Branch Office (BO)'}
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+
+        <!-- Data-Driven Localized Overview & Computed Geographic Metrics -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="space-y-3">
+            <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">Postal Profile & Jurisdiction</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+              Postal Directory Summary for {pincode} ({primaryArea})
+            </h2>
+            <p class="text-sm text-slate-700 leading-relaxed">{localizedParagraph1}</p>
+            <p class="text-sm text-slate-700 leading-relaxed">{localizedParagraph2}</p>
+          </div>
+
+          <!-- Computed Geographic Distance & Coverage Metrics -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-bold uppercase text-slate-500">Office Breakdown</div>
+              <div class="text-sm font-bold text-slate-900 mt-1">{networkSummaryText}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Distinct localities: {distinctAreas.length}</div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-bold uppercase text-slate-500">To District HQ</div>
+              <div class="text-base font-extrabold text-brand-700 mt-1">
+                {distancesInfo?.distanceToDistrictKm != null
+                  ? `${distancesInfo.distanceToDistrictKm} km`
+                  : 'Distance unavailable'}
+              </div>
+              <div class="text-[11px] text-slate-500 mt-0.5 truncate">
+                {distancesInfo?.districtHqPin ? (
+                  <a href={`/pincode/${distancesInfo.districtHqPin}`} class="hover:underline text-brand-600">
+                    {distancesInfo.districtHqName} ({distancesInfo.districtHqPin})
+                  </a>
+                ) : (
+                  distancesInfo?.districtHqName
+                )}
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-bold uppercase text-slate-500">To State Capital</div>
+              <div class="text-base font-extrabold text-emerald-700 mt-1">
+                {distancesInfo?.distanceToCapitalKm != null
+                  ? `${distancesInfo.distanceToCapitalKm.toLocaleString('en-IN')} km`
+                  : 'Distance unavailable'}
+              </div>
+              <div class="text-[11px] text-slate-500 mt-0.5">
+                {distancesInfo?.stateCapitalName || data!.state}
+              </div>
+            </div>
+          </div>
+
+          <!-- Localities Covered Badges -->
+          {distinctAreas.length > 0 && (
+            <div class="pt-4 border-t border-slate-100">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                Localities & Post Office Areas under {pincode}:
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                {distinctAreas.map((area) => (
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">
+                    {area}
                   </span>
-                </td>
-                <td class="p-4">
-                  <span class={`inline-block px-2 py-0.5 rounded text-[11px] font-semibold ${
-                    off.delivery.toLowerCase().includes('delivery') && !off.delivery.toLowerCase().includes('non')
-                      ? 'bg-emerald-100 text-emerald-800'
-                      : 'bg-amber-100 text-amber-800'
-                  }`}>
-                    {off.delivery}
-                  </span>
-                </td>
-                <td class="p-4 text-slate-600">{data.division}</td>
-                <td class="p-4">
-                  {off.lat && off.lng ? (
-                    <a 
-                      href={`https://maps.google.com/?q=${off.lat},${off.lng}`} 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      class="text-brand-600 hover:text-brand-800 font-mono font-medium underline"
-                    >
-                      {off.lat}, {off.lng} ↗
-                    </a>
-                  ) : (
-                    <span class="text-slate-400">Verified Geographic Grid</span>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
 
-    <!-- Logistics & Delivery Capabilities Card -->
-    <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-4">
-      <h2 class="text-lg font-bold text-slate-900">
-        Postal Services & Citizen Facilities in {pincode}
-      </h2>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-700">
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-          <div class="font-bold text-slate-900 flex items-center gap-1.5">
-            <span>📦</span> Speed Post & COD
-          </div>
-          <p class="text-slate-600">
-            Speed Post, Registered Post, and Cash on Delivery (COD) booking are supported across all computerized counters in {data.division}.
-          </p>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-          <div class="font-bold text-slate-900 flex items-center gap-1.5">
-            <span>🏦</span> IPPB Micro-Banking
-          </div>
-          <p class="text-slate-600">
-            Doorstep cash withdrawals via Aadhaar Enabled Payment System (AePS), utility payments, and DBT government subsidy disbursements.
-          </p>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-          <div class="font-bold text-slate-900 flex items-center gap-1.5">
-            <span>📈</span> Postal Savings Schemes
-          </div>
-          <p class="text-slate-600">
-            Eligible for Sukanya Samriddhi (8.2%), PPF (7.1%), Senior Citizen Savings (8.2%), and National Savings Certificates (NSC).
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Pre-filled Speed Post Calculator -->
-    <div>
-      <div class="mb-4">
-        <h2 class="text-xl font-bold text-slate-900">
-          Calculate Speed Post Rate to {pincode}
-        </h2>
-        <p class="text-xs text-slate-500">
-          Estimate exact India Post charges for sending letters or parcels to {data.district}, {data.state}.
-        </p>
-      </div>
-      <SpeedPostCalculator defaultDestPin={pincode} />
-    </div>
-
-    <!-- Pre-filled Courier Address Formatter -->
-    <div>
-      <div class="mb-4">
-        <h2 class="text-xl font-bold text-slate-900">
-          Generate Shipping Label for {pincode}
-        </h2>
-        <p class="text-xs text-slate-500">
-          Format standard postal addresses for deliveries heading to {primaryOffice}.
-        </p>
-      </div>
-      <AddressFormatter defaultPin={pincode} defaultDistrict={data.district} defaultState={data.state} />
-    </div>
-
-    <!-- Frequently Asked Questions for THIS PIN -->
-    <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-4">
-      <h2 class="text-lg font-bold text-slate-900">
-        Frequently Asked Questions: PIN Code {pincode}
-      </h2>
-      <div class="space-y-3 text-xs text-slate-600">
-        <details class="p-3.5 bg-slate-50 rounded-xl border border-slate-100 group">
-          <summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center">
-            <span>What post offices fall under PIN code {pincode}?</span>
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-          </summary>
-          <p class="mt-2 text-slate-600">
-            PIN code {pincode} covers {data.offices.length} post office(s) in {data.district}, including {data.offices.map(o => o.name).slice(0, 4).join(', ')}.
-          </p>
-        </details>
-
-        <details class="p-3.5 bg-slate-50 rounded-xl border border-slate-100 group">
-          <summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center">
-            <span>What is the expected delivery transit timeline to {pincode}?</span>
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-          </summary>
-          <p class="mt-2 text-slate-600">
-            According to India Post delivery norms, Speed Post consignments within {data.state} typically take 1 to 3 business days. Consignments from other states take 3 to 5 business days.
-          </p>
-        </details>
-
-        <details class="p-3.5 bg-slate-50 rounded-xl border border-slate-100 group">
-          <summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center">
-            <span>How do I address a parcel for delivery to {primaryOffice}?</span>
-            <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-          </summary>
-          <p class="mt-2 text-slate-600">
-            Write the recipient name, house/flat number, road/locality, landmark, followed clearly by "{primaryOffice}, {data.district}, {data.state} - {pincode}". Always include a 10-digit mobile number for courier tracking SMS notifications.
-          </p>
-        </details>
-      </div>
-    </div>
-
-    <!-- Nearby / Related PIN codes in the same district -->
-    {nearby.length > 0 && (
-      <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm">
-        <h2 class="text-base font-bold text-slate-900 mb-4">
-          Other PIN Codes in {data.district}
-        </h2>
-        <div class="flex flex-wrap gap-2">
-          {nearby.map((np) => (
+        <!-- Post Offices Table (Fixed Types, Counts, Real Delivery, Validated Coords) -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <div class="p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">
+                Post Offices under PIN Code {pincode} ({processedOffices.length})
+              </h2>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Network includes {networkSummaryText}.
+              </p>
+            </div>
             <a 
-              href={`/pincode/${np}`}
-              class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-brand-50 hover:text-brand-700 hover:border-brand-300 border border-slate-200 text-xs font-mono font-bold text-slate-700 transition-all"
+              href={`/contact?pin=${pincode}&subject=Data+Error+Report+for+PIN+${pincode}`}
+              class="text-xs font-semibold text-slate-500 hover:text-brand-600 underline"
             >
-              {np}
+              Report a data error
             </a>
-          ))}
-        </div>
-      </div>
-    )}
+          </div>
 
-  </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-slate-50 text-slate-700 font-bold uppercase tracking-wider border-b border-slate-200">
+                <tr>
+                  <th class="p-4">Post Office Name</th>
+                  <th class="p-4">Office Category</th>
+                  {showDeliveryColumn && <th class="p-4">Delivery Status</th>}
+                  <th class="p-4">Postal Division</th>
+                  <th class="p-4">Coordinates</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-800">
+                {processedOffices.map((off) => (
+                  <tr class="hover:bg-slate-50 transition-colors">
+                    <td class="p-4 font-semibold text-slate-900">
+                      <span class="inline-block w-2 h-2 rounded-full bg-brand-500 mr-2"></span>
+                      {off.name}
+                    </td>
+                    <td class="p-4">
+                      <span class={`inline-block px-2 py-0.5 rounded text-[11px] font-bold ${
+                        off.category === 'HO' ? 'bg-purple-100 text-purple-700' :
+                        off.category === 'SO' ? 'bg-blue-100 text-blue-700' :
+                        'bg-slate-100 text-slate-700'
+                      }`}>
+                        {off.categoryLabel}
+                      </span>
+                    </td>
+                    {showDeliveryColumn && (
+                      <td class="p-4">
+                        <span class={`inline-block px-2 py-0.5 rounded text-[11px] font-semibold ${
+                          off.delivery === 'Delivery'
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : 'bg-amber-100 text-amber-800'
+                        }`}>
+                          {off.delivery}
+                        </span>
+                      </td>
+                    )}
+                    <td class="p-4 text-slate-600">{data!.division}</td>
+                    <td class="p-4">
+                      {off.hasValidCoord && off.lat != null && off.lng != null ? (
+                        <a 
+                          href={`https://maps.google.com/?q=${off.lat},${off.lng}`} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          class="text-brand-600 hover:text-brand-800 font-mono font-medium underline"
+                        >
+                          {off.lat.toFixed(4)}, {off.lng.toFixed(4)} ↗
+                        </a>
+                      ) : (
+                        <span class="text-slate-400">Location not available</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- PIN Digit Architecture Breakdown -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-6">
+          <div>
+            <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">PIN Architecture</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
+              Digit-by-Digit Structure of {pincode}
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-2xl font-black font-mono text-brand-600">{firstDigit}</div>
+              <div class="text-[11px] font-bold text-slate-800 mt-1">Zone (Digit 1)</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">{zoneName}</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-2xl font-black font-mono text-accent-600">{firstTwo}</div>
+              <div class="text-[11px] font-bold text-slate-800 mt-1">Sub-Zone (Digits 1–2)</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">{data!.circle}</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-2xl font-black font-mono text-emerald-600">{firstThree}</div>
+              <div class="text-[11px] font-bold text-slate-800 mt-1">Sorting District (1–3)</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">{data!.division}</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-2xl font-black font-mono text-purple-600">{lastThree}</div>
+              <div class="text-[11px] font-bold text-slate-800 mt-1">Delivery Unit (4–6)</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">{primaryOffice}</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Nearest PIN Codes by Validated Coordinates -->
+        {nearestPincodes.length > 0 && (
+          <section class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">
+                Nearby PIN Codes Closest to {pincode} ({primaryArea})
+              </h2>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Ranked by aerial distance computed from validated postal coordinates.
+              </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+              {nearestPincodes.map((np) => (
+                <a 
+                  href={`/pincode/${np.pincode}`}
+                  class="p-3.5 rounded-xl bg-slate-50 hover:bg-brand-50 border border-slate-200 hover:border-brand-300 transition-all group flex items-center justify-between gap-2"
+                >
+                  <div class="min-w-0">
+                    <div class="text-xs font-mono font-bold text-brand-700">{np.pincode}</div>
+                    <div class="text-xs font-semibold text-slate-800 truncate">{np.area}</div>
+                  </div>
+                  <span class="text-[11px] font-semibold text-slate-500 shrink-0">{np.distanceKm} km</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <!-- Pre-filled Speed Post Calculator (Prompted until calculated / labeled Example) -->
+        <section>
+          <div class="mb-4">
+            <h2 class="text-xl font-bold text-slate-900">
+              Estimate Speed Post Rate to {pincode}
+            </h2>
+            <p class="text-xs text-slate-500">
+              Calculate indicative domestic parcel rates to {primaryArea}, {data!.district}, {data!.state}.
+            </p>
+          </div>
+          <SpeedPostCalculator defaultDestPin={pincode} showPromptUntilCalculated={true} />
+        </section>
+
+        <!-- Pre-filled Sample Address Label using THIS page's own PIN, City, State & Generic Placeholders -->
+        <section>
+          <div class="mb-4">
+            <h2 class="text-xl font-bold text-slate-900">
+              Sample Address Label for {pincode} ({primaryArea})
+            </h2>
+            <p class="text-xs text-slate-500">
+              Replace placeholder fields below to format a shipping label addressed to {data!.district}, {data!.state} - {pincode}.
+            </p>
+          </div>
+          <AddressFormatter 
+            defaultPin={pincode} 
+            defaultDistrict={data!.district} 
+            defaultState={data!.state} 
+            defaultLocality={primaryArea}
+          />
+        </section>
+
+        <!-- Data-Driven FAQs -->
+        {dynamicFaqs.length > 0 && (
+          <section class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-4">
+            <h2 class="text-lg font-bold text-slate-900">
+              Frequently Asked Questions: PIN Code {pincode}
+            </h2>
+            <div class="space-y-3 text-xs text-slate-600">
+              {dynamicFaqs.map((faq, idx) => (
+                <details class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 group" open={idx === 0}>
+                  <summary class="font-bold text-slate-900 cursor-pointer list-none flex justify-between items-center gap-3">
+                    <span>{faq.q}</span>
+                    <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                  </summary>
+                  <p class="mt-2 text-slate-600 leading-relaxed">{faq.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <!-- Other PIN Codes in the Same District (With Area Names, not bare numbers) -->
+        {districtPeers.length > 0 && (
+          <section class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h2 class="text-base font-bold text-slate-900">
+                Other PIN Codes in {data!.district} District
+              </h2>
+              <a href={`/district/${stateSlug}/${districtSlug}`} class="text-xs font-semibold text-brand-600 hover:underline">
+                View full {data!.district} directory →
+              </a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
+              {districtPeers.map((dp) => (
+                <a 
+                  href={`/pincode/${dp.pincode}`}
+                  class="px-3 py-2 rounded-xl bg-slate-50 hover:bg-brand-50 hover:border-brand-300 border border-slate-200 transition-all flex items-center gap-2 min-w-0"
+                >
+                  <span class="text-xs font-mono font-bold text-brand-700 shrink-0">{dp.pincode}</span>
+                  <span class="text-xs text-slate-700 truncate">{dp.area}</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <!-- Data Source Attribution & Report Error Footer -->
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 text-xs text-slate-600 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <p>
+              <strong>Data Source:</strong> {DATASET_SOURCE_LABEL} • <strong>Last Updated:</strong> {DATASET_LAST_UPDATED}.
+            </p>
+            <p class="text-[11px] text-slate-500">
+              MyPincodes.in is an independent postal information portal and is not affiliated with India Post or the Government of India.
+            </p>
+          </div>
+          <a 
+            href={`/contact?pin=${pincode}&subject=Data+Error+Report+for+PIN+${pincode}`}
+            class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-semibold text-xs shrink-0 transition-all text-center"
+          >
+            Report a Data Error
+          </a>
+        </div>
+
+      </div>
+    </>
+  )}
 </Layout>

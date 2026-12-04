@@ -6,3 +6,11 @@ All notable changes to **MyPincodes.in** are documented in this file.
 
 ### Added
 - Created `AUDIT.md` documenting dataset structure, route inventory, near-duplicate template risks, and exact data quality defect metrics across 19,300 PINs and 157,126 offices.
+- Created `scripts/build_postal_metadata.py` generating `src/data/district_medians.json` and `src/data/pin_index_enriched.json`.
+- Created `src/pages/404.astro` and proper HTTP `404` status responses on invalid `/pincode/[pincode]` and `/us/zip/[zipcode]` requests.
+
+### Fixed
+- **Task 2 (Data Errors):** Normalized Sub Office (`S.O` / `PO`) categories cleanly; fixed singular/plural network summary formatting; validated coordinates against India bounds (`6.5–37.5`, `68–98`) and 50 km district median distance threshold; replaced `"Verified Geographic Grid"` placeholder with `"Location not available"`; eliminated hardcoded Bengaluru address sample and auto-displayed Speed Post result on PIN pages.
+- **Task 3 (Unique PIN Pages):** Added localized data-driven narrative summaries, computed distances to District HQ and State Capital, 6–8 coordinate-nearest nearby PINs with area names & distances, district peer PINs with area names, dynamic data-driven FAQs, `Home > State > District > PIN` breadcrumbs + `BreadcrumbList` & `FAQPage` JSON-LD, data.gov.in source attribution, and "Report a data error" link.
+- **Task 4 (Indexing Control):** Added deterministic quality score gating (`MIN_INDEXABLE_QUALITY_SCORE = 75`) marking `16,097` high-value PIN pages indexable and `3,203` thin PIN pages `noindex, follow`; updated `sitemap.xml.ts` with `lastmod` and 50k auto-split support; enforced unique self-referencing canonicals and 150–160 char meta descriptions.
+
