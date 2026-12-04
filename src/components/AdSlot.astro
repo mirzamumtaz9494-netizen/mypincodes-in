@@ -1,0 +1,60 @@
+---
+/**
+ * Reusable AdSense AdSlot component (PREPARED ONLY — INACTIVE BY DEFAULT).
+ *
+ * Activation requirements:
+ * 1. Renders NOTHING unless `PUBLIC_ADSENSE_CLIENT` or `NEXT_PUBLIC_ADSENSE_CLIENT`
+ *    environment variable is configured (e.g., `ca-pub-XXXXXXXXXXXXXXXX`).
+ * 2. Never pass/render on `noindex` pages, 404 pages, empty states, or thin content.
+ *
+ * Placement Rules (Policy & CLS Compliance):
+ * - NEVER place an <AdSlot /> above the primary page headline / main content.
+ * - NEVER place near navigation links, search inputs, or action buttons (prevents accidental clicks).
+ * - ALWAYS reserve fixed vertical height (`minHeight`) to avoid Cumulative Layout Shift (CLS).
+ */
+interface Props {
+  slotId: string;
+  format?: 'auto' | 'rectangle' | 'horizontal' | 'vertical';
+  minHeight?: string;
+  noindex?: boolean;
+  label?: string;
+}
+
+const {
+  slotId,
+  format = 'auto',
+  minHeight = '250px',
+  noindex = false,
+  label = 'Advertisement'
+} = Astro.props;
+
+const adsenseClient =
+  import.meta.env.PUBLIC_ADSENSE_CLIENT ||
+  import.meta.env.NEXT_PUBLIC_ADSENSE_CLIENT ||
+  '';
+
+const shouldRender = Boolean(adsenseClient && slotId && !noindex);
+---
+
+{shouldRender && (
+  <aside
+    aria-label={label}
+    class="my-8 mx-auto max-w-4xl px-4 text-center"
+    style={`min-height: ${minHeight};`}
+  >
+    <div class="text-[10px] uppercase tracking-widest text-slate-400 mb-1">
+      {label}
+    </div>
+    <ins
+      class="adsbygoogle block"
+      style={`display:block; min-height: ${minHeight};`}
+      data-ad-client={adsenseClient}
+      data-ad-slot={slotId}
+      data-ad-format={format}
+      data-full-width-responsive="true"
+    ></ins>
+    <script is:inline>
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </aside>
+)}

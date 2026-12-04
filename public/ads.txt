@@ -1,1 +1,2 @@
-google.com, pub-7219477762283829, DIRECT, f08c47fec0942fa0
+# placeholder - after Google AdSense approval, add your publisher authorization line:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

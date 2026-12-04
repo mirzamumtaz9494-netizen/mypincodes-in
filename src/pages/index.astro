@@ -4,12 +4,41 @@ import SearchHero from '../components/SearchHero.astro';
 import { getAllStates } from '../utils/postalData';
 
 const states = getAllStates();
+
+const homeSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      name: 'MyPincodes.in',
+      url: 'https://www.mypincodes.in',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://www.mypincodes.in/logo.png',
+        width: 468,
+        height: 158
+      }
+    },
+    {
+      '@type': 'WebSite',
+      name: 'MyPincodes.in',
+      url: 'https://www.mypincodes.in',
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: 'https://www.mypincodes.in/?q={search_term_string}',
+        'query-input': 'required name=search_term_string'
+      }
+    }
+  ]
+};
 ---
 
 <Layout 
   title="MyPincodes.in - All India PIN Code & Post Office Directory 2026"
-  description="Search 157,126+ post offices, calculate Speed Post delivery charges, compute PIN-to-PIN distances, and format courier addresses across all 36 States & UTs in India."
+  description="Search 157,126+ post offices, estimate Speed Post delivery charges, compute PIN-to-PIN distances, and format courier addresses across all 36 States & UTs in India."
+  canonical="https://www.mypincodes.in/"
   activePage="home"
+  schemaJson={homeSchema}
 >
   <!-- Hero Section with Instant Autocomplete Search -->
   <SearchHero />
