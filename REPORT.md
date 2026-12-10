@@ -10,15 +10,15 @@ Dynamic `/pincode/[pincode]` pages are now strictly gated by the manual whitelis
 
 | Route / Group | Total Pages | Indexable Count | `noindex, follow` Count | Included in `sitemap.xml` | Reason / Policy |
 |---|---:|---:|---:|---|---|
-| `/pincode/[pincode]` | 19,300 | **0** *(manual whitelist currently empty)* | **19,300** | Whitelisted PINs only (`0`) | Prevent thin/templated mass indexing until owner populates `data/indexable_pins.json` with curated top-city PINs |
+| `/pincode/[pincode]` | 19,300 | **6** *(manual whitelist: `110001`, `400001`, `500001`, `560001`, `600001`, `700001`)* | **19,294** | Whitelisted PINs only (`6`) | Prevent thin/templated mass indexing; only curated PINs in `data/indexable_pins.json` are indexable |
 | `/state/[slug]` | 36 | 0 | 36 | Excluded | Boilerplate shared across all 36 states; `< 150` unique intro words per state |
 | `/district/[stateSlug]/[districtSlug]` | 737 | 0 | 737 | Excluded | Boilerplate shared across all 737 districts; `< 150` unique intro words per district |
 | Finance Guides (`SSY`, `POMIS`, `SCSS`, `PPF vs NSC`) | 4 | 0 | 4 | Excluded | Marked `noindex` until owner verifies rates, limits, tax rules, and fills author placeholders |
-| Postal / Logistics Guides (`/guides/*`) | 8 | 8 | 0 | Included (`8`) | Indexable with `<AuthorByline />` placeholders and source links |
+| Postal / Logistics Guides (`/guides/*`) | 8 | 8 | 0 | Included (`8`) | Indexable with `<AuthorByline />` (`Teqdeepseek Management`) and source links |
 | Core Tools, Calculators, Directory Hubs & Trust Pages | 14 | 14 | 0 | Included (`14`) | Homepage, `/states`, `/guides`, 6 calculators/tools, 5 trust pages (`/about`, `/contact`, `/privacy-policy`, `/terms`, `/disclaimer`) |
 | US Directory (`/us/state/[slug]`, `/us/zip/[zipcode]`) | Dynamic / 51 states | 0 | All | Excluded | Programmatic US templates kept `noindex, follow` |
 
-**Current `sitemap.xml` URL total:** **22** URLs (verified from built `.vercel/output/static/sitemap.xml`).
+**Current `sitemap.xml` URL total:** **28** URLs (verified from built `.vercel/output/static/sitemap.xml`).
 
 ---
 
@@ -64,6 +64,6 @@ Validation script [`scripts/build_postal_metadata.py`](file:///d:/other/myworks/
 2. **`/district/[stateSlug]/[districtSlug]` (`737` prerendered routes, now `noindex`)** — All 737 pages share the exact same introductory summary sentences, Speed Post delivery norm copy, and FAQ phrasing with only `{district.name}`, `{district.state}`, and counts swapped in.
 3. **`/state/[slug]` (`36` prerendered routes, now `noindex`)** — All 36 state/UT pages share the identical overview copy and 3 FAQ templates with only state names and aggregate counts substituted.
 4. **`/us/state/[slug]` (`51` states) and `/us/zip/[zipcode]` (dynamic US ZIP routes, `noindex`)** — Programmatic US directory pages sharing boilerplate headings and postal intro copy.
-5. **Guides & Rate Reference Overlap (`{{AUTHOR_NAME}}` / `{{AUTHOR_BIO}}` pending)** —
-   - `/guides/sukanya-samriddhi-yojana-ssy-guide-2026`, `/guides/post-office-monthly-income-scheme-pomis-guide`, `/guides/senior-citizen-savings-scheme-scss-guide-2026`, and `/guides/public-provident-fund-vs-national-savings-certificate` currently share uniform section scaffolding and have been marked `noindex` until verified and authored with real author metadata.
+5. **Guides & Rate Reference Overlap (4 Finance Guides Marked `noindex`)** —
+   - `/guides/sukanya-samriddhi-yojana-ssy-guide-2026`, `/guides/post-office-monthly-income-scheme-pomis-guide`, `/guides/senior-citizen-savings-scheme-scss-guide-2026`, and `/guides/public-provident-fund-vs-national-savings-certificate` currently share uniform section scaffolding and have been marked `noindex` until quarterly interest rates and tax rules are manually verified.
    - `/speed-post-calculator`, `/speed-post-rates-chart`, and the Speed Post section on `/pincode/[pincode]` share overlapping tariff slab and weight-bracket explanation text.

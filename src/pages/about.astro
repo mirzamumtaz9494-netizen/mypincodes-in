@@ -31,7 +31,7 @@ export const prerender = true;
             <strong>MyPincodes.in</strong> helps Indian citizens, students, e-commerce sellers, and logistics senders look up 6-digit Postal Index Numbers (PIN codes), inspect local post office categories (HO, SO, BO), estimate domestic and international parcel charges, and format standardized courier labels to reduce misdeliveries.
           </p>
           <p>
-            MyPincodes.in is operated independently by <strong>{'{{OWNER_NAME}}'}</strong> and is <strong>not affiliated with India Post, the Department of Posts, or the Government of India</strong>.
+            MyPincodes.in is operated independently by <strong>Teqdeepseek Management</strong> and is <strong>not affiliated with India Post, the Department of Posts, or the Government of India</strong>.
           </p>
         </section>
 
@@ -57,8 +57,8 @@ export const prerender = true;
           </p>
           <ul class="list-disc list-inside space-y-1.5 pl-2 text-slate-600">
             <li>Normalizes office classifications into Head Offices (HO), Sub Offices (SO), and Branch Offices (BO) using dataset types and name suffixes.</li>
-            <li>Filters geographic coordinates against India's bounding box (6.5°–37.5° N, 68°–98° E) and suppresses coordinates more than 50 km away from each district's median centroid instead of displaying misleading locations.</li>
-            <li>Evaluates each PIN page with an automated quality score so thin or coordinate-less records remain excluded from search engine indexing until verified.</li>
+            <li>Filters geographic coordinates against India's bounding box (6.5°–37.5° N, 68°–98° E), district median distance (&le; 50 km), and per-PIN median clustering (&le; 10 km for urban PINs, &le; 25 km for rural PINs) instead of displaying misleading locations.</li>
+            <li>Applies strict search indexing controls so only verified, curated PIN pages and core reference tools appear in our sitemap.</li>
             <li>Reviews small savings and postal rate schedules whenever quarterly Ministry of Finance or India Post notifications are issued.</li>
           </ul>
         </section>
@@ -72,9 +72,9 @@ export const prerender = true;
 
         <section class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs text-slate-600">
           <h2 class="text-sm font-bold text-slate-900">Publisher &amp; Editorial Contact Details</h2>
-          <p><strong>Publisher / Maintainer:</strong> {'{{OWNER_NAME}}'}</p>
-          <p><strong>Contact Email:</strong> <a href="mailto:{{CONTACT_EMAIL}}" class="text-brand-600 underline font-medium">{'{{CONTACT_EMAIL}}'}</a></p>
-          <p><strong>Mailing Address:</strong> {'{{BUSINESS_ADDRESS_OPTIONAL}}'}</p>
+          <p><strong>Publisher / Maintainer:</strong> Teqdeepseek Management</p>
+          <p><strong>Contact Email:</strong> <a href="mailto:teqdeepseek@gmail.com" class="text-brand-600 underline font-medium">teqdeepseek@gmail.com</a></p>
+          <p><strong>Correspondence:</strong> India (Digital Publisher)</p>
         </section>
       </div>
 

@@ -24,9 +24,9 @@ export const prerender = true;
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-2">
-        <a href="mailto:{{CONTACT_EMAIL}}" class="p-5 rounded-xl bg-slate-50 border border-slate-200 hover:border-brand-400 transition-all block">
+        <a href="mailto:teqdeepseek@gmail.com" class="p-5 rounded-xl bg-slate-50 border border-slate-200 hover:border-brand-400 transition-all block">
           <div class="text-xs font-bold text-brand-700 uppercase">Primary Contact Email</div>
-          <div class="text-sm font-bold text-slate-900 mt-1 break-all">{'{{CONTACT_EMAIL}}'}</div>
+          <div class="text-sm font-bold text-slate-900 mt-1 break-all">teqdeepseek@gmail.com</div>
           <p class="text-xs text-slate-600 mt-2 leading-relaxed">
             Direct email for feedback, data error reports, and privacy inquiries.
           </p>
@@ -34,15 +34,15 @@ export const prerender = true;
 
         <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
           <div class="text-xs font-bold text-emerald-700 uppercase">Maintained By</div>
-          <div class="text-sm font-bold text-slate-900 mt-1">{'{{OWNER_NAME}}'}</div>
+          <div class="text-sm font-bold text-slate-900 mt-1">Teqdeepseek Management</div>
           <p class="text-xs text-slate-600 mt-2 leading-relaxed">
             Independent publisher reviewing directory updates against public data.gov.in releases.
           </p>
         </div>
 
         <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="text-xs font-bold text-slate-500 uppercase">Mailing Location</div>
-          <div class="text-sm font-bold text-slate-900 mt-1">{'{{BUSINESS_ADDRESS_OPTIONAL}}'}</div>
+          <div class="text-xs font-bold text-slate-500 uppercase">Coverage Region</div>
+          <div class="text-sm font-bold text-slate-900 mt-1">India (Online Support)</div>
           <p class="text-xs text-slate-600 mt-2 leading-relaxed">
             Please include the 6-digit PIN code when reporting a directory error.
           </p>
@@ -101,7 +101,7 @@ export const prerender = true;
 
         <div id="contactFeedback" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-2">
           <div class="font-bold">✓ Email Draft Prepared</div>
-          <p>Your default mail app should launch addressed to <strong>{'{{CONTACT_EMAIL}}'}</strong>. If it does not open automatically, email us directly with the details below:</p>
+          <p>Your default mail app should launch addressed to <strong>teqdeepseek@gmail.com</strong>. If it does not open automatically, email us directly with the details below:</p>
           <pre id="draftPreview" class="bg-white p-3 rounded-lg border border-emerald-200 font-mono text-[11px] whitespace-pre-wrap select-all"></pre>
         </div>
       </div>
@@ -154,7 +154,7 @@ export const prerender = true;
       const subjectVal = document.getElementById('contactSubject').value.trim();
       const msg = document.getElementById('contactMessage').value.trim();
 
-      const recipient = '{{CONTACT_EMAIL}}';
+      const recipient = 'teqdeepseek@gmail.com';
       const fullSubject = `[${category}]${pin ? ` [PIN ${pin}]` : ''} ${subjectVal}`;
       const bodyText = `Name: ${name}\nReply-To: ${email}\nCategory: ${category}${pin ? `\nPIN Code: ${pin}` : ''}\n\nMessage:\n${msg}`;
 
