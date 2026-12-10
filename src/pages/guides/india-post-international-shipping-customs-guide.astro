@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import AuthorByline from '../../components/AuthorByline.astro';
 
 export const prerender = true;
 
@@ -7,7 +8,7 @@ const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: 'India Post International Shipping & Customs Guide 2026: EMS, Air Parcel, CN22/CN23 & Tracking',
-  description: 'Complete expert handbook on sending overseas parcels via India Post in 2026. Covers International EMS Speed Post, Air Parcel, CN22 vs CN23 customs declarations, HS codes, forbidden items list, and global tracking.',
+  description: 'Reference handbook on sending overseas parcels via India Post in 2026. Covers International EMS Speed Post, Air Parcel, CN22 vs CN23 customs declarations, HS codes, forbidden items list, and global tracking.',
   author: {
     '@type': 'Organization',
     name: 'MyPincodes.in Logistics & Customs Research Team'
@@ -102,6 +103,7 @@ const faqSchema = {
 
   <!-- Main Article Body -->
   <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-slate-800 leading-relaxed space-y-10">
+    <AuthorByline lastReviewed="December 5, 2026" />
 
     <!-- Executive Overview Card -->
     <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-4">

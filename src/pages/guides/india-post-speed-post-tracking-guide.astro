@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import AuthorByline from '../../components/AuthorByline.astro';
 
 export const prerender = true;
 
@@ -58,6 +59,7 @@ const articleSchema = {
   {/* TODO: Verify SMS tracking shortcodes (51969 / 166) and latest Citizen's Charter delay compensation terms at indiapost.gov.in. */}
 
   <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-slate-800 leading-relaxed space-y-10">
+    <AuthorByline lastReviewed="December 5, 2026" />
 
     <!-- Section 1: Anatomy of Tracking Number -->
     <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-4">

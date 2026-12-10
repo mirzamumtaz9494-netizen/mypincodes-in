@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import AuthorByline from '../../components/AuthorByline.astro';
 
 export const prerender = true;
 
@@ -58,6 +59,7 @@ const articleSchema = {
   {/* TODO: Verify toll-free helpline timings (1800 266 6868, 9 AM-6 PM), IVRS 1924 availability, and SMS tracking codes (51969/166) on indiapost.gov.in. */}
 
   <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-slate-800 leading-relaxed space-y-10">
+    <AuthorByline lastReviewed="December 5, 2026" />
 
     <!-- Official Helpline Cards -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">

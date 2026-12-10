@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import AuthorByline from '../../components/AuthorByline.astro';
 
 export const prerender = true;
 
@@ -58,6 +59,7 @@ const articleSchema = {
   {/* TODO: Verify domestic Speed Post letter/parcel physical dimension tolerances (60 cm / 1.5 m limits) and Indian Post Office Act (now Post Office Act, 2023) section references. */}
 
   <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-slate-800 leading-relaxed space-y-10">
+    <AuthorByline lastReviewed="December 5, 2026" />
 
     <!-- Section 1: Standard Address Structure -->
     <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-4">

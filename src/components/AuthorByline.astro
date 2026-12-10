@@ -1,0 +1,38 @@
+---
+interface Props {
+  authorName?: string;
+  authorBio?: string;
+  lastReviewed?: string;
+}
+
+const {
+  authorName = '{{AUTHOR_NAME}}',
+  authorBio = '{{AUTHOR_BIO}}',
+  lastReviewed = 'December 2026',
+} = Astro.props;
+---
+
+<aside
+  aria-label="Article author and review metadata"
+  class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm text-slate-700"
+>
+  <div class="flex items-start gap-3.5">
+    <div
+      class="w-10 h-10 rounded-full bg-pinDark-800 text-white font-bold flex items-center justify-center shrink-0 text-sm"
+      aria-hidden="true"
+    >
+      A
+    </div>
+    <div class="space-y-1">
+      <p class="font-semibold text-pinDark-950">
+        Written by <span class="text-pinDark-800">{authorName}</span>
+      </p>
+      <p class="text-xs text-slate-600 leading-relaxed">{authorBio}</p>
+    </div>
+  </div>
+  <div class="shrink-0 sm:text-right border-t sm:border-t-0 pt-2.5 sm:pt-0 border-slate-200">
+    <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-md px-2.5 py-1">
+      Last reviewed: <strong class="text-pinDark-900">{lastReviewed}</strong>
+    </span>
+  </div>
+</aside>

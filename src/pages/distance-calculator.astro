@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import DistanceCalculator from '../components/DistanceCalculator.astro';
-import { getPincodeData, haversineKm, isValidOfficeCoordinate } from '../utils/postalData';
+import { getPincodeData, haversineKm, getValidatedPinOffices } from '../utils/postalData';
 
 export const prerender = true;
 
@@ -18,10 +18,10 @@ interface WorkedDistanceExample {
 async function computeExample(fromPin: string, toPin: string, routeLabel: string): Promise<WorkedDistanceExample | null> {
   const [d1, d2] = await Promise.all([getPincodeData(fromPin), getPincodeData(toPin)]);
   if (!d1 || !d2) return null;
-  const o1 = d1.offices.find((o) => isValidOfficeCoordinate(o.lat, o.lng, d1.state, d1.district));
-  const o2 = d2.offices.find((o) => isValidOfficeCoordinate(o.lat, o.lng, d2.state, d2.district));
-  if (!o1?.lat || !o1?.lng || !o2?.lat || !o2?.lng) return null;
-  const aerialKm = Math.round(haversineKm(o1.lat, o1.lng, o2.lat, o2.lng));
+  const v1 = getValidatedPinOffices(d1);
+  const v2 = getValidatedPinOffices(d2);
+  if (v1.medianLat == null || v1.medianLng == null || v2.medianLat == null || v2.medianLng == null) return null;
+  const aerialKm = Math.round(haversineKm(v1.medianLat, v1.medianLng, v2.medianLat, v2.medianLng));
   const roadEstKm = Math.round(aerialKm * 1.24);
   let slab = 'Above 2,000 km';
   if (aerialKm <= 50) slab = 'Local / Up to 50 km';

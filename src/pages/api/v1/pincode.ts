@@ -1,8 +1,7 @@
 import type { APIRoute } from 'astro';
 import {
   getPincodeData,
-  normalizeOfficeType,
-  isValidOfficeCoordinate
+  getValidatedPinOffices
 } from '../../../utils/postalData';
 
 export const prerender = false;
@@ -44,16 +43,14 @@ export const GET: APIRoute = async ({ url }) => {
     );
   }
 
-  const cleanedOffices = (data.offices || []).map((off) => {
-    const validCoord = isValidOfficeCoordinate(off.lat, off.lng, data.state, data.district);
-    return {
-      name: off.name,
-      type: normalizeOfficeType(off.type, off.name),
-      delivery: off.delivery,
-      lat: validCoord ? off.lat : null,
-      lng: validCoord ? off.lng : null
-    };
-  });
+  const validated = getValidatedPinOffices(data);
+  const cleanedOffices = validated.offices.map((entry) => ({
+    name: entry.office.name,
+    type: entry.normalizedType,
+    delivery: entry.office.delivery,
+    lat: entry.validCoord ? entry.office.lat : null,
+    lng: entry.validCoord ? entry.office.lng : null
+  }));
 
   return new Response(
     JSON.stringify({

@@ -2,6 +2,21 @@
 
 All notable changes to **MyPincodes.in** are documented in this file.
 
+## [Unreleased] - 2026-12-10
+
+### Added
+- Created [`data/indexable_pins.json`](data/indexable_pins.json) manual whitelist controlling which `/pincode/[pincode]` pages are indexable and included in `sitemap.xml`.
+- Created [`src/components/AuthorByline.astro`](src/components/AuthorByline.astro) displaying `{{AUTHOR_NAME}}`, `{{AUTHOR_BIO}}`, and `Last reviewed` metadata across all 12 guide pages (and updated [`src/components/GuideLayout.astro`](src/components/GuideLayout.astro) defaults to match).
+- Created [`REPORT.md`](REPORT.md) with indexable vs. `noindex` counts, invalid coordinate exclusion totals, and remaining duplicated-text pages.
+
+### Fixed
+- **Coordinate Validation & Outlier Removal:** Updated [`scripts/build_postal_metadata.py`](scripts/build_postal_metadata.py), [`src/utils/postalData.ts`](src/utils/postalData.ts), [`src/pages/api/v1/pincode.ts`](src/pages/api/v1/pincode.ts), and [`src/pages/distance-calculator.astro`](src/pages/distance-calculator.astro) to validate office coordinates against per-PIN median clustering (`10 km` urban threshold, `25 km` rural BO-only threshold, handling dual-cluster even splits like `500001`), excluding `48,146` invalid office coordinates from display, nearby search, District HQ distance, and State Capital distance.
+- **Distance & District HQ Logic:** Updated District HQ resolution to avoid treating arbitrary locality Head Offices (e.g., `Khairatabad H.O`) as district headquarters unless verified against the district name; suppressed misleading intra-city distances and displayed `Located in the state capital` / HQ-town phrasing when inside that city.
+- **Location Heading Deduplication:** Deduplicated area/district/state strings case-insensitively (`formatUniqueLocationParts`) so `Hyderabad, Hyderabad, Telangana` now renders cleanly as `Hyderabad, Telangana`.
+- **Nearby PINs Threshold:** Restricted `Nearby PIN codes` to PINs having at least `2` validated office coordinates (`13,687` PINs eligible; hidden on `5,613` PINs).
+- **Indexing & Sitemap Hardening:** Gated `/pincode/[pincode]` on `data/indexable_pins.json` (`19,300` `noindex` by default), set `noindex, follow` on `/state/[slug]` (`36`), `/district/[stateSlug]/[districtSlug]` (`737`), and the 4 unverified finance guides (`SSY`, `POMIS`, `SCSS`, `PPF vs NSC`), reducing `sitemap.xml` to `22` indexable pages.
+- **Guides Claims Cleanup:** Removed unverified `"Fact-Checked 2026"`, `"Expert"`, `"Ministry of Finance & DoP Citations"`, `"In-Depth"`, and `"Knowledge Base"` phrasing from `/guides`, `/`, and guide metadata; added visible `<AuthorByline />` and `Last reviewed` badges across all guides.
+
 ## [Unreleased] - 2026-12-05
 
 ### Added

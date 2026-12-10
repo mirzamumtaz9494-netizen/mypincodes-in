@@ -6,17 +6,16 @@ import {
   getPincodeData,
   getStateByName,
   slugify,
-  normalizeOfficeType,
   getOfficeTypeLabel,
   formatOfficeNetworkSummary,
   cleanAreaName,
-  isValidOfficeCoordinate,
+  formatUniqueLocationParts,
+  getValidatedPinOffices,
   hasReliableDeliveryData,
-  getPinEnrichedInfo,
   getNearestPincodes,
   getDistrictPincodesWithAreas,
   getDistrictAndCapitalDistances,
-  computePincodeQualityScore,
+  isWhitelistedPincode,
   DATASET_SOURCE_LABEL,
   DATASET_LAST_UPDATED
 } from '../../utils/postalData';
@@ -38,20 +37,20 @@ const stateObj = data ? getStateByName(data.state) : undefined;
 const stateSlug = stateObj?.slug || (data ? slugify(data.state) : '');
 const districtSlug = data ? slugify(data.district) : '';
 
-const processedOffices = (data?.offices || []).map((off) => {
-  const category = normalizeOfficeType(off.type, off.name);
-  const validCoord = data
-    ? isValidOfficeCoordinate(off.lat, off.lng, data.state, data.district)
-    : false;
+const validatedPin = data ? getValidatedPinOffices(data) : null;
+
+const processedOffices = (validatedPin?.offices || []).map((entry) => {
+  const off = entry.office;
+  const category = entry.normalizedType;
   return {
     name: off.name,
     area: cleanAreaName(off.name),
     category,
     categoryLabel: getOfficeTypeLabel(category),
     delivery: off.delivery,
-    hasValidCoord: validCoord,
-    lat: validCoord ? Number(off.lat) : null,
-    lng: validCoord ? Number(off.lng) : null
+    hasValidCoord: entry.validCoord,
+    lat: entry.validCoord ? Number(off.lat) : null,
+    lng: entry.validCoord ? Number(off.lng) : null
   };
 });
 
@@ -76,24 +75,30 @@ const primaryOffice = processedOffices[0]?.name || 'Post Office';
 const primaryArea = processedOffices[0]?.area || data?.district || '';
 const distinctAreas = Array.from(new Set(processedOffices.map((o) => o.area).filter(Boolean)));
 const areasPreviewList = distinctAreas.slice(0, 6);
+const locationLine = data ? formatUniqueLocationParts([primaryArea, data.district, data.state]) : '';
 
-// Coordinates & Distances
-const enriched = pincode ? getPinEnrichedInfo(pincode) : undefined;
-const firstValidOffice = processedOffices.find((o) => o.hasValidCoord);
-const centroidLat = enriched?.lat ?? firstValidOffice?.lat ?? null;
-const centroidLng = enriched?.lng ?? firstValidOffice?.lng ?? null;
-const validCoordsCount = processedOffices.filter((o) => o.hasValidCoord).length;
+// Validated per-PIN median coordinates (excluding >10km urban / >25km rural outliers)
+const centroidLat = validatedPin?.medianLat ?? null;
+const centroidLng = validatedPin?.medianLng ?? null;
+const validCoordsCount = validatedPin?.validCoordsCount ?? 0;
 
-const nearestPincodes = data
-  ? getNearestPincodes(pincode!, centroidLat, centroidLng, 8)
-  : [];
+// Nearby PINs require >= 2 validated office coordinates on this PIN and neighbor PINs
+const nearestPincodes =
+  data && validCoordsCount >= 2
+    ? getNearestPincodes(pincode!, centroidLat, centroidLng, validCoordsCount, 8)
+    : [];
 
 const districtPeers = data
   ? getDistrictPincodesWithAreas(pincode!, data.district, stateSlug, 16)
   : [];
 
 const distancesInfo = data
-  ? getDistrictAndCapitalDistances(stateSlug, data.state, data.district, centroidLat, centroidLng)
+  ? getDistrictAndCapitalDistances(stateSlug, data.state, data.district, centroidLat, centroidLng, {
+      pincode,
+      primaryArea,
+      isRural: validatedPin?.isRural,
+      officeAreas: distinctAreas
+    })
   : null;
 
 // Postal Zone and Digit Hierarchy Breakdown
@@ -124,16 +129,32 @@ const localizedParagraph1 = data
   ? `PIN code ${pincode} serves ${areasText} in ${data.district} district, ${data.state}. Administratively, this postal code falls under ${data.division} within ${data.region} (${data.circle}). Together, it covers ${processedOffices.length} post ${processedOffices.length === 1 ? 'office' : 'offices'}: ${networkSummaryText}.`
   : '';
 
+const geographicSummaryText = (() => {
+  if (!data || !distancesInfo) return '';
+  if (distancesInfo.inStateCapital && distancesInfo.stateCapitalName) {
+    return `PIN code ${pincode} is located in the state capital, ${distancesInfo.stateCapitalName}.`;
+  }
+  const parts: string[] = [];
+  if (distancesInfo.inDistrictHqTown) {
+    parts.push(`located in the ${data.district} district headquarters town`);
+  } else if (distancesInfo.distanceToDistrictKm != null && distancesInfo.districtHqName) {
+    parts.push(`approximately ${distancesInfo.distanceToDistrictKm} km from ${distancesInfo.districtHqName} District HQ`);
+  }
+  if (distancesInfo.distanceToCapitalKm != null && distancesInfo.stateCapitalName) {
+    parts.push(`approximately ${distancesInfo.distanceToCapitalKm.toLocaleString('en-IN')} km from state capital ${distancesInfo.stateCapitalName}`);
+  }
+  if (parts.length > 0) {
+    return `Geographically, ${pincode} is ${parts.join(' and ')}.`;
+  }
+  return 'Verified office-level map coordinates are not available in the current dataset for reliable distance calculation.';
+})();
+
 const localizedParagraph2 = data
   ? `${
       showDeliveryColumn
         ? `${deliveryCount} out of ${processedOffices.length} ${processedOffices.length === 1 ? 'office handles' : 'offices handle'} daily mail delivery${nonDeliveryCount > 0 ? `, while ${nonDeliveryCount} ${nonDeliveryCount === 1 ? 'operates' : 'operate'} as a non-delivery counter facility` : ''}. `
         : ''
-    }${
-      distancesInfo?.distanceToDistrictKm != null
-        ? `Geographically, ${pincode} is located approximately ${distancesInfo.distanceToDistrictKm} km from ${distancesInfo.districtHqName}${distancesInfo.distanceToCapitalKm != null && distancesInfo.stateCapitalName ? ` and ${distancesInfo.distanceToCapitalKm.toLocaleString('en-IN')} km from state capital ${distancesInfo.stateCapitalName}` : ''}.`
-        : 'Verified office-level map coordinates are not published in the current dataset for exact distance measurement from the district headquarters.'
-    }`
+    }${geographicSummaryText}`
   : '';
 
 // Unique Dynamic FAQs using real page data
@@ -167,43 +188,37 @@ const dynamicFaqs = data
             }
           ]
         : []),
-      ...(distancesInfo?.distanceToDistrictKm != null
+      ...(distancesInfo?.inStateCapital && distancesInfo.stateCapitalName
         ? [
             {
-              q: `How far is ${pincode} from ${distancesInfo.districtHqName} and ${distancesInfo.stateCapitalName || 'the state capital'}?`,
-              a: `Based on validated India Post coordinates, ${pincode} (${primaryArea}) lies approximately ${distancesInfo.distanceToDistrictKm} km from ${distancesInfo.districtHqName}${distancesInfo.distanceToCapitalKm != null && distancesInfo.stateCapitalName ? ` and ${distancesInfo.distanceToCapitalKm.toLocaleString('en-IN')} km from ${distancesInfo.stateCapitalName}` : ''}.`
+              q: `Is PIN code ${pincode} inside ${distancesInfo.stateCapitalName}?`,
+              a: `Yes, PIN code ${pincode} serves ${primaryArea} and is located within the state capital, ${distancesInfo.stateCapitalName} (${data.district} district).`
             }
           ]
-        : [])
+        : !distancesInfo?.inStateCapital && distancesInfo?.distanceToCapitalKm != null && distancesInfo.stateCapitalName
+          ? [
+              {
+                q: `How far is ${pincode} from state capital ${distancesInfo.stateCapitalName}?`,
+                a: `Based on validated India Post office coordinates, ${pincode} (${primaryArea}) lies approximately ${distancesInfo.distanceToCapitalKm.toLocaleString('en-IN')} km from state capital ${distancesInfo.stateCapitalName}${distancesInfo.distanceToDistrictKm != null && distancesInfo.districtHqName ? ` and ${distancesInfo.distanceToDistrictKm} km from ${distancesInfo.districtHqName} District HQ` : ''}.`
+              }
+            ]
+          : [])
     ]
   : [];
 
-const uniqueNarrativeText = `${localizedParagraph1} ${localizedParagraph2} ${dynamicFaqs.map((f) => `${f.q} ${f.a}`).join(' ')}`;
-
-// Task 4: Quality Gate Evaluation
-const qualityResult = data
-  ? computePincodeQualityScore({
-      officesCount: processedOffices.length,
-      validCoordsCount,
-      nearbyCount: nearestPincodes.length,
-      hasCompleteMetadata: Boolean(data.division && data.region && data.circle && data.district),
-      uniqueAreaCount: distinctAreas.length,
-      uniqueTextLength: uniqueNarrativeText.length
-    })
-  : { score: 0, indexable: false };
-
-const shouldNoindex = isNotFound || !qualityResult.indexable;
+// Manual whitelist gating: only PINs explicitly listed in data/indexable_pins.json are indexable
+const shouldNoindex = isNotFound || !isWhitelistedPincode(pincode!);
 
 // Unique 150-160 character meta description generated strictly from data
 function buildMetaDescription(): string {
   if (!data) return `PIN code ${pincode || ''} was not found in the MyPincodes.in Indian postal directory. Search verified 6-digit PIN codes across India.`;
-  const raw = `${pincode} (${primaryArea}) in ${data.district}, ${data.state}: ${processedOffices.length} post office(s) (${networkSummaryText}) under ${data.division}, ${data.circle}.`;
+  const raw = `${pincode} (${locationLine}): ${processedOffices.length} post office(s) (${networkSummaryText}) under ${data.division}, ${data.circle}.`;
   if (raw.length <= 160) return raw;
   return raw.slice(0, 157).trimEnd() + '...';
 }
 
 const pageTitle = data
-  ? `${pincode} PIN Code (${primaryArea}), ${data.district}, ${data.state} | MyPincodes.in`
+  ? `${pincode} PIN Code — ${locationLine} | MyPincodes.in`
   : `PIN Code ${pincode || ''} Not Found (404) - MyPincodes.in`;
 
 const pageDesc = buildMetaDescription();
@@ -227,7 +242,7 @@ const breadcrumbSchema = data
 const placeSchema = data
   ? {
       '@type': 'Place',
-      name: `${pincode} PIN Code - ${primaryArea}, ${data.district}, ${data.state}`,
+      name: `${pincode} PIN Code - ${locationLine}`,
       address: {
         '@type': 'PostalAddress',
         postalCode: pincode,
@@ -338,7 +353,7 @@ const combinedSchema = data
               <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight font-mono text-white flex flex-wrap items-center gap-3">
                 <span>{pincode}</span>
                 <span class="text-base sm:text-lg font-sans font-normal text-slate-300">
-                  ({primaryArea}, {data!.district}, {data!.state})
+                  ({locationLine})
                 </span>
               </h1>
               <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
@@ -391,29 +406,35 @@ const combinedSchema = data
             </div>
 
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="text-xs font-bold uppercase text-slate-500">To District HQ</div>
+              <div class="text-xs font-bold uppercase text-slate-500">District Jurisdiction</div>
               <div class="text-base font-extrabold text-brand-700 mt-1">
-                {distancesInfo?.distanceToDistrictKm != null
-                  ? `${distancesInfo.distanceToDistrictKm} km`
-                  : 'Distance unavailable'}
+                {distancesInfo?.inDistrictHqTown
+                  ? 'Located in HQ town'
+                  : distancesInfo?.distanceToDistrictKm != null
+                    ? `${distancesInfo.distanceToDistrictKm} km to HQ`
+                    : `${data!.district}`}
               </div>
               <div class="text-[11px] text-slate-500 mt-0.5 truncate">
-                {distancesInfo?.districtHqPin ? (
+                {distancesInfo?.inDistrictHqTown ? (
+                  <span>{data!.district} Headquarters City</span>
+                ) : distancesInfo?.distanceToDistrictKm != null && distancesInfo?.districtHqPin ? (
                   <a href={`/pincode/${distancesInfo.districtHqPin}`} class="hover:underline text-brand-600">
                     {distancesInfo.districtHqName} ({distancesInfo.districtHqPin})
                   </a>
                 ) : (
-                  distancesInfo?.districtHqName
+                  <span>{data!.state}</span>
                 )}
               </div>
             </div>
 
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="text-xs font-bold uppercase text-slate-500">To State Capital</div>
+              <div class="text-xs font-bold uppercase text-slate-500">State Capital</div>
               <div class="text-base font-extrabold text-emerald-700 mt-1">
-                {distancesInfo?.distanceToCapitalKm != null
-                  ? `${distancesInfo.distanceToCapitalKm.toLocaleString('en-IN')} km`
-                  : 'Distance unavailable'}
+                {distancesInfo?.inStateCapital
+                  ? 'Located in the state capital'
+                  : distancesInfo?.distanceToCapitalKm != null
+                    ? `${distancesInfo.distanceToCapitalKm.toLocaleString('en-IN')} km`
+                    : 'Distance unavailable'}
               </div>
               <div class="text-[11px] text-slate-500 mt-0.5">
                 {distancesInfo?.stateCapitalName || data!.state}
@@ -585,7 +606,7 @@ const combinedSchema = data
               Estimate Speed Post Rate to {pincode}
             </h2>
             <p class="text-xs text-slate-500">
-              Calculate indicative domestic parcel rates to {primaryArea}, {data!.district}, {data!.state}.
+              Calculate indicative domestic parcel rates to {locationLine}.
             </p>
           </div>
           <SpeedPostCalculator defaultDestPin={pincode} showPromptUntilCalculated={true} />

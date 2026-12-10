@@ -1,18 +1,18 @@
 import type { APIRoute } from 'astro';
-import { getAllStates, getAllDistricts, getIndexablePincodes } from '../utils/postalData';
+import { getIndexablePincodes } from '../utils/postalData';
 
 export const prerender = true;
 
 const DATASET_LASTMOD = '2026-10-23';
-const EDITORIAL_LASTMOD = '2026-12-05';
+const EDITORIAL_LASTMOD = '2026-12-09';
 const MAX_URLS_PER_SITEMAP = 50000;
 
 export const GET: APIRoute = async ({ url }) => {
   const baseUrl = 'https://www.mypincodes.in';
-  const states = getAllStates();
-  const districts = getAllDistricts();
   const indexablePincodes = getIndexablePincodes();
 
+  // Only verified, non-noindex editorial, calculator, postal guide, and whitelisted PIN pages belong in sitemap.xml.
+  // Finance guides (SSY, POMIS, SCSS, PPF vs NSC), state/district directories (<150 unique words), and non-whitelisted PINs are marked noindex and excluded.
   const staticPages = [
     { url: '', priority: '1.0', changefreq: 'weekly', lastmod: EDITORIAL_LASTMOD },
     { url: '/speed-post-calculator', priority: '0.9', changefreq: 'monthly', lastmod: EDITORIAL_LASTMOD },
@@ -22,10 +22,6 @@ export const GET: APIRoute = async ({ url }) => {
     { url: '/address-formatter', priority: '0.9', changefreq: 'monthly', lastmod: EDITORIAL_LASTMOD },
     { url: '/distance-calculator', priority: '0.9', changefreq: 'monthly', lastmod: EDITORIAL_LASTMOD },
     { url: '/guides', priority: '0.9', changefreq: 'weekly', lastmod: EDITORIAL_LASTMOD },
-    { url: '/guides/sukanya-samriddhi-yojana-ssy-guide-2026', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-29' },
-    { url: '/guides/post-office-monthly-income-scheme-pomis-guide', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-29' },
-    { url: '/guides/senior-citizen-savings-scheme-scss-guide-2026', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-29' },
-    { url: '/guides/public-provident-fund-vs-national-savings-certificate', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-29' },
     { url: '/guides/india-post-international-shipping-customs-guide', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-29' },
     { url: '/guides/india-post-payments-bank-ippb-doorstep-banking', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-29' },
     { url: '/guides/speed-post-lost-parcel-compensation-claims-process', priority: '0.8', changefreq: 'monthly', lastmod: '2026-11-29' },
@@ -51,24 +47,6 @@ export const GET: APIRoute = async ({ url }) => {
       lastmod: page.lastmod,
       changefreq: page.changefreq,
       priority: page.priority
-    });
-  }
-
-  for (const st of states) {
-    allEntries.push({
-      loc: `${baseUrl}/state/${st.slug}`,
-      lastmod: DATASET_LASTMOD,
-      changefreq: 'monthly',
-      priority: '0.8'
-    });
-  }
-
-  for (const d of districts) {
-    allEntries.push({
-      loc: `${baseUrl}/district/${d.stateSlug}/${d.slug}`,
-      lastmod: DATASET_LASTMOD,
-      changefreq: 'monthly',
-      priority: '0.7'
     });
   }
 
