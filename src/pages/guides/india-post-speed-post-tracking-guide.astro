@@ -151,11 +151,80 @@ const articleSchema = {
       </div>
     </section>
 
+    <!-- Section 4: Decoding Tracking Statuses & Troubleshooting Stuck Parcels -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">Decoding Tracking Statuses &amp; Troubleshooting Stuck Consignments</h2>
+      <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+        Seeing no movement for 48 hours does not automatically mean your package is lost. Here is what India Post's tracking statuses actually mean and what action to take when a parcel stalls:
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-100 text-slate-800">
+              <th class="p-3 border border-slate-200">Tracking Status</th>
+              <th class="p-3 border border-slate-200">What It Means</th>
+              <th class="p-3 border border-slate-200">Recommended Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr>
+              <td class="p-3 border border-slate-200 font-semibold">Item Bagged / Item Dispatched</td>
+              <td class="p-3 border border-slate-200">Sealed inside a physical mail bag moving by air, rail, or road between NSH sorting hubs.</td>
+              <td class="p-3 border border-slate-200">Normal transit delay; wait 24–72 hours for arrival scan at the destination sorting hub (ICH/NSH).</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 font-semibold">Item On Hold / Missent</td>
+              <td class="p-3 border border-slate-200">Article landed at the wrong delivery PIN office due to illegible PIN digits or hub sorting error.</td>
+              <td class="p-3 border border-slate-200">Usually automatically re-bagged within 1–2 working days. File a web inquiry if frozen > 3 days.</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 font-semibold">Door Locked / Intimation Served</td>
+              <td class="p-3 border border-slate-200">Postman attempted delivery when nobody answered, and left a collection slip or held parcel at the post office.</td>
+              <td class="p-3 border border-slate-200">Visit the delivery Post Office within 7 days carrying original Govt Photo ID + consignment number before it returns to sender.</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-slate-200 font-semibold">Insufficient Address / Beat Change</td>
+              <td class="p-3 border border-slate-200">House number, landmark, or local PIN suffix didn't match the carrier's delivery route.</td>
+              <td class="p-3 border border-slate-200">Call <code>1800 266 6868</code> or visit the destination delivery Post Office immediately with ID before RTS dispatch.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="text-lg font-bold text-slate-900 pt-2">Why "Consignment Details Not Found" Appears</h3>
+      <ul class="list-disc list-inside space-y-1.5 text-sm text-slate-700">
+        <li><strong>Counter Sync Delay:</strong> Rural Branch Offices (B.O.) or late-evening counter bookings sometimes upload barcode batches next morning when synced with parent Sub Offices.</li>
+        <li><strong>Typing O vs 0 or Invalid Prefix:</strong> Ensure no extra spaces exist around the 13 characters (for example, `EE123456789IN`, two letters + 9 digits + `IN`).</li>
+        <li><strong>Tracking Window Expiry:</strong> India Post archives old domestic tracking logs automatically after approximately 90 to 120 days from delivery.</li>
+      </ul>
+    </section>
+
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">Frequently Asked Questions</h2>
+      <div class="space-y-3 divide-y divide-slate-100 text-sm">
+        <div class="pt-3 first:pt-0">
+          <h3 class="font-bold text-slate-900">Can I track ordinary unregistered letters or postcards online?</h3>
+          <p class="text-slate-600 mt-1">No. Ordinary mail without a 13-digit barcode receipt cannot be tracked digitally. Only barcoded services such as Speed Post (`EE`/`EM`), Registered Post (`RE`/`RL`), Insured Articles, e-Money Orders, and Registered Parcels show step-by-step scans.</p>
+        </div>
+        <div class="pt-3">
+          <h3 class="font-bold text-slate-900">How long does a delivery Post Office hold an unclaimed parcel?</h3>
+          <p class="text-slate-600 mt-1">Usually <strong>7 days</strong> from first intimation/attempted delivery (up to 7–15 days depending on domestic vs international customs mail rules) before initiating Return to Sender (RTS).</p>
+        </div>
+        <div class="pt-3">
+          <h3 class="font-bold text-slate-900">How do I track an international parcel entering India from abroad?</h3>
+          <p class="text-slate-600 mt-1">Enter the foreign postal operator's 13-character UPU tracking code (ending in <code>US</code>, <code>GB</code>, <code>AE</code>, <code>CA</code>, etc.) directly into India Post's tracking portal once the bag clears Foreign Post Office (FPO) customs in Mumbai, Delhi, Chennai, or Kolkata.</p>
+        </div>
+        <div class="pt-3">
+          <h3 class="font-bold text-slate-900">What if a parcel shows "Item Delivered" but I did not receive it?</h3>
+          <p class="text-slate-600 mt-1">Check first with neighbors, building security, or your family members, as postmen log delivery on the beat device at handoff. If missing, contact the delivery Post Office immediately using our <a href="/guides/india-post-complaints-customer-care-guide" class="text-brand-600 underline font-medium">Complaint &amp; Redressal Guide</a>.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- Call to Actions -->
     <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
       <div>
         <h3 class="text-lg font-bold text-white">Need to calculate Speed Post shipping cost?</h3>
-        <p class="text-xs text-slate-400 mt-1">Check official domestic tariffs by weight slabs and distance tiers with 18% GST.</p>
+        <p class="text-xs text-slate-400 mt-1">Check published India Post tariffs by weight slabs and distance tiers with 18% GST.</p>
       </div>
       <a href="/speed-post-calculator" class="px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-semibold text-xs uppercase tracking-wider transition-all whitespace-nowrap shadow-md">
         Open Rate Calculator →

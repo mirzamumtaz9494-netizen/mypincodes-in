@@ -16,6 +16,23 @@ if (!data) {
 }
 
 const primaryPlace = data?.places[0] || { name: data?.city || '', county: data?.county || '' };
+const countyText = data?.county ? `${data.county} County` : '';
+const stateSlug = data?.state ? data.state.toLowerCase().replace(/[^a-z0-9]+/g, '-') : '';
+const firstZipDigit = zipcode ? zipcode[0] : '';
+const usZoneMap: Record<string, string> = {
+  '0': 'Northeast States & Puerto Rico / US Virgin Islands (CT, MA, ME, NH, NJ, PR, RI, VT)',
+  '1': 'Mid-Atlantic Region (DE, NY, PA)',
+  '2': 'Capital & Atlantic Coast (DC, MD, NC, SC, VA, WV)',
+  '3': 'Southeast States (AL, FL, GA, MS, TN)',
+  '4': 'Great Lakes & Ohio Valley (IN, KY, MI, OH)',
+  '5': 'Upper Midwest (IA, MN, MT, ND, SD, WI)',
+  '6': 'Central Plains (IL, KS, MO, NE)',
+  '7': 'South Central (AR, LA, OK, TX)',
+  '8': 'Mountain West (AZ, CO, ID, NM, NV, UT, WY)',
+  '9': 'Pacific Coast, Alaska & Hawaii (AK, CA, HI, OR, WA)'
+};
+const usRegionLabel = usZoneMap[firstZipDigit] || 'United States Postal Service Delivery Zone';
+const placeNames = Array.from(new Set((data?.places || []).map((p) => p.name).filter(Boolean)));
 
 // Structured Data for Google Rich Snippets
 const schemaJson = data ? {
@@ -41,7 +58,7 @@ const schemaJson = data ? {
 
 <Layout 
   title={data ? `${zipcode} ZIP Code - ${data.city}, ${data.state} (${data.stateCode}) | USPS Rates & Info` : `ZIP Code ${zipcode || ''} Not Found - MyPincodes.in`}
-  description={data ? `Details for US ZIP code ${zipcode} in ${data.city}, ${data.county} County, ${data.state}. Calculate USPS Ground Advantage, Priority Mail rates, and format shipping labels.` : `ZIP code ${zipcode || ''} was not found.`}
+  description={data ? `Details for US ZIP code ${zipcode} in ${data.city}, ${countyText ? `${countyText}, ` : ''}${data.state}. Calculate USPS Ground Advantage, Priority Mail rates, and format shipping labels.` : `ZIP code ${zipcode || ''} was not found.`}
   canonical={data ? `https://www.mypincodes.in/us/zip/${zipcode}` : undefined}
   activePage="us"
   schemaJson={schemaJson}
@@ -84,7 +101,8 @@ const schemaJson = data ? {
             </span>
           </h1>
           <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl">
-            Located in {data.county} County, {data.state}. Covers {data.places.length} designated delivery area{data.places.length > 1 ? 's' : ''}.
+            {countyText ? `Located in ${countyText}, ${data.state}. ` : `Located in ${data.state}. `}
+            Covers {data.places.length} designated delivery area{data.places.length === 1 ? '' : 's'} within USPS Prefix Region {firstZipDigit}xxxx.
           </p>
         </div>
 
@@ -97,10 +115,12 @@ const schemaJson = data ? {
             <span class="text-slate-400">State:</span>
             <span class="font-semibold text-white">{data.state} ({data.stateCode})</span>
           </div>
-          <div class="flex justify-between gap-6">
-            <span class="text-slate-400">County:</span>
-            <span class="font-semibold text-white">{data.county || 'N/A'}</span>
-          </div>
+          {countyText && (
+            <div class="flex justify-between gap-6">
+              <span class="text-slate-400">County:</span>
+              <span class="font-semibold text-white">{countyText}</span>
+            </div>
+          )}
           {primaryPlace.lat && primaryPlace.lng && (
             <div class="flex justify-between gap-6">
               <span class="text-slate-400">Coordinates:</span>
@@ -120,6 +140,27 @@ const schemaJson = data ? {
   </div>
 
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+
+    <!-- Postal Overview & International Context -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold text-slate-900">USPS Delivery Overview for ZIP {zipcode} ({data.city}, {data.stateCode})</h2>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        USPS ZIP code <strong>{zipcode}</strong> serves <strong>{placeNames.join(', ') || data.city}</strong> in {countyText ? `${countyText}, ` : ''}{data.state} ({data.stateCode}). Under the United States Postal Service Zone Improvement Plan numbering system, the leading digit <strong>{firstZipDigit}</strong> assigns mail to the <strong>{usRegionLabel}</strong>, while digits 2 and 3 (<code>{zipcode!.slice(0, 3)}</code>) identify the regional Sectional Center Facility (SCF) sorting hub.
+      </p>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        If you are dispatching international parcels from India to <strong>{data.city}, {data.stateCode} {zipcode}</strong> via India Post EMS Speed Post or Registered Air Parcel, verify the recipient's 5-digit ZIP code, write <strong>UNITED STATES OF AMERICA</strong> in uppercase on the final address line, and attach completed <a href="/guides/india-post-international-shipping-customs-guide" class="text-blue-600 underline font-medium">CN22/CN23 customs declarations</a>.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-1">
+        {stateSlug && (
+          <a href={`/us/state/${stateSlug}`} class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold">
+            Browse {data.state} ZIP Directory →
+          </a>
+        )}
+        <a href="/international-postage-calculator" class="px-3.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold">
+          Estimate India to USA Postage →
+        </a>
+      </div>
+    </section>
     
     <!-- Pre-filled USPS Postage Calculator -->
     <div>

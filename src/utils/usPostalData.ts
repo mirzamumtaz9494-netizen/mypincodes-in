@@ -36,6 +36,32 @@ export function getUSStateByCode(code: string): USStateSummary | undefined {
   return (usStatesList as USStateSummary[]).find((s) => s.code.toUpperCase() === code.toUpperCase());
 }
 
+function cleanUSField(val: string | null | undefined, fallback = ''): string {
+  const s = (val || '').trim();
+  if (!s || /^(na|n\/a|null|undefined|none)$/i.test(s)) return fallback;
+  return s;
+}
+
+function sanitizeUSZipDetails(raw: USZipDetails): USZipDetails {
+  const city = cleanUSField(raw.city, `ZIP ${raw.zip}`);
+  const stateCode = cleanUSField(raw.stateCode, '');
+  const stateFallback = stateCode ? getUSStateByCode(stateCode)?.name || stateCode : 'United States';
+  const state = cleanUSField(raw.state, stateFallback);
+  const county = cleanUSField(raw.county, '');
+  return {
+    zip: raw.zip,
+    city,
+    state,
+    stateCode,
+    county,
+    places: (raw.places || []).map((pl) => ({
+      ...pl,
+      name: cleanUSField(pl.name, city),
+      county: cleanUSField(pl.county, county)
+    }))
+  };
+}
+
 // In-memory cache for loaded US prefix files
 const usPrefixCache: Map<string, Record<string, USZipDetails>> = new Map();
 
@@ -48,14 +74,14 @@ export async function getUSZipData(zip: string): Promise<USZipDetails | null> {
 
   if (usPrefixCache.has(prefix)) {
     const chunk = usPrefixCache.get(prefix)!;
-    return chunk[zip] || null;
+    return chunk[zip] ? sanitizeUSZipDetails(chunk[zip]) : null;
   }
 
   try {
     const data = await import(`../data/us/zipcodes/${prefix}.json`);
     const chunk = (data.default || data) as Record<string, USZipDetails>;
     usPrefixCache.set(prefix, chunk);
-    return chunk[zip] || null;
+    return chunk[zip] ? sanitizeUSZipDetails(chunk[zip]) : null;
   } catch (error) {
     console.error(`Failed to load US prefix chunk for ${prefix}`, error);
     return null;

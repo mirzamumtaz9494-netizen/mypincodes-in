@@ -1,0 +1,190 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+
+export const prerender = true;
+
+const canonical = 'https://www.mypincodes.in/guides/how-to-change-address-redirect-mail-india-post';
+const headline = 'How to Change Address or Redirect Mail/Parcels with India Post';
+const subtitle = 'Practical guide to registering Standing Instructions for inland mail redirection, updating KYC addresses on Post Office Savings & IPPB accounts, and handling in-transit Speed Post parcels.';
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline,
+  description: subtitle,
+  datePublished: '2026-12-16',
+  dateModified: '2026-12-16',
+  author: { '@type': 'Organization', name: 'Teqdeepseek Management' },
+  publisher: { '@type': 'Organization', name: 'MyPincodes.in', url: 'https://www.mypincodes.in' }
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Can I redirect ordinary letters and parcels when moving to a new PIN code in India?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. By submitting a written Change of Address / Mail Redirection request to the Postmaster of the delivery Post Office serving your old PIN code, inland postal articles can be redirected to your new domestic address for a temporary transition window, usually valid up to 3 months.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'Can I change the delivery address of a Speed Post parcel after it has been booked?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Generally, once a Speed Post or Registered Post consignment is dispatched into the sorting network, the sender cannot edit the destination address online. If the recipient is unavailable or moved, the article is returned to the sender address unless a valid redirection instruction exists at the destination delivery office.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'How do I update my address in an India Post Savings or PPF account?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Visit your Home Post Office or nearest Core Banking Solution (CBS) Post Office with your passbook, original and self-attested KYC proof (such as Aadhaar Card or Passport showing the new PIN code), and submit a Customer Information File (CIF) / KYC modification form.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'Can India Post update my Aadhaar address or PIN code at my local post office?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Thousands of Post Office Aadhaar Seva Kendras and India Post Payments Bank (IPPB) mobile/address facilities allow residents to submit demographic address updates with valid supporting proof, and mobile number linking via postmen in eligible service areas.'
+      }
+    }
+  ]
+};
+
+const toc = [
+  { id: 'overview', label: 'Three Scenarios for Address & Mail Changes' },
+  { id: 'mail-redirection', label: '1. Standing Instructions for Mail Redirection' },
+  { id: 'intransit-parcels', label: '2. In-Transit Speed Post & Registered Parcels' },
+  { id: 'cbs-kyc-transfer', label: '3. Post Office Savings (CBS / CIF) Address & Branch Transfer' },
+  { id: 'aadhaar-ippb', label: '4. Updating Aadhaar Address Through Post Offices' },
+  { id: 'checklist', label: 'Documents & Moving Checklist' },
+  { id: 'faqs', label: 'Frequently Asked Questions' }
+];
+
+const sources = [
+  { label: 'India Post — Inland Post Redirection & Recall Rules (Post Office Guide)', url: 'https://www.indiapost.gov.in' },
+  { label: 'India Post — Post Office Savings Bank & Account Transfer Forms', url: 'https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx' },
+  { label: 'India Post Payments Bank (IPPB) — Aadhaar & Doorstep Services', url: 'https://www.ippbonline.com' }
+];
+
+const relatedGuides = [
+  { title: 'How to Track India Post Parcels & Fix Stuck Consignments', slug: '/guides/india-post-speed-post-tracking-guide', tag: 'Tracking' },
+  { title: 'How Indian PIN Codes Work (6-Digit Hierarchy)', slug: '/guides/how-pincode-system-works-india', tag: 'PIN System' },
+  { title: 'Courier & Address Formatting Guidelines', slug: '/guides/courier-address-packaging-guidelines', tag: 'Addressing' },
+  { title: 'Format Verified Address Labels', slug: '/address-formatter', tag: 'Free Tool' }
+];
+---
+
+<GuideLayout
+  title="How to Change Address or Redirect Mail/Parcels with India Post"
+  description="Step-by-step guide to registering mail redirection at your old Post Office, updating Savings/PPF KYC addresses across PIN codes, and handling in-transit parcels."
+  canonical={canonical}
+  headline={headline}
+  subtitle={subtitle}
+  category="Postal Operations & Moving Guide"
+  readTime="8 min read"
+  lastReviewed="December 2026"
+  toc={toc}
+  sources={sources}
+  relatedGuides={relatedGuides}
+  schemaJson={[articleSchema, faqSchema]}
+>
+  <section id="overview" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+    <h2 class="text-2xl font-bold text-slate-900">1. Overview: Moving Homes vs. Redirecting Active Parcels</h2>
+    <p class="text-slate-600 text-sm sm:text-base">
+      When relocating to a new house, hostel, or commercial office in India, people often assume a single online click forwards all postal letters, bank debit cards, passports, and government notices to the new PIN code. Under India Post operating procedures, however, <strong>physical mail redirection</strong>, <strong>active parcel recall/rerouting</strong>, and <strong>financial account KYC updates</strong> follow distinct workflows.
+    </p>
+    <p class="text-slate-600 text-sm sm:text-base">
+      Knowing which Post Office counter owns each action prevents critical cheques, PAN cards, or Speed Post packets from sitting unclaimed or bouncing back to the sender as <em>"Addressee Left Without Instructions"</em>.
+    </p>
+  </section>
+
+  <section id="mail-redirection" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+    <h2 class="text-2xl font-bold text-slate-900">2. Registering Standing Instructions for Mail Redirection</h2>
+    <p class="text-slate-600 text-sm sm:text-base">
+      Under the Post Office Guide rules, residents moving permanently or temporarily to another Indian PIN code can leave formal written redirection instructions:
+    </p>
+    <ol class="list-decimal list-inside space-y-2 text-sm text-slate-700">
+      <li><strong>Identify Your Old Delivery Post Office:</strong> Use our <a href="/" class="text-brand-600 underline font-semibold">PIN Code Finder</a> to identify the exact Sub Office (S.O) or Head Office (H.O) responsible for deliveries in your previous locality. Note that non-delivery counter offices forward delivery queries to their linked parent Delivery Office.</li>
+      <li><strong>Submit Written Application to the Postmaster:</strong> Write an address-change application addressed to the Sub-Postmaster / Head Postmaster containing your full name, old address, new domestic address with the exact 6-digit destination PIN code, mobile number, and duration.</li>
+      <li><strong>Attach Identity Proof:</strong> Provide a self-attested copy of valid photo ID (Aadhaar, Voter ID, Passport, or Driving Licence) and carry the original for counter verification. If redirecting family or corporate mail, attach signed authorization from each adult recipient or authorized signatory.</li>
+      <li><strong>Know the Validity &amp; Redirection Fee Rules:</strong> Standard redirection instructions remain valid for a limited transitional period (commonly <strong>up to 3 months</strong>). Ordinary inland unregistered letters and postcards are generally redirected free of charge across India. However, heavy inland registered parcels may incur secondary redirection postage (typically half the prepaid parcel postage rate) unless redirected within the same local postal town/delivery area.</li>
+    </ol>
+  </section>
+
+  <section id="intransit-parcels" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+    <h2 class="text-2xl font-bold text-slate-900">3. Handling In-Transit Speed Post &amp; Urgent Parcels</h2>
+    <p class="text-slate-600 text-sm sm:text-base">
+      What if an e-commerce seller, university, or family member already posted a parcel to your old PIN code without standing redirection in place?
+    </p>
+    <ul class="list-disc list-inside space-y-2 text-sm text-slate-700">
+      <li><strong>No Self-Service Web Rerouting:</strong> Unlike some private courier apps that permit live OTP-based address edits mid-transit, India Post sorting hubs (NSH/ICH) route bags strictly by the printed 6-digit PIN barcode.</li>
+      <li><strong>Visit the Destination Delivery Post Office Immediately:</strong> Track the 13-digit consignment ID (e.g., <code>EE123456789IN</code>). Once status shows <em>"Item Received"</em> at the destination delivery office, call or visit that office immediately with ID proof and the original booking receipt copy before the article is marked for Return to Sender (RTS).</li>
+      <li><strong>Sender Recall Procedure:</strong> Only the original sender may formally apply for article recall or interception at the originating booking post office (producing the original booking slip, ID proof, and prescribed recall fee) prior to delivery.</li>
+      <li><strong>Passport / Bank Security Envelopes:</strong> Note that certain sensitive government documents (passports, voter cards, bank PIN mailers carrying explicit <em>"Do Not Redirect / Deliver Strictly at Printed Address"</em> envelopes) cannot be redirected to a new PIN code by the postman and are automatically returned to the issuing authority.</li>
+    </ul>
+  </section>
+
+  <section id="cbs-kyc-transfer" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+    <h2 class="text-2xl font-bold text-slate-900">4. Updating Post Office Savings (POSA / PPF / SSY) Address &amp; Branch</h2>
+    <p class="text-slate-600 text-sm sm:text-base">
+      Almost all Departmental Head and Sub Post Offices now operate on a unified <strong>Core Banking Solution (CBS)</strong> platform. Changing your residential address or transferring your passbook branch requires two straightforward steps:
+    </p>
+    <ul class="list-disc list-inside space-y-2 text-sm text-slate-700">
+      <li><strong>CIF / KYC Address Modification:</strong> Submit the standard KYC Updation Form (with your Customer Information File / CIF ID, updated address proof showing your new PIN code, PAN copy, and passbook) at your post office counter so all linked schemes (POSA, RD, TD, PPF, SSY, MIS) reflect the new mailing address.</li>
+      <li><strong>Free Account Transfer Across PIN Codes (Form SB-10(b)):</strong> If you want your home branch moved from one city to another (helpful for manual passbook printing or physical bond closures), submit an Account Transfer Application (SB-10(b) / prescribed scheme transfer form) at either the old or new CBS Post Office with original passbook/certificates and KYC documents.</li>
+    </ul>
+  </section>
+
+  <section id="aadhaar-ippb" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+    <h2 class="text-2xl font-bold text-slate-900">5. Updating Your Aadhaar Address at Post Office Centres</h2>
+    <p class="text-slate-600 text-sm sm:text-base">
+      Updating your official KYC address quickly stops future mail from reaching your former residence. India Post operates over 13,000 Aadhaar Enrolment &amp; Updation Centres inside Post Offices nationwide:
+    </p>
+    <ul class="list-disc list-inside space-y-1.5 text-sm text-slate-700">
+      <li>Carry original valid Proof of Address (PoA) recognized by UIDAI (such as bank statement, utility bill within 3 months, passport, or registered rent agreement containing your new 6-digit PIN code).</li>
+      <li>After biometric verification and prescribed UIDAI fee payment, keep the URN acknowledgment slip to track updated Aadhaar PVC dispatch to the new PIN code.</li>
+      <li>Once Aadhaar updates, use it to update your mobile bank, PAN, and Post Office CIF records simultaneously.</li>
+    </ul>
+  </section>
+
+  <section id="checklist" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+    <h2 class="text-2xl font-bold text-slate-900">6. Practical Address-Transition Checklist</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+        <div class="font-bold text-slate-900">2 Weeks Before Moving</div>
+        <ul class="list-disc list-inside space-y-1">
+          <li>Verify the new locality's exact 6-digit PIN code and Delivery Office name on <a href="/" class="text-brand-600 underline">MyPincodes.in</a>.</li>
+          <li>File Mail Redirection instructions at the old delivery Post Office.</li>
+          <li>Update default shipping profiles on e-commerce platforms and banks.</li>
+        </ul>
+      </div>
+      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+        <div class="font-bold text-slate-900">Week 1 After Moving</div>
+        <ul class="list-disc list-inside space-y-1">
+          <li>Update Aadhaar PoA at the nearest Post Office Aadhaar centre or myAadhaar portal.</li>
+          <li>Submit KYC / CIF address update &amp; optional branch transfer at your new CBS Post Office.</li>
+          <li>Generate standardized <a href="/address-formatter" class="text-brand-600 underline">4-line address labels</a> for future correspondence.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faqs" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+    <h2 class="text-2xl font-bold text-slate-900">Frequently Asked Questions</h2>
+    <div class="space-y-4 divide-y divide-slate-100">
+      {faqSchema.mainEntity.map((faq) => (
+        <div class="pt-4 first:pt-0">
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base">{faq.name}</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">{faq.acceptedAnswer.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</GuideLayout>

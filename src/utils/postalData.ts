@@ -492,6 +492,44 @@ export function getDistrictBySlugs(stateSlug: string, districtSlug: string): Dis
   );
 }
 
+export function cleanPostalAdminField(
+  raw: string | null | undefined,
+  fallback: string
+): string {
+  const s = (raw || '').trim();
+  if (!s) return fallback;
+  if (/^(na|n\/a|null|undefined|none|nil|-|divreportingcircle)$/i.test(s)) {
+    return fallback;
+  }
+  return s;
+}
+
+function sanitizePincodeDetails(raw: PincodeDetails): PincodeDetails {
+  const state = cleanPostalAdminField(raw.state, 'India');
+  const district = cleanPostalAdminField(raw.district, state);
+  const circle = cleanPostalAdminField(raw.circle, `${state} Circle`);
+  const division = cleanPostalAdminField(raw.division, `${district} Division`);
+  const rawRegion = (raw.region || '').trim();
+  const region = /^divreportingcircle$/i.test(rawRegion)
+    ? `${circle} (Direct Reporting)`
+    : cleanPostalAdminField(rawRegion, circle);
+
+  return {
+    ...raw,
+    state,
+    district,
+    circle,
+    division,
+    region,
+    offices: (raw.offices || []).map((off) => ({
+      ...off,
+      name: cleanPostalAdminField(off.name, 'Post Office'),
+      type: cleanPostalAdminField(off.type, 'BO'),
+      delivery: cleanPostalAdminField(off.delivery, '')
+    }))
+  };
+}
+
 // In-memory cache for loaded prefix files
 const prefixCache: Map<string, Record<string, PincodeDetails>> = new Map();
 
@@ -504,14 +542,14 @@ export async function getPincodeData(pin: string): Promise<PincodeDetails | null
 
   if (prefixCache.has(prefix)) {
     const chunk = prefixCache.get(prefix)!;
-    return chunk[pin] || null;
+    return chunk[pin] ? sanitizePincodeDetails(chunk[pin]) : null;
   }
 
   try {
     const data = await import(`../data/pincodes/${prefix}.json`);
     const chunk = (data.default || data) as Record<string, PincodeDetails>;
     prefixCache.set(prefix, chunk);
-    return chunk[pin] || null;
+    return chunk[pin] ? sanitizePincodeDetails(chunk[pin]) : null;
   } catch (error) {
     console.error(`Failed to load prefix chunk for ${prefix}`, error);
     return null;

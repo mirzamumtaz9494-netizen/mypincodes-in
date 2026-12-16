@@ -240,6 +240,50 @@ const articleSchema = {
       </div>
     </section>
 
+    <!-- Circle vs Division vs Region Hierarchy & FAQs -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">Postal Circles, Regions, Sorting Districts &amp; Worked PIN Examples</h2>
+      <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+        Every 6-digit Indian PIN code sits inside a four-tier administrative hierarchy: <strong>Postal Circle</strong> (23 circles nationwide roughly aligned to states/UTs), <strong>Postal Region</strong> (major sub-regions led by a Postmaster General), <strong>Postal Division</strong> (district-level management units), and individual <strong>Delivery Post Offices</strong>.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="font-mono font-bold text-brand-700">Example: 110001 (New Delhi)</div>
+          <p class="text-slate-600">Digit <code>1</code> = Northern Zone; <code>11</code> = Delhi Sub-Zone; <code>110</code> = New Delhi Sorting District; <code>001</code> = New Delhi GPO delivery unit.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="font-mono font-bold text-brand-700">Example: 400001 (Mumbai)</div>
+          <p class="text-slate-600">Digit <code>4</code> = Western Zone; <code>40</code> = Maharashtra Sub-Zone; <code>400</code> = Mumbai Metro Sorting District; <code>001</code> = Mumbai GPO (Fort area).</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="font-mono font-bold text-brand-700">Example: 500001 (Hyderabad)</div>
+          <p class="text-slate-600">Digit <code>5</code> = Southern Zone; <code>50</code> = Telangana Sub-Zone; <code>500</code> = Hyderabad Sorting District; <code>001</code> = Hyderabad GPO.</p>
+        </div>
+      </div>
+      <h3 class="text-lg font-bold text-slate-900 pt-2">Why Multiple Offices Share One 6-Digit PIN Code</h3>
+      <p class="text-slate-600 text-sm leading-relaxed">
+        In rural taluks and dense suburbs, a single 6-digit PIN code frequently covers one parent delivery Sub Office (S.O.) plus 5 to 25 nearby village Branch Offices (B.O.) or counter-only Sub Offices. Writing the exact post office / locality name alongside the 6-digit PIN code ensures the sorting hub bags your mail for the right delivery beat without manual re-sorting.
+      </p>
+    </section>
+
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900">Frequently Asked Questions</h2>
+      <div class="space-y-3 divide-y divide-slate-100 text-sm">
+        <div class="pt-3 first:pt-0">
+          <h3 class="font-bold text-slate-900">When were PIN codes introduced in India and by whom?</h3>
+          <p class="text-slate-600 mt-1">India Post introduced the 6-digit PIN code system on August 15, 1972, spearheaded by Shriram Bhikaji Velankar, an Additional Secretary in the Union Ministry of Communications, to eliminate confusion caused by duplicate village names and regional language scripts.</p>
+        </div>
+        <div class="pt-3">
+          <h3 class="font-bold text-slate-900">What is Postal Zone 9 (Army Postal Service)?</h3>
+          <p class="text-slate-600 mt-1">Unlike Zones 1 to 8 which map to physical states and territories, codes beginning with <code>9</code> (for example, 56 APO and 99 APO units) are reserved exclusively for the Army Postal Service (APS) serving Indian Armed Forces personnel.</p>
+        </div>
+        <div class="pt-3">
+          <h3 class="font-bold text-slate-900">Can two different states share the same 2-digit PIN prefix?</h3>
+          <p class="text-slate-600 mt-1">Yes, in smaller states or Union Territories bundled into one Postal Circle—such as Goa (`403xxx`) inside the Maharashtra/Goa grouping, or North Eastern states sharing `79xxxx` sub-prefixes.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- Bottom Action Cards -->
     <div class="bg-slate-100 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 border border-slate-200">
       <div>

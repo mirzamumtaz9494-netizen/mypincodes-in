@@ -1,0 +1,229 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+
+export const prerender = true;
+
+const canonical = 'https://www.mypincodes.in/guides/public-provident-fund-ppf-india-post-guide';
+const headline = 'Public Provident Fund (PPF) in India Post: Rules, Tax Benefits & Calculator Guide';
+const subtitle = 'A complete reference on opening and operating a 15-year Public Provident Fund account at India Post, including monthly interest rules, withdrawal limits, loans, and extension options.';
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline,
+  description: subtitle,
+  datePublished: '2026-12-16',
+  dateModified: '2026-12-16',
+  author: { '@type': 'Organization', name: 'Teqdeepseek Management' },
+  publisher: { '@type': 'Organization', name: 'MyPincodes.in', url: 'https://www.mypincodes.in' }
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'What is the minimum and maximum deposit allowed in an India Post PPF account?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'An active PPF account requires a minimum deposit of ₹500 per financial year and permits a maximum combined deposit of ₹1,50,000 per financial year across your own account and any minor account for which you act as guardian.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'Why is depositing before the 5th of every month recommended for PPF?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'PPF interest is computed monthly on the lowest balance recorded between the close of the 5th day and the end of that month. Deposits made on or before the 5th earn interest for that entire month, whereas deposits after the 5th start earning interest from the following month.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'When does a Public Provident Fund account mature and can it be extended?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'A PPF account matures after 15 full financial years excluding the year of opening. At maturity, the holder can withdraw the entire balance tax-free or extend the account in 5-year blocks either with or without fresh contributions.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'Is PPF maturity amount completely tax-free under Indian income tax rules?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Under the Exempt-Exempt-Exempt (EEE) classification, annual deposits qualify for deduction up to ₹1.5 Lakh under Section 80C (Old Tax Regime), annual accrued interest is tax-exempt, and the final maturity corpus is fully exempt from income tax.'
+      }
+    }
+  ]
+};
+
+const toc = [
+  { id: 'overview', label: 'How India Post PPF Works' },
+  { id: 'eligibility-deposits', label: 'Eligibility & Annual Deposit Rules' },
+  { id: 'interest-calculation', label: 'Interest Calculation & the 5th-of-Month Rule' },
+  { id: 'loans-withdrawals', label: 'Loans & Partial Withdrawals' },
+  { id: 'tax-maturity', label: 'EEE Tax Rules & 5-Year Extensions' },
+  { id: 'worked-example', label: '15-Year Worked Corpus Example' },
+  { id: 'faqs', label: 'Frequently Asked Questions' }
+];
+
+const sources = [
+  { label: 'India Post — Public Provident Fund (PPF) Scheme Guidelines', url: 'https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx' },
+  { label: 'National Savings Institute (Ministry of Finance) — PPF Rules', url: 'https://www.nsiindia.gov.in' },
+  { label: 'Department of Economic Affairs (Small Savings Notifications)', url: 'https://dea.gov.in' }
+];
+
+const relatedGuides = [
+  { title: 'NSC vs KVP: Complete Post Office Comparison', slug: '/guides/nsc-vs-kvp-post-office-schemes-comparison', tag: 'Tax & Savings' },
+  { title: 'Post Office RD & Time Deposit (TD) Explained', slug: '/guides/post-office-recurring-deposit-rd-time-deposit-td-guide', tag: 'Fixed Returns' },
+  { title: 'Post Office Savings Schemes Calculator', slug: '/post-office-schemes-calculator', tag: 'Interactive Tool' },
+  { title: 'How to Change Address or Transfer Post Office Account', slug: '/guides/how-to-change-address-redirect-mail-india-post', tag: 'Account Service' }
+];
+---
+
+<GuideLayout
+  title="Public Provident Fund (PPF) in India Post: Rules, Interest & Calculator Guide"
+  description="Complete guide to India Post PPF: eligibility, ₹500 to ₹1.5 Lakh deposit limits, 5th-of-month interest formula, loans, partial withdrawals, and 15-year maturity rules."
+  canonical={canonical}
+  headline={headline}
+  subtitle={subtitle}
+  category="Small Savings & Tax Planning"
+  readTime="9 min read"
+  lastReviewed="December 2026"
+  toc={toc}
+  sources={sources}
+  relatedGuides={relatedGuides}
+  schemaJson={[articleSchema, faqSchema]}
+>
+  <section id="overview" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+    <h2 class="text-2xl font-bold text-slate-900">1. How the India Post Public Provident Fund (PPF) Works</h2>
+    <p class="text-slate-600 text-sm sm:text-base">
+      The <strong>Public Provident Fund (PPF)</strong> is a long-term statutory savings scheme backed by the Government of India and offered at Head Post Offices and authorized Departmental Sub Post Offices across every state and district PIN code. Established under the Public Provident Fund Scheme rules, it combines sovereign capital safety with tax-free compounding over an initial lock-in period of <strong>15 complete financial years</strong>.
+    </p>
+    <p class="text-slate-600 text-sm sm:text-base">
+      Because balances are backed directly by the Central Government and protected from court attachment under any decree or order for debt or liability (with exceptions for statutory income tax dues), salaried employees, self-employed professionals, and conservative households frequently use India Post PPF accounts as a core retirement reserve.
+    </p>
+    <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs sm:text-sm text-amber-900">
+      <strong>Rate Check Notice:</strong> Quarterly PPF interest rates are announced by the Ministry of Finance every quarter (historically set around 7.1% p.a. compounded annually in recent quarters). Always confirm the active quarter rate at <a href="https://www.nsiindia.gov.in" target="_blank" rel="noopener noreferrer" class="underline font-semibold">nsiindia.gov.in</a> or <a href="/post-office-schemes-calculator" class="underline font-semibold">estimate scenarios in our Schemes Calculator</a>.
+    </div>
+  </section>
+
+  <section id="eligibility-deposits" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+    <h2 class="text-2xl font-bold text-slate-900">2. Eligibility &amp; Annual Deposit Limits</h2>
+    <ul class="list-disc list-inside space-y-2 text-sm text-slate-700">
+      <li><strong>Who Can Open an Account:</strong> Any resident Indian adult citizen can open a single PPF account in their own name. Guardians (father or mother) may also open one PPF account on behalf of a minor child or person of unsound mind.</li>
+      <li><strong>No Joint Accounts or NRIs:</strong> Joint ownership is not permitted in PPF, and Non-Resident Indians (NRIs) cannot open new accounts. If a resident holder later becomes an NRI, the existing account may continue until maturity on a non-repatriation basis without extension.</li>
+      <li><strong>Minimum Annual Deposit:</strong> <strong>₹500</strong> per financial year (April 1 to March 31). Failing to deposit ₹500 in any financial year marks the account <em>discontinued</em>, requiring a ₹50 default fee per missed year plus ₹500 arrear deposit per year to reactivate.</li>
+      <li><strong>Maximum Annual Deposit:</strong> <strong>₹1,50,000</strong> per financial year across all deposits made in lump sum or multiple installments. Crucially, the ₹1.5 Lakh ceiling applies jointly to a guardian's own account and any minor's account under their guardianship.</li>
+      <li><strong>Account Transfers Across PIN Codes:</strong> If you relocate to a different city, an India Post PPF passbook can be transferred free of charge between any two Departmental Post Offices or even from India Post to an authorized public/private bank branch.</li>
+    </ul>
+  </section>
+
+  <section id="interest-calculation" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+    <h2 class="text-2xl font-bold text-slate-900">3. Interest Calculation &amp; the 5th-of-Month Rule</h2>
+    <p class="text-slate-600 text-sm sm:text-base">
+      Understanding how India Post calculates PPF interest can noticeably improve your long-term maturity corpus without investing an extra rupee. While interest is credited to your account once a year on <strong>March 31</strong>, it is calculated every single month using a strict rule:
+    </p>
+    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 font-mono text-xs sm:text-sm text-slate-800">
+      Monthly PPF Interest = (Lowest Balance between Close of 5th Day and Last Day of Month) × (Annual Rate / 12)
+    </div>
+    <h3 class="text-lg font-bold text-slate-900 pt-2">Practical Examples of Timing Your Deposit</h3>
+    <ul class="list-disc list-inside space-y-2 text-sm text-slate-700">
+      <li><strong>Scenario A (Lump Sum by April 5):</strong> If you deposit ₹1,50,000 on April 3, that entire ₹1,50,000 earns interest for all 12 months of the financial year (April through March).</li>
+      <li><strong>Scenario B (Deposit on April 10):</strong> If you deposit ₹1,50,000 on April 10, your lowest balance between April 5 and April 30 was zero (for that fresh deposit), meaning you forfeit an entire month's interest for April and only earn for 11 months.</li>
+      <li><strong>Scenario C (Monthly SIP Habit):</strong> When contributing monthly (for example ₹12,500 per month), schedule transfers between the 1st and 4th of each month—accounting for NEFT/cheque clearing delays so the credit reflects on or before the 5th.</li>
+    </ul>
+  </section>
+
+  <section id="loans-withdrawals" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+    <h2 class="text-2xl font-bold text-slate-900">4. Loans, Partial Withdrawals &amp; Premature Closure</h2>
+    <p class="text-slate-600 text-sm sm:text-base">
+      Although PPF carries a 15-year statutory maturity horizon, limited liquidity facilities exist during emergencies:
+    </p>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead>
+          <tr class="bg-slate-100 text-slate-800">
+            <th class="p-3 border border-slate-200">Facility</th>
+            <th class="p-3 border border-slate-200">Eligible Window</th>
+            <th class="p-3 border border-slate-200">Allowed Amount &amp; Key Terms</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200">
+          <tr>
+            <td class="p-3 border border-slate-200 font-semibold">Loan Against PPF</td>
+            <td class="p-3 border border-slate-200">From 3rd FY up to 6th FY</td>
+            <td class="p-3 border border-slate-200">Up to 25% of balance at the end of the 2nd preceding financial year. Repay principal within 36 months; interest charged is 1% above the prevailing PPF rate.</td>
+          </tr>
+          <tr>
+            <td class="p-3 border border-slate-200 font-semibold">Partial Withdrawal</td>
+            <td class="p-3 border border-slate-200">From 7th FY onwards</td>
+            <td class="p-3 border border-slate-200">One withdrawal per FY up to 50% of the balance at the end of the 4th preceding year or immediate preceding year, whichever is lower. Tax-free.</td>
+          </tr>
+          <tr>
+            <td class="p-3 border border-slate-200 font-semibold">Premature Closure</td>
+            <td class="p-3 border border-slate-200">After 5 complete FYs</td>
+            <td class="p-3 border border-slate-200">Allowed only for specified life-threatening medical treatment, higher education of holder/children, or residency change—subject to 1% interest penalty from inception.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tax-maturity" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+    <h2 class="text-2xl font-bold text-slate-900">5. EEE Tax Benefits &amp; Post-Maturity Extension Options</h2>
+    <p class="text-slate-600 text-sm sm:text-base">
+      PPF enjoys rare <strong>Exempt-Exempt-Exempt (EEE)</strong> status under Indian tax law:
+    </p>
+    <ul class="list-disc list-inside space-y-2 text-sm text-slate-700">
+      <li><strong>Contribution Stage:</strong> Deductions up to ₹1,50,000 per financial year under Section 80C when filing under the Old Tax Regime.</li>
+      <li><strong>Accumulation Stage:</strong> Annual compound interest credited each March 31 is completely tax-exempt with zero TDS (Tax Deducted at Source).</li>
+      <li><strong>Withdrawal Stage:</strong> Full maturity proceeds and eligible partial withdrawals are tax-free in the hands of the subscriber (even if filing under the New Tax Regime in the year of maturity).</li>
+    </ul>
+    <h3 class="text-lg font-bold text-slate-900 pt-2">Three Choices After 15 Years</h3>
+    <ol class="list-decimal list-inside space-y-1.5 text-sm text-slate-700">
+      <li><strong>Full Closure:</strong> Submit Form-2/withdrawal request with passbook to collect the entire corpus tax-free.</li>
+      <li><strong>Extension Without Fresh Deposits:</strong> Default automatic mode—your existing corpus continues earning annual PPF interest tax-free, and you may make one withdrawal per financial year of any amount.</li>
+      <li><strong>Extension With Fresh Deposits (Form-4):</strong> Must be requested within 1 year of maturity; extends lock-in by 5-year blocks while continuing Section 80C eligible contributions and permitting withdrawals up to 60% of the balance at extension start.</li>
+    </ol>
+  </section>
+
+  <section id="worked-example" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+    <h2 class="text-2xl font-bold text-slate-900">6. Worked 15-Year PPF Compounding Example</h2>
+    <p class="text-slate-600 text-sm sm:text-base">
+      Suppose an investor deposits the maximum <strong>₹1,50,000</strong> annually before April 5 for 15 consecutive financial years at an illustrative constant rate of <strong>7.1% p.a.</strong> compounded yearly (actual returns depend on quarterly rates declared over those 15 years):
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+        <div class="text-xs font-semibold uppercase text-slate-500">Total Principal Invested</div>
+        <div class="text-xl font-extrabold text-slate-900 mt-1">₹22,50,000</div>
+        <div class="text-xs text-slate-500 mt-0.5">₹1.5 Lakh × 15 years</div>
+      </div>
+      <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+        <div class="text-xs font-semibold uppercase text-emerald-700">Illustrative Interest (@ 7.1%)</div>
+        <div class="text-xl font-extrabold text-emerald-800 mt-1">₹18,18,209</div>
+        <div class="text-xs text-emerald-700 mt-0.5">Zero tax &amp; zero TDS</div>
+      </div>
+      <div class="p-4 rounded-xl bg-brand-50 border border-brand-200">
+        <div class="text-xs font-semibold uppercase text-brand-700">Maturity Corpus (Yr 15)</div>
+        <div class="text-xl font-extrabold text-brand-800 mt-1">₹40,68,209</div>
+        <div class="text-xs text-brand-700 mt-0.5">Fully tax-exempt payout</div>
+      </div>
+    </div>
+    <p class="text-xs text-slate-500">
+      Try custom deposit sizes and tenure extensions interactively on the <a href="/post-office-schemes-calculator" class="text-brand-600 underline font-semibold">Post Office Small Savings Calculator</a>.
+    </p>
+  </section>
+
+  <section id="faqs" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+    <h2 class="text-2xl font-bold text-slate-900">Frequently Asked Questions</h2>
+    <div class="space-y-4 divide-y divide-slate-100">
+      {faqSchema.mainEntity.map((faq) => (
+        <div class="pt-4 first:pt-0">
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base">{faq.name}</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">{faq.acceptedAnswer.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</GuideLayout>

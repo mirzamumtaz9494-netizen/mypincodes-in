@@ -1,0 +1,219 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+
+export const prerender = true;
+
+const canonical = 'https://www.mypincodes.in/guides/post-office-recurring-deposit-rd-time-deposit-td-guide';
+const headline = 'Post Office Recurring Deposit (RD) & Time Deposit (TD) Schemes Explained';
+const subtitle = 'Compare monthly installment savings (5-Year RD) with fixed-tenure deposits (1, 2, 3 & 5-Year TD) at India Post: compounding, Section 80C rules, loans, and premature exit terms.';
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline,
+  description: subtitle,
+  datePublished: '2026-12-16',
+  dateModified: '2026-12-16',
+  author: { '@type': 'Organization', name: 'Teqdeepseek Management' },
+  publisher: { '@type': 'Organization', name: 'MyPincodes.in', url: 'https://www.mypincodes.in' }
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Which Post Office Time Deposit tenure qualifies for Section 80C income tax deduction?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Only the 5-Year Post Office Time Deposit (TD) qualifies for tax deduction under Section 80C up to ₹1.5 Lakh per financial year (Old Tax Regime). 1-Year, 2-Year, and 3-Year TDs and 5-Year RDs do not qualify for Section 80C deductions.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'How often is interest compounded in Post Office RD and TD accounts?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Both Post Office Recurring Deposit (RD) and Time Deposit (TD) compound interest quarterly. However, TD pays out the accumulated interest annually into the linked savings account, whereas RD accumulates and pays total maturity value at the end of 5 years.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'Can I take a loan or close a Post Office RD prematurely?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. After completing 12 monthly deposits (1 year), an RD holder can take a loan up to 50% of the credit balance. Premature closure of an RD is permitted after 3 years from opening, yielding the lower Post Office Savings Account interest rate.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'What happens if a monthly Post Office RD installment is paid late?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'A default fee of ₹1 per ₹100 denomination is charged for each defaulted month. If more than four consecutive defaults occur, the account becomes discontinued and must be revived within two months by clearing arrears and default fees.'
+      }
+    }
+  ]
+};
+
+const toc = [
+  { id: 'overview', label: 'RD vs Time Deposit Overview' },
+  { id: 'rd-rules', label: '5-Year Post Office RD Rules & Defaults' },
+  { id: 'td-rules', label: '1, 2, 3 & 5-Year Time Deposit Rules' },
+  { id: 'premature-exit', label: 'Premature Closure & Loan Provisions' },
+  { id: 'worked-examples', label: 'Worked RD & TD Calculation Examples' },
+  { id: 'faqs', label: 'Frequently Asked Questions' }
+];
+
+const sources = [
+  { label: 'India Post — Recurring Deposit (RD) & Time Deposit (TD) Rules', url: 'https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx' },
+  { label: 'National Savings Institute — Small Savings Deposit Tenures', url: 'https://www.nsiindia.gov.in' },
+  { label: 'Ministry of Finance (DEA) — Quarterly Small Savings Circulars', url: 'https://dea.gov.in' }
+];
+
+const relatedGuides = [
+  { title: 'NSC vs KVP: Complete Certificate Comparison', slug: '/guides/nsc-vs-kvp-post-office-schemes-comparison', tag: 'Fixed Income' },
+  { title: 'Public Provident Fund (PPF) India Post Guide', slug: '/guides/public-provident-fund-ppf-india-post-guide', tag: 'Tax-Free EEE' },
+  { title: 'Post Office Monthly Income Scheme (POMIS)', slug: '/guides/post-office-monthly-income-scheme-pomis-guide', tag: 'Monthly Cashflow' },
+  { title: 'India Post Savings Schemes Calculator', slug: '/post-office-schemes-calculator', tag: 'Interactive Tool' }
+];
+---
+
+<GuideLayout
+  title="Post Office Recurring Deposit (RD) & Time Deposit (TD) Schemes Explained"
+  description="Complete reference on India Post 5-Year RD and 1–5 Year Time Deposit (TD) schemes: quarterly compounding, Section 80C rules, default penalties, loans, and premature exit."
+  canonical={canonical}
+  headline={headline}
+  subtitle={subtitle}
+  category="Post Office Banking & Deposits"
+  readTime="9 min read"
+  lastReviewed="December 2026"
+  toc={toc}
+  sources={sources}
+  relatedGuides={relatedGuides}
+  schemaJson={[articleSchema, faqSchema]}
+>
+  <section id="overview" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+    <h2 class="text-2xl font-bold text-slate-900">1. Overview: Post Office RD vs. Post Office Time Deposit (TD)</h2>
+    <p class="text-slate-600 text-sm sm:text-base">
+      For Indian households seeking sovereign-guaranteed fixed returns comparable to bank Recurring Deposits (RDs) and Fixed Deposits (FDs), the Department of Posts administers two foundational retail products across nearly every Urban Sub Office and Rural Branch Office: the <strong>5-Year National Savings Recurring Deposit (RD)</strong> and the <strong>Post Office Time Deposit (TD)</strong>.
+    </p>
+    <p class="text-slate-600 text-sm sm:text-base">
+      The primary structural difference is how you fund them: an <strong>RD</strong> builds capital through disciplined monthly deposits starting as low as ₹100 per month over 60 months, while a <strong>TD</strong> puts a single lump sum (minimum ₹1,000) to work across flexible 1-year, 2-year, 3-year, or 5-year fixed maturities.
+    </p>
+  </section>
+
+  <section id="rd-rules" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+    <h2 class="text-2xl font-bold text-slate-900">2. Post Office Recurring Deposit (5-Year RD) Rules</h2>
+    <ul class="list-disc list-inside space-y-2 text-sm text-slate-700">
+      <li><strong>Tenure &amp; Minimum Monthly Deposit:</strong> Fixed <strong>5-year (60-month)</strong> term starting from ₹100 per month (and in multiples of ₹10 thereafter), with no upper cap.</li>
+      <li><strong>Monthly Due Dates:</strong> If opened between the 1st and 15th of a month, subsequent monthly installments are due by the 15th of each following month. Accounts opened from the 16th to month-end have due dates up to the last working day of each subsequent month.</li>
+      <li><strong>Rebate on Advance Deposits:</strong> Depositors who pay 6 or 12 installments in advance receive a small statutory rebate (e.g., ₹10 rebate per ₹100 denomination on 6-month advance payments, ₹40 on 12-month advance deposits).</li>
+      <li><strong>Default Fees &amp; Discontinuation:</strong> Late monthly deposits incur ₹1 per ₹100 denomination per defaulted month. More than 4 consecutive missed months marks the account <em>discontinued</em>, which can be revived within 2 months of the 4th default.</li>
+      <li><strong>5-Year Extension Option:</strong> Upon reaching 60 months, the holder may extend the RD for up to 5 additional years either by continuing monthly deposits or letting the maturity corpus sit idle at the original opening rate.</li>
+    </ul>
+  </section>
+
+  <section id="td-rules" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+    <h2 class="text-2xl font-bold text-slate-900">3. Post Office Time Deposit (1, 2, 3 &amp; 5-Year TD) Matrix</h2>
+    <p class="text-slate-600 text-sm sm:text-base">
+      Post Office Time Deposits operate like sovereign Fixed Deposits. Although interest is <strong>compounded quarterly</strong>, it is payable <strong>annually</strong> on the anniversary of deposit directly into the holder's linked Post Office Savings Account (POSA).
+    </p>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead>
+          <tr class="bg-slate-100 text-slate-800">
+            <th class="p-3 border border-slate-200">TD Tenure</th>
+            <th class="p-3 border border-slate-200">Illustrative Recent Rate*</th>
+            <th class="p-3 border border-slate-200">Section 80C Tax Deduction</th>
+            <th class="p-3 border border-slate-200">Compounding &amp; Payout</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200">
+          <tr>
+            <td class="p-3 border border-slate-200 font-semibold">1-Year TD</td>
+            <td class="p-3 border border-slate-200">6.9% p.a.</td>
+            <td class="p-3 border border-slate-200 text-slate-500">Not eligible</td>
+            <td class="p-3 border border-slate-200">Quarterly compounding, paid annually</td>
+          </tr>
+          <tr>
+            <td class="p-3 border border-slate-200 font-semibold">2-Year TD</td>
+            <td class="p-3 border border-slate-200">7.0% p.a.</td>
+            <td class="p-3 border border-slate-200 text-slate-500">Not eligible</td>
+            <td class="p-3 border border-slate-200">Quarterly compounding, paid annually</td>
+          </tr>
+          <tr>
+            <td class="p-3 border border-slate-200 font-semibold">3-Year TD</td>
+            <td class="p-3 border border-slate-200">7.1% p.a.</td>
+            <td class="p-3 border border-slate-200 text-slate-500">Not eligible</td>
+            <td class="p-3 border border-slate-200">Quarterly compounding, paid annually</td>
+          </tr>
+          <tr>
+            <td class="p-3 border border-slate-200 font-semibold">5-Year TD</td>
+            <td class="p-3 border border-slate-200">7.5% p.a.</td>
+            <td class="p-3 border border-slate-200 text-emerald-700 font-semibold">Eligible (up to ₹1.5L, Old Regime)</td>
+            <td class="p-3 border border-slate-200">Quarterly compounding, paid annually</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-xs text-slate-500">
+      *Interest rates shown reflect recent Ministry of Finance quarterly schedules; always confirm active quarter rates at <a href="https://www.nsiindia.gov.in" target="_blank" rel="noopener noreferrer" class="underline">nsiindia.gov.in</a> before opening an account.
+    </p>
+  </section>
+
+  <section id="premature-exit" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+    <h2 class="text-2xl font-bold text-slate-900">4. Loans &amp; Premature Encashment Penalties</h2>
+    <ul class="list-disc list-inside space-y-2 text-sm text-slate-700">
+      <li><strong>RD Loan Facility:</strong> After 12 consecutive monthly installments, up to 50% of the accumulated balance may be withdrawn once as a loan carrying interest at 2% above the RD rate.</li>
+      <li><strong>RD Premature Closure:</strong> Permitted only after 3 years from opening; interest is recalculated at the lower Post Office Savings Account (POSA) rate (4.0% p.a. historically).</li>
+      <li><strong>TD Lock-In &amp; Premature Closure:</strong> No TD can be closed within 6 months of deposit. Between 6 and 12 months, only POSA savings interest applies. After 1 year on a 2/3/5-year TD, interest is paid at 2% less than the rate applicable for the completed full years (however, recent rule revisions restrict 5-Year TD closure penalties—confirm at your local Post Office before liquidating).</li>
+      <li><strong>Taxability:</strong> Annual TD interest and maturity RD interest are taxable as <em>Income from Other Sources</em> according to your slab. Submit Form 15G/15H where applicable to avoid TDS if total annual interest across CBS accounts crosses statutory thresholds.</li>
+    </ul>
+  </section>
+
+  <section id="worked-examples" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+    <h2 class="text-2xl font-bold text-slate-900">5. Worked Maturity Illustrations</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+        <div class="text-xs font-bold uppercase text-brand-700">Example A: ₹5,000 / Month 5-Year RD (@ 6.7%)</div>
+        <div class="text-xl font-extrabold text-slate-900">≈ ₹3,56,830</div>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Total cash deposited across 60 months: <strong>₹3,00,000</strong>. Quarterly compounded interest yields approximately <strong>₹56,830</strong> over 5 years.
+        </p>
+      </div>
+      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+        <div class="text-xs font-bold uppercase text-emerald-700">Example B: ₹5,00,000 in 5-Year TD (@ 7.5%)</div>
+        <div class="text-xl font-extrabold text-slate-900">₹38,569 / Year</div>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          With quarterly compounding paid annually, effective yield is ~7.71% p.a., paying roughly ₹38,569 every year for 5 years (₹1,92,845 cumulative interest) while principal stays ₹5,00,000.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="digital-management" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+    <h2 class="text-2xl font-bold text-slate-900">6. Managing RD &amp; TD Online via DOP Internet Banking &amp; IPPB App</h2>
+    <p class="text-slate-600 text-sm sm:text-base">
+      Depositors no longer have to queue at a Post Office branch each month just to pay RD installments or open fresh Time Deposits. Once your Post Office Savings Account (POSA) is KYC-verified and DOP Internet Banking (eBanking) or IPPB linkage is active:
+    </p>
+    <ul class="list-disc list-inside space-y-2 text-sm text-slate-700">
+      <li><strong>Automated Standing Instructions:</strong> Transfer monthly RD installments directly from your POSA or via the IPPB mobile app before the 15th/month-end cutoff to eliminate default fees forever.</li>
+      <li><strong>Instant Online 1–5 Year TD Creation:</strong> Open or close TD accounts directly inside DOP Internet Banking without visiting your Home Post Office counter, and view accrued annual interest payouts inside your e-passbook.</li>
+      <li><strong>Automatic Renewal Rules at Maturity:</strong> If you do not encash a TD on maturity date, India Post permits automatic renewal for the same tenure at the rate prevailing on maturity date (check current DOP renewal standing guidelines or renew manually to avoid gaps).</li>
+    </ul>
+  </section>
+
+  <section id="faqs" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+    <h2 class="text-2xl font-bold text-slate-900">Frequently Asked Questions</h2>
+    <div class="space-y-4 divide-y divide-slate-100">
+      {faqSchema.mainEntity.map((faq) => (
+        <div class="pt-4 first:pt-0">
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base">{faq.name}</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">{faq.acceptedAnswer.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</GuideLayout>

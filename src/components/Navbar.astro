@@ -140,17 +140,47 @@ const isCalculatorActive = ['calculator', 'schemes', 'international', 'distance'
           Address Label
         </a>
 
-        <!-- Postal Knowledge Guides -->
-        <a 
-          href="/guides" 
-          class={`px-3 py-2 rounded-xl text-[13px] font-medium whitespace-nowrap transition-all ${
-            activePage === 'guides' 
-              ? 'text-brand-700 bg-brand-50 font-semibold shadow-xs' 
-              : 'text-slate-600 hover:text-brand-600 hover:bg-slate-50'
-          }`}
-        >
-          Guides
-        </a>
+        <!-- Postal Knowledge Guides Dropdown -->
+        <div class="relative group" id="guidesDropdown">
+          <a 
+            href="/guides" 
+            class={`px-3 py-2 rounded-xl text-[13px] font-medium whitespace-nowrap transition-all flex items-center gap-1 ${
+              activePage === 'guides' 
+                ? 'text-brand-700 bg-brand-50 font-semibold shadow-xs' 
+                : 'text-slate-600 hover:text-brand-600 hover:bg-slate-50'
+            }`}
+          >
+            <span>Guides</span>
+            <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-600 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+          <div class="absolute left-0 top-full pt-2 w-80 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 ease-out z-50">
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-200/80 p-2 space-y-1 text-xs">
+              <a href="/guides/public-provident-fund-ppf-india-post-guide" class="block px-3 py-2 rounded-xl hover:bg-slate-50 font-semibold text-slate-800 hover:text-brand-700">
+                PPF in India Post: Rules &amp; Tax Guide
+              </a>
+              <a href="/guides/nsc-vs-kvp-post-office-schemes-comparison" class="block px-3 py-2 rounded-xl hover:bg-slate-50 font-semibold text-slate-800 hover:text-brand-700">
+                NSC vs KVP Certificate Comparison
+              </a>
+              <a href="/guides/post-office-recurring-deposit-rd-time-deposit-td-guide" class="block px-3 py-2 rounded-xl hover:bg-slate-50 font-semibold text-slate-800 hover:text-brand-700">
+                Post Office RD &amp; Time Deposit (TD)
+              </a>
+              <a href="/guides/how-to-change-address-redirect-mail-india-post" class="block px-3 py-2 rounded-xl hover:bg-slate-50 font-semibold text-slate-800 hover:text-brand-700">
+                Change Address &amp; Redirect Mail
+              </a>
+              <a href="/guides/zip-codes-vs-pin-codes-global-postal-formats" class="block px-3 py-2 rounded-xl hover:bg-slate-50 font-semibold text-slate-800 hover:text-brand-700">
+                ZIP Codes vs PIN Codes Worldwide
+              </a>
+              <div class="border-t border-slate-100 pt-1 mt-1">
+                <a href="/guides" class="flex items-center justify-between px-3 py-2 rounded-lg font-bold text-brand-600 hover:bg-brand-50/70">
+                  <span>Browse All 18 Reference Guides</span>
+                  <span>→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <!-- About Editorial Desk -->
         <a 
